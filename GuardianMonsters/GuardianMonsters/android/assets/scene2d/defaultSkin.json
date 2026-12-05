@@ -1,0 +1,35 @@
+{
+  "com.badlogic.gdx.graphics.Color": {
+    "green": 	{ "a": 1, "b": 0, 	"g": 1, 	"r": 0 },
+    "white": 	{ "a": 1, "b": 1, 	"g": 1, 	"r": 1 },
+    "red": 	    { "a": 1, "b": 0, 	"g": 0, 	"r": 1 },
+    "black": 	{ "a": 1, "b": 0, 	"g": 0, 	"r": 0 },
+    "grey": 	{ "a": 1, "b": 0.2, "g": 0.2, 	"r": 0.2 }
+  },
+
+
+
+  "com.badlogic.gdx.scenes.scene2d.ui.Button$ButtonStyle": {
+    "transparent": { }
+  },
+
+  "com.badlogic.gdx.scenes.scene2d.ui.ImageButton$ImageButtonStyle": {
+    "a":            {"down": "button_a_down",        "up": "button_a"},
+    "b":            {"down": "button_b_down",        "up": "button_b"},
+    "transparent":  { }
+  },
+
+  "com.badlogic.gdx.scenes.scene2d.ui.TextButton$TextButtonStyle": {
+    "open-menu":  {"down": "b96x40side_down", "up": "b96x40side_up", "checked": "b96x40side_down",  "font": "font16"},
+    "menu-entry": {"down": "b80x36side_down", "up": "b80x36side_up", "checked": "b80x36side_up",    "font": "font16"},
+    "button-64x24": {"font": "font16", "down": "b64x24down", "up": "b64x24up"},
+    "button-96x32": {"font": "font16", "down": "b96x32down", "up": "b96x32up"}
+  },
+
+  "com.badlogic.gdx.scenes.scene2d.ui.Label$LabelStyle": {
+    "trans-white": {"font": "font16w" },
+    "default-white": {"font": "font16w"},
+    "default": {"font": "font16"}
+  }
+
+}
