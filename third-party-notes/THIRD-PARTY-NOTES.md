@@ -1,9 +1,9 @@
-# Third Party Notes
+# Cartels · Avisos de componentes de terceros
 
-Guardian Monsters contains third party components.
-If any component is not listed, it did happen by mistake. Please contact me under lucidtanooki@magenta.de to correct things.
+Cartels incluye componentes y recursos de terceros heredados de la base técnica original.
+Esta adaptación es mantenida por @SergioOficial. Los créditos, titulares de copyright y condiciones de cada componente se conservan sin alteraciones.
 
-Guardian Monsters contains the following third party components. Their licenses can be found in the same folder as this file.
+La siguiente tabla documenta los componentes de terceros del proyecto base: Their licenses can be found in the same folder as this file.
 
 | Project | Version | Source | License | Type of distribution | Copyright |
 |---------|---------|--------|---------|----------------------|-----------|
