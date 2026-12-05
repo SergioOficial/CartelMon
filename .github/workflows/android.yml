@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
-    name: Build CartelMon APK
+    name: Build and publish CartelMon APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout CartelMon and source
@@ -30,10 +30,27 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon :android:assembleDebug
 
-      - name: Upload installable debug APK
+      - name: Prepare direct-download APK
+        run: |
+          mkdir -p release
+          cp GuardianMonsters/GuardianMonsters/android/build/outputs/apk/debug/*.apk release/CartelMon.apk
+          test -s release/CartelMon.apk
+
+      - name: Upload installable debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: CartelMon-debug-apk
-          path: GuardianMonsters/GuardianMonsters/android/build/outputs/apk/debug/*.apk
+          path: release/CartelMon.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK as a direct-download GitHub Release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view android-latest >/dev/null 2>&1; then
+            gh release upload android-latest release/CartelMon.apk --clobber
+            gh release edit android-latest --title "CartelMon Android" --notes "APK Android de CartelMon. Descarga directa: CartelMon.apk. Compilación debug para pruebas; conserva el proyecto original GuardianMonsters y sus licencias." --latest
+          else
+            gh release create android-latest release/CartelMon.apk --title "CartelMon Android" --notes "APK Android de CartelMon. Descarga directa: CartelMon.apk. Compilación debug para pruebas; conserva el proyecto original GuardianMonsters y sus licencias." --latest --target "${{ github.sha }}"
+          fi
