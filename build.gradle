@@ -1,8 +1,10 @@
 buildscript {
     repositories {
         mavenLocal()
-        mavenCentral()
         google()
+        // Mirror of Maven Central to avoid transient HTTP 429 throttling.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        mavenCentral()
         gradlePluginPortal()
         maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
     }
@@ -20,8 +22,10 @@ allprojects {
 
     repositories {
         mavenLocal()
-        mavenCentral()
         google()
+        // Mirror of Maven Central to avoid transient HTTP 429 throttling.
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+        mavenCentral()
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://oss.sonatype.org/content/repositories/releases/" }
     }

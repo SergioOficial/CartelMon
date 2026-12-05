@@ -1,11 +1,29 @@
-name: Compilar CartelMon APK
+name: CartelMon · Build y prueba Android
 
 on:
   push:
     branches: [main]
     paths:
+      - '**/*.kt'
+      - '**/*.java'
+      - '**/*.xml'
+      - '**/*.gradle'
+      - '**/*.properties'
+      - 'Assets/**'
       - 'android/**'
+      - 'assets/**'
+      - 'battle/**'
       - 'core/**'
+      - 'desktop/**'
+      - 'enums/**'
+      - 'guardians/**'
+      - 'guardosphere/**'
+      - 'inventory/**'
+      - 'media/**'
+      - 'scene2d/**'
+      - 'services/**'
+      - 'ui/**'
+      - 'utils/**'
       - 'gradle/**'
       - 'gradlew'
       - 'gradlew.bat'
@@ -18,18 +36,18 @@ on:
 
 permissions:
   contents: write
-  actions: write
+  actions: read
 
 concurrency:
-  group: cartelmon-android-${{ github.run_id }}
+  group: cartelmon-android-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  build-apk:
-    name: Compilar y guardar APK en el repositorio
+  build-and-smoke-test:
+    name: Build, validar e iniciar en Android
     runs-on: ubuntu-24.04
     steps:
-      - name: Descargar el código
+      - name: Obtener código
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -41,71 +59,63 @@ jobs:
           distribution: temurin
           java-version: '11'
 
-      - name: Compilar aplicación Android
+      - name: Compilar APK con bibliotecas nativas
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon clean :android:assembleDebug
+          ./gradlew --no-daemon --stacktrace clean :android:assembleDebug
 
-      - name: Validar y colocar APK en downloads
+      - name: Validar APK y bibliotecas ARM64
         shell: bash
         run: |
-          set -euxo pipefail
-          APK="$(find android/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' | head -n 1)"
-          test -n "$APK"
+          set -euo pipefail
+          APK="android/build/outputs/apk/debug/android-debug.apk"
           test -s "$APK"
-          file "$APK"
           unzip -t "$APK"
+          unzip -Z1 "$APK" > /tmp/cartelmon-apk-files.txt
+          grep -q '^lib/arm64-v8a/libgdx.so$' /tmp/cartelmon-apk-files.txt
+          grep -q '^lib/arm64-v8a/libgdx-box2d.so$' /tmp/cartelmon-apk-files.txt
+          grep -q '^lib/arm64-v8a/libgdx-freetype.so$' /tmp/cartelmon-apk-files.txt
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
-          test -x "$AAPT"
-          test -x "$APKSIGNER"
-          "$AAPT" dump badging "$APK" | head -n 8
+          "$AAPT" dump badging "$APK" | head -n 12
           "$APKSIGNER" verify --verbose "$APK"
-          mkdir -p downloads
-          cp "$APK" downloads/CartelMon.apk
-          sha256sum downloads/CartelMon.apk
-          ls -lh downloads/CartelMon.apk
+          ls -lh "$APK"
+          sha256sum "$APK"
 
-      - name: Comprobar que esta compilación es la última de main
-        id: latest
+      - name: Instalar y abrir en emulador Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            set -e
+            APK="android/build/outputs/apk/debug/android-debug.apk"
+            adb install -r "$APK"
+            adb logcat -c
+            adb shell am force-stop de.limbusdev.guardianmonsters
+            adb shell am start -W -n de.limbusdev.guardianmonsters/de.limbusdev.guardianmonsters.AndroidLauncher
+            sleep 25
+            adb shell pidof de.limbusdev.guardianmonsters
+            if adb logcat -d -s AndroidRuntime:E libc:F DEBUG:F | grep -E 'FATAL EXCEPTION|Fatal signal'; then
+              echo "Se detectó un cierre fatal al iniciar CartelMon."
+              exit 1
+            fi
+            adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep de.limbusdev.guardianmonsters
+
+      - name: Publicar APK probado en el repositorio
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          latest="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
-          if [ "$latest" = "$GITHUB_SHA" ]; then
-            echo "is_latest=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "is_latest=false" >> "$GITHUB_OUTPUT"
-            echo "Esta compilación quedó detrás de main; no reemplazará el APK actual."
-          fi
-
-      - name: Guardar APK en el repositorio
-        id: save_apk
-        if: steps.latest.outputs.is_latest == 'true'
-        run: |
+          set -euo pipefail
+          mkdir -p downloads
+          cp android/build/outputs/apk/debug/android-debug.apk downloads/CartelMon.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add downloads/CartelMon.apk
-          if git diff --cached --quiet; then
-            echo "El APK no cambió."
-            echo "created=false" >> "$GITHUB_OUTPUT"
-          else
-            git commit -m "Build: update CartelMon APK"
+          if ! git diff --cached --quiet; then
+            git commit -m "Build: publish tested CartelMon APK"
             git push origin HEAD:main
-            echo "created=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Crear comprobación para el commit final de main
-        if: steps.save_apk.outputs.created == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run android.yml --ref main
-
-      - name: Guardar copia descargable en GitHub Actions
-        uses: actions/upload-artifact@v4
-        with:
-          name: CartelMon-APK
-          path: downloads/CartelMon.apk
-          if-no-files-found: error
-          retention-days: 30

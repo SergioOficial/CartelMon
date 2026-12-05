@@ -84,3 +84,12 @@ task run(type: Exec) {
 }
 dependencies {
 }
+
+
+// Ensure libGDX native libraries are extracted before Android packages the APK.
+// Without this dependency the APK can compile successfully but crash on launch.
+afterEvaluate {
+    tasks.named("preBuild").configure {
+        dependsOn(tasks.named("copyAndroidNatives"))
+    }
+}
