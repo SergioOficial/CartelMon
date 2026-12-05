@@ -1,0 +1,16 @@
+[
+  {
+    "ID": 1,
+    "element": "air",
+    "name": "attAir1_leafgust",
+    "damage": 5,
+    "MPcost": 0,
+    "damageType": "physical",
+    "canChangeStatusEffect": false,
+    "statusEffect": "healthy",
+    "probabilityToChangeStatusEffect": 0,
+    "areaDamage": false,
+    "modifiedStats": {"PStr": 0, "PDef": 0, "MStr": 0, "MDef": 0, "Speed": 0},
+    "healedStats": {"HP": 0, "MP": 0}
+  }
+]

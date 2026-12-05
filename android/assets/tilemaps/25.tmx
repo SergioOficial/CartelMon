@@ -1,0 +1,1194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.2" tiledversion="1.2.4" orientation="orthogonal" renderorder="right-down" width="64" height="32" tilewidth="16" tileheight="16" infinite="0" nextlayerid="20" nextobjectid="500">
+ <properties>
+  <property name="musicIndex" type="int" value="2"/>
+  <property name="musicType" value="town"/>
+  <property name="weather" value="rain"/>
+ </properties>
+ <tileset firstgid="1" name="limbusdev_world2" tilewidth="16" tileheight="16" tilecount="4096" columns="64">
+  <image source="../spritesheets/limbusdev_world2.png" width="1024" height="1024"/>
+ </tileset>
+ <layer id="1" name="ground1" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztmFEOgyAMQHF4MvFkcyfTHWyS2Kxr6CzSKMF+vCwi075SqtF3zvkKGJxzo/s9Dht0HB+3gvmbv/mbv/nf139Yf8PG2H396Xir/kGI+Z8XD9wrMPek81rxlzpK/ffmHfXXyj/mEa+FgF4U+5AXnutJPBBn6hr4OpF5Zdl4J/xTfRKPYWgc2rXIQT2x3z+i+yuxviVx5OZAwz+X6D0R98iTqYEccvfGmf6cN6YX1o6knmrzp2sTErGW+B/pixo1pxVf7MXS3qHlDzmYEFw+ZjKPg/s/9G2uR5XWotZzkeYDkO6tPQ+aB3gGl6x9ai9dhXRPQR6oN34nWBJey875GoAayukt4J3bw2um5nd98z/Hn3vHp+Ot+t/9W5f5m7/5m7/5X+v/AV2Czeo=
+  </data>
+ </layer>
+ <layer id="2" name="ground2" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJzt1LEJwDAMBEC19gZJJk+ybNyosMED2LmDhwfV+ggAAABWcpeIp+Utfc9b9l0dNeJsuWrf85YddjT7/3ELdjX7/3ELAAAA/uoDv3QNOA==
+  </data>
+ </layer>
+ <layer id="3" name="shadows1" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJzt10EKgCAQhWG1S3atThZE3SckgtxEwRvR8f8gZqGM81pEhgAAwDdL0uzpVW/51bMo89d4T+Sv389zfqXR8wM9m1NZVbao7Wdlj2X1Ln9L1+mqz+cQ57foqZLzAwDG0tK97i/FTC3nv/9F3tYVZyj3KZHfPj8AP07EXB8z
+  </data>
+ </layer>
+ <layer id="4" name="walls1" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztmdtOE0EcxqfLoY0JvIFeeQEaoYAmvoDAW4gJCQKe9RWUvoWaGPFGTj4EvAReNUQ09IQXeuc32W26/e/szH8O29aEL/ll291hvvnmvx0ymZVxIZbBypCuFeCjt0Mce4jrqmf+B4HG8g7sDOFaR4abUS/PTKTO+SXKtjtL6m/rSbMfg2309bM0eGT+9VSux/hcV8zBjyjb7sxhzDLnCZmD8kR8/1bUD9XhmBDV8Ww7X26nvGbJ97z7s45eMmdlor/+taT+W1EPlWR+Qdo1JoVoghZogw64nOxvY2I75beOsWwo1gR6f5P08aecReklsmvmapLfpG79O6nxzsFnHlTBAlgES+Xs3+bNE9Un9L+ryJ93X/aryt6FSuaka2aNmb+ro+Q9eIr+n4Hn4AV4CV6B1+AN8ebOk6102VVzYKr/17G4zjq6+aX20P8+OACH4Ah8I54282Qj2e/9SsxlOYZ+lqQ9TPVX5d8D++CA5L9Avw3QBC3QBp3E+zfJxZknF8l+TaRlqv8FsrUJDdAEreR7J8l/B3M7B+ZBFSyARbAE7lZ6njbzZKO8fnUeLr//06n4+n3KbZzceQrVr87DZf2/Ph1fb0y7j3VUFGL9H4R28M7WAqwPVD7//wepY2Q/KSj//1D/ojSK9U+/6w+xxq6BR45rrUm+9f97TYgnZB2857GGS6Xf9ffI/QF8LDC/b/1p/qL0GT67gb2ufv+j9/sfpK7qz6s/d7/ObRdSJk/dc279ufv1ovb1Opk8dc859efu14va1+tk8jQ959afu18val+vk8lT95xTf+5+vah9vU4mT9NzTv25+3XbfX1d+J11cDxNz/Pqf15yKoeVZH6fs44Q+lVS19/1PGGUzzry/FVnpvQ8oShCnHX4+qvOQIch27OOEFom2f8BRWrZEA==
+  </data>
+ </layer>
+ <layer id="5" name="objects1" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztlj0OgjAUx1EnBuopDA4sXsHEj0Ooo3Fw8T7Ourh4HwdwcdE7yAslFlNp+7AW5P2Spi3Qj//7KPU8giAINY+u6x24Z9RzvQN3gP93LdYPnC3oH2vMeWCed2RmY7BEvrwt9qcde+u7ZuvL27J+Gbo2wvjSpv9PXOOaZe1lkPVXwevdhGu79svnUr2vwpCpvzFFtOt7zmHQ0b9BrFHmf1gTY/fJH+e0LjbzyjaDNI5uaUm472MhBsL0+bzB2kyA2E8k8T/TiO8m+5+ojsr/C1as6wLkeiyJ++RDLmDZs2JdF3KdYIOQn4NQcrvEX7LBhRVron3QPckMnf/uL+dxAcRMW+5fIk3TbCO36bwgiIw74t6EGVNXIsQ9FDOGIHR4AuVALxg=
+  </data>
+ </layer>
+ <objectgroup id="6" name="animatedObjects0" visible="0">
+  <object id="334" name="animatedObject" x="448" y="352" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="335" name="animatedObject" x="688" y="336" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="336" name="animatedObject" x="672" y="352" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="337" name="animatedObject" x="928" y="272" width="16" height="16">
+   <properties>
+    <property name="index" value="pan1"/>
+   </properties>
+  </object>
+  <object id="338" name="animatedObject" x="528" y="160" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="339" name="animatedObject" x="224" y="176" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="340" name="animatedObject" x="64" y="224" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="341" name="animatedObject" x="80" y="304" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="342" name="animatedObject" x="528" y="64" width="16" height="16">
+   <properties>
+    <property name="index" value="flag1"/>
+   </properties>
+  </object>
+  <object id="343" name="animatedObject" x="736" y="64" width="16" height="16">
+   <properties>
+    <property name="index" value="flag1"/>
+   </properties>
+  </object>
+  <object id="344" name="animatedObject" x="864" y="208" width="16" height="16">
+   <properties>
+    <property name="index" value="pan1"/>
+   </properties>
+  </object>
+  <object id="345" name="animatedObject" x="880" y="224" width="16" height="16">
+   <properties>
+    <property name="index" value="pan1"/>
+   </properties>
+  </object>
+  <object id="346" name="animatedObject" x="320" y="176" width="16" height="16">
+   <properties>
+    <property name="index" value="tree1"/>
+   </properties>
+  </object>
+  <object id="347" name="animatedObject" x="400" y="192" width="16" height="16">
+   <properties>
+    <property name="index" value="tree1"/>
+   </properties>
+  </object>
+  <object id="350" name="animatedObject" x="192" y="176" width="16" height="16">
+   <properties>
+    <property name="frameDuration" value="0.09"/>
+    <property name="index" value="monster4"/>
+   </properties>
+  </object>
+  <object id="353" name="animatedObject" x="304" y="176" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="354" name="animatedObject" x="336" y="176" width="16" height="16">
+   <properties>
+    <property name="index" value="flower2"/>
+   </properties>
+  </object>
+  <object id="377" name="animatedObject" x="560" y="288" width="16" height="16">
+   <properties>
+    <property name="frameDuration" value="0.09"/>
+    <property name="index" value="monster15"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="16" name="gameObjects0">
+  <object id="306" name="sign" type="objectDescription" x="624" y="288" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_1_title, text: sign_25_1_text"/>
+   </properties>
+  </object>
+  <object id="414" name="sign" type="objectDescription" x="640" y="288" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_1_title, text: sign_25_1_text"/>
+   </properties>
+  </object>
+  <object id="237" name="collider" x="528" y="256" width="32" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="layer" type="int" value="0"/>
+   </properties>
+  </object>
+  <object id="419" name="sign" type="objectDescription" x="672" y="112" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_4_title, text: sign_25_4_text"/>
+   </properties>
+  </object>
+  <object id="420" name="sign" type="objectDescription" x="688" y="112" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_4_title, text: sign_25_4_text"/>
+   </properties>
+  </object>
+  <object id="444" name="rock" gid="1166" x="96" y="272" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_8_title, text: object_25_8_text"/>
+    <property name="InputComponent" value=""/>
+    <property name="SlidingComponent" value=""/>
+    <property name="SpriteComponent" value=""/>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="479" name="switch" gid="3556" x="64" y="208" width="16" height="16">
+   <properties>
+    <property name="BoxTrigger2DComponent" value="triggerID: 1, channel: TileWiseMovementComponent"/>
+    <property name="SpriteComponent" value=""/>
+    <property name="StepOnButtonComponent" value="needsPermanentPressure: true"/>
+   </properties>
+  </object>
+  <object id="481" name="box" gid="3554" x="208" y="320" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="DisableGameObjectTriggerCallbackComponent" value="triggerID: 479"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="494" name="switch" gid="3556" x="480" y="288" width="16" height="16">
+   <properties>
+    <property name="BoxTrigger2DComponent" value="triggerID: 1, channel: HeroComponent"/>
+    <property name="SpriteComponent" value=""/>
+    <property name="StepOnButtonComponent" value="needsPermanentPressure: false"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="15" name="animatedTiles0"/>
+ <objectgroup id="7" name="people0">
+  <object id="202" name="person" type="LimbusGameObject" x="352" y="224" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 2</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_8, text: person_25_8"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: &quot;SSTOP,E,E,E,E,ESTOP,NSTOP,NSTOP,WSTOP,SSTOP,S,S,S,ESTOP,SSTOP,W,W,W,W,SSTOP,WSTOP,SSTOP,SSTOP,SSTOP,SSTOP,WSTOP,NSTOP,N,N,N&quot;</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="291" name="person" type="LimbusGameObject" x="208" y="416" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 2</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_11, text: person_25_11"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: &quot;SSTOP,ESTOP,NSTOP,N,N,N,N,N,ESTOP,NSTOP,WSTOP,NSTOP,ESTOP,E,SSTOP,WSTOP,S,S,W,S,S,S,SSTOP,ESTOP,NSTOP&quot;</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="294" name="person" type="LimbusGameObject" x="480" y="320" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 2</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_10, text: person_25_10"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: &quot;SSTOP,ESTOP,NSTOP,ESTOP,E,E,E,E,E,SSTOP,S,SSTOP,ESTOP,E,E,E,E,N,N,E,E,ESTOP,N,N,N,N,N,N,ESTOP,SSTOP,S,S,S,S,S,S,SSTOP,SSTOP,W,W,S,S,W,W,W,W,WSTOP,NSTOP,WSTOP,N,W,W,W,W,W,WSTOP,SSTOP&quot;</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="295" name="person" type="LimbusGameObject" x="720" y="272" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 4</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_13, text: person_25_13"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: &quot;SSTOP,E,E,E,E,ESTOP,NSTOP,NSTOP,WSTOP,SSTOP,S,S,S,ESTOP,SSTOP,W,W,W,W,SSTOP,WSTOP,SSTOP,SSTOP,SSTOP,SSTOP,WSTOP,NSTOP,N,N,N&quot;</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="299" name="person" type="LimbusGameObject" x="816" y="304" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 2</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_6, text: person_25_6"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: NSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="300" name="person" type="LimbusGameObject" x="848" y="304" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 2</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_5, text: person_25_5"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: NSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="301" name="person" type="LimbusGameObject" x="928" y="304" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 1</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_4, text: person_25_4"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: NSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="483" name="person" gid="4033" x="48" y="240" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 1</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_14, text: person_25_14"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: ESTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="484" name="person" gid="4033" x="816" y="208" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 1</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_1, text: person_25_1"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: SSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="485" name="person" gid="4033" x="864" y="208" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 3</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_2, text: person_25_2"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: SSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="486" name="person" gid="4033" x="912" y="208" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 2</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_3, text: person_25_3"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: SSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="487" name="person" gid="4033" x="592" y="128" width="16" height="16">
+   <properties>
+    <property name="PersonComponent">male: true,
+sprite: 2,
+name: 25_12,
+path: SSTOP</property>
+   </properties>
+  </object>
+  <object id="488" name="person" gid="4033" x="544" y="304" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 1</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_9, text: person_25_9"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: SSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="489" name="person" gid="4033" x="160" y="208" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 4</property>
+    <property name="CheckPointDependentDisableComponent" value="checkPointIDs: [1,2]"/>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_15, text: person_25_15"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: SSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+  <object id="493" name="CutScene" gid="4034" x="480" y="224" width="16" height="16">
+   <properties>
+    <property name="CutSceneComponent">triggerID: 494,
+people: 
+[
+&quot;A, true, 1, -1, 0&quot;,
+&quot;B, true, 2, 1, 0&quot;
+]
+actions:
+[
+&quot;A,say(25_16_0)&quot;,
+&quot;A,walk(ESTOP)&quot;,
+&quot;B,say(25_17_0)&quot;,
+&quot;A,walk(W,W,W,W)&quot;
+]</property>
+   </properties>
+  </object>
+  <object id="496" name="person" gid="4033" x="208" y="192" width="16" height="16">
+   <properties>
+    <property name="CharacterSpriteComponent">male: true,
+index: 3</property>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: person_name_25_7, text: person_25_7"/>
+    <property name="InputComponent" value=""/>
+    <property name="PathComponent">enabled: true,
+path: SSTOP</property>
+    <property name="TileWiseMovementComponent" value=""/>
+   </properties>
+  </object>
+ </objectgroup>
+ <layer id="8" name="shadows2" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztmdEKgCAMRctf7KXfivq0+p/oQZAgvaurm7EDPZRj27EotGFwHHssoX3NFax59cbu757vKb+kbuxT4iXJy6SGf4xH54Dtv49Yvosp5M9L13Og/Wr5S+bpLUx/NNb9sVzuj9d9C9sfeQ8dP/Zngs7TF5D7peVvBffX7kAXa/5z436s+bf4LqRY829Nz/5bYZ23AWuWXv2j29NaNx3PgYwja2npvgODJWBHKQdahxXHpFST9fyz46zg/jpxVnB/nTgraPn3Nk9fqbXX3wupV+6b/Vf/mv86HBknDLVOQA==
+  </data>
+ </layer>
+ <layer id="9" name="tops1" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztmbtOwzAUhp1LSZd2hwWQQLB0QfAAIBX6IsDEgtoHgIlXQGLkViokioo6g8TlFQozQm1XOrDxI2LVKXHiJjZxIJ/0y05rxef3cdKkh5BkqZuEXDCqG2g5ahjesQ3zd2MtWd/tkiXvnF146DHqwmOPo77hHduX6D9o3al24LsJ7VrhY0VFmYeXBWgROoZOoFNXZ9A5NGcOx1HGna9h/PR+YA/7y/C2wlHJ9S8z/5RNeNpmfL0ycb4Z/HFRyNne4wpzXIW3Gkds/tNM2eZ/F+RfZf51oYq1qXGUZP63itj3xfBxAyfePC34vOGoqWHerxyvrpl+O8JavMPngKNRLgPO34qZh6h85P37SRJlnfbw+X7IGvqdt+3mnvaD5hBB5JpTwS1ivosQN3v9x70XJImBvWtqsn9V47fXV+F9TbL/vIb37y+i7vW/Qpr2egd5OnJ16Oo5Zu7YvT5dIGQGmi3Ej1UFk4jzxfFqKiW5Sxuiz7wZGRkZuqPr85dK/qPntCP6vj7ue72MWkfYnDr+J0PRpdbhh0j9I221DtH6B4WXC1miRK11yIyB5RH36AdLbfsU83fgXnJMo0zYhDi2ujYfUHMRIScxFj/W8fmGra6tcOYVpSwxFpZPtSocdA==
+  </data>
+ </layer>
+ <layer id="10" name="tops2" width="64" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztmdlOwzAQRS1RlvIf8FagEPgjeAOawm91oS38VcvSwDMnD6gmuOMJsYUAX+lIlaPOvZNN8sQYvbINY07hbOPrsfGmMXebNYr9Qs1axtzDQ+vz+iN9P8EzvHjOwXiH87QTPltZ9769IoZHQd+v8Gb1f7BlzCEcQReO4WTL/f9HMj3BM7wEzPdR97W9IrSHS5f0eQXX0IMc+nADt5VzcECmQziCLhzDSftrzT3O7X5Lv27XtfuXPJqoaz37A3ocwgjGcAcTmMLM6v+SDFdwDT3IoQ83cFvJd06PF44+XevVunb/kkcT5Vb/c3pclNefZ74HOfRhyVph9T/AfwgjGJfPJkxgCrMG2ap1T3dXhPKQ1NnGn35H1jtvwu8pZNurtTn+i/I68Tz2IIc+LFkrGmSr1rUVykP0p8+F432/ZK2w1jtcjyFZRlbGCb+nkO1+399V11YID9F/zXu+VGYdm5Nh4ci4ZK1o8I5eVzekRwh1hPsva3BvSnVDeSQlJSUlJf1Haecasfb1TTybzmS0c41Y+3oxm8ezzkzGJe1cQ7uvDymfZ52ZjEvauUadfX0o+TzrzGTWSTvXiLWvF7N5PLXZJWnnGrH29WI2j6c2uyTtXCPWvl7M5vHUZpeknWvE2teL2Tye2uyStHONWPt6ST5PbfakpJ9W3W8df011vnUkJcXQO1GR5Tw=
+  </data>
+ </layer>
+ <objectgroup id="11" name="colliderWalls0" visible="0">
+  <object id="203" x="64" y="144" width="96" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="205" x="176" y="144" width="48" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="206" x="64" y="96" width="160" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="207" x="160" y="144" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="208" x="240" y="160" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="209" x="288" y="160" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="210" x="240" y="144" width="128" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="211" x="240" y="96" width="128" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="213" x="400" y="176" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="214" x="448" y="176" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="216" x="400" y="96" width="128" height="80">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="217" x="384" y="160" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="219" x="112" y="176" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="220" x="64" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="221" x="64" y="208" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="222" x="64" y="240" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="223" x="64" y="272" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="227" x="384" y="384" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="228" x="432" y="368" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="230" x="256" y="336" width="96" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="231" x="272" y="320" width="64" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="232" x="288" y="304" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="234" x="96" y="336" width="96" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="235" x="112" y="320" width="64" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="236" x="128" y="304" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="238" x="624" y="288" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="242" x="608" y="208" width="32" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="243" x="528" y="112" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="244" x="528" y="144" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="245" x="528" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="246" x="736" y="112" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="247" x="736" y="144" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="248" x="736" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="249" x="672" y="112" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="250" x="752" y="176" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="251" x="800" y="176" width="128" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="252" x="752" y="96" width="176" height="80">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="253" x="944" y="208" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="256" x="720" y="336" width="96" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="257" x="848" y="336" width="96" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="258" x="736" y="320" width="64" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="259" x="752" y="304" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="260" x="864" y="320" width="64" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="261" x="880" y="304" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="262" x="48" y="0" width="480" height="96">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="263" x="768" y="0" width="192" height="96">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="264" x="528" y="48" width="16" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="265" x="736" y="48" width="32" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="266" x="576" y="48" width="32" height="64">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="267" x="672" y="48" width="32" height="64">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="269" x="960" y="64" width="64" height="384">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="271" x="672" y="464" width="32" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="272" x="656" y="464" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="273" x="592" y="464" width="32" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="274" x="496" y="464" width="32" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="275" x="592" y="448" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="276" x="496" y="448" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="277" x="432" y="448" width="32" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="279" x="0" y="0" width="48" height="432">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="280" x="0" y="432" width="48" height="80">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="304" x="800" y="272" width="48" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="333" x="576" y="256" width="48" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="348" x="400" y="192" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="349" x="320" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="351" x="192" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="360" x="704" y="352" width="256" height="80">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="361" x="880" y="432" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="362" x="832" y="432" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="363" x="752" y="432" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="364" x="704" y="432" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="365" x="80" y="352" width="128" height="80">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="366" x="240" y="352" width="128" height="80">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="367" x="80" y="432" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="368" x="128" y="432" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="369" x="240" y="432" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="370" x="288" y="432" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="373" x="704" y="464" width="320" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="374" x="960" y="448" width="64" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="375" x="48" y="464" width="384" height="48">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="378" name="Collider" x="560" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="427" x="192" y="256" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="458" x="896" y="272" width="48" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="464" x="192" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="465" x="224" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="474" x="208" y="256" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="475" x="224" y="256" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="476" x="272" y="256" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="490" x="144" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="491" x="176" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="12" name="triggers0">
+  <object id="380" name="startField" x="160" y="176" width="16" height="16">
+   <properties>
+    <property name="fieldID" type="int" value="5"/>
+   </properties>
+  </object>
+  <object id="381" name="warpField" x="160" y="160" width="16" height="16">
+   <properties>
+    <property name="targetID" type="int" value="253"/>
+    <property name="targetWarpPointID" type="int" value="1"/>
+   </properties>
+  </object>
+  <object id="389" name="warpStart" x="464" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 100"/>
+   </properties>
+  </object>
+  <object id="391" name="warpTarget" x="544" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 103"/>
+   </properties>
+  </object>
+  <object id="428" name="warpTarget" x="560" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 104"/>
+   </properties>
+  </object>
+  <object id="429" name="warpStart" x="480" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 101"/>
+   </properties>
+  </object>
+  <object id="430" name="warpStart" x="528" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 102"/>
+   </properties>
+  </object>
+  <object id="431" name="warpStart" x="544" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 103"/>
+   </properties>
+  </object>
+  <object id="432" name="warpStart" x="560" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 104"/>
+   </properties>
+  </object>
+  <object id="433" name="warpStart" x="576" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 105"/>
+   </properties>
+  </object>
+  <object id="434" name="warpStart" x="624" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 106"/>
+   </properties>
+  </object>
+  <object id="435" name="warpStart" x="640" y="496" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 2, warpTargetID: 107"/>
+   </properties>
+  </object>
+  <object id="436" name="warpTarget" x="464" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 100"/>
+   </properties>
+  </object>
+  <object id="437" name="warpTarget" x="480" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 101"/>
+   </properties>
+  </object>
+  <object id="438" name="warpTarget" x="528" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 102"/>
+   </properties>
+  </object>
+  <object id="439" name="warpTarget" x="576" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 105"/>
+   </properties>
+  </object>
+  <object id="440" name="warpTarget" x="624" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 106"/>
+   </properties>
+  </object>
+  <object id="441" name="warpTarget" x="640" y="480" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 107"/>
+   </properties>
+  </object>
+  <object id="468" name="layerTrigger" x="208" y="288" width="16" height="16">
+   <properties>
+    <property name="BoxTrigger2DComponent" value="channel: TileWiseMovementComponent"/>
+    <property name="ChangeLayerTriggerCallbackComponent" value="fromNorth: -1, fromSouth: 1, fromWest: 0, fromEast: 0"/>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+   </properties>
+  </object>
+  <object id="498" name="warpTarget" x="432" y="192" width="16" height="16">
+   <properties>
+    <property name="WarpTargetComponent" value="warpTargetID: 1"/>
+   </properties>
+  </object>
+  <object id="499" name="warpStart" x="432" y="176" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value="isTrigger: true"/>
+    <property name="WarpStartComponent" value="targetMapID: 251, warpTargetID: 1"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="13" name="descriptions0">
+  <object id="53" name="sign" type="objectDescription" x="112" y="176" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_2_title, text: sign_25_2_text"/>
+   </properties>
+  </object>
+  <object id="199" name="sign" type="objectDescription" x="128" y="176" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_2_title, text: sign_25_2_text"/>
+   </properties>
+  </object>
+  <object id="312" name="object" type="objectDescription" x="848" y="224" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="322" name="object" type="objectDescription" x="864" y="224" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_5_text"/>
+   </properties>
+  </object>
+  <object id="323" name="object" type="objectDescription" x="880" y="224" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_3_text"/>
+   </properties>
+  </object>
+  <object id="324" name="object" type="objectDescription" x="880" y="208" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_3_text"/>
+   </properties>
+  </object>
+  <object id="325" name="object" type="objectDescription" x="928" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_3_text"/>
+   </properties>
+  </object>
+  <object id="326" name="object" type="objectDescription" x="912" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="327" name="object" type="objectDescription" x="896" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="328" name="object" type="objectDescription" x="832" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="329" name="object" type="objectDescription" x="816" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="330" name="object" type="objectDescription" x="800" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="331" name="object" type="objectDescription" x="800" y="288" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="332" name="object" type="objectDescription" x="832" y="288" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_3_title, text: object_25_4_text"/>
+   </properties>
+  </object>
+  <object id="376" name="object" type="objectDescription" x="528" y="176" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: sign_25_3_title, text: sign_25_3_text"/>
+   </properties>
+  </object>
+  <object id="421" name="object" type="objectDescription" x="576" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_7_title, text: object_25_7_text"/>
+   </properties>
+  </object>
+  <object id="422" name="object" type="objectDescription" x="592" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_7_title, text: object_25_7_text"/>
+   </properties>
+  </object>
+  <object id="423" name="object" type="objectDescription" x="608" y="272" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_7_title, text: object_25_7_text"/>
+   </properties>
+  </object>
+  <object id="424" name="object" type="objectDescription" x="608" y="256" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_7_title, text: object_25_7_text"/>
+   </properties>
+  </object>
+  <object id="425" name="object" type="objectDescription" x="592" y="256" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_7_title, text: object_25_7_text"/>
+   </properties>
+  </object>
+  <object id="426" name="object" type="objectDescription" x="576" y="256" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_7_title, text: object_25_7_text"/>
+   </properties>
+  </object>
+  <object id="445" name="blueBook" gid="3622" x="800" y="224" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="452" name="redBook" gid="3623" x="832" y="240" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="453" name="greenBook" gid="3815" x="816" y="240" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="454" name="yellowBook" gid="3621" x="800" y="240" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="455" name="yellowBook" gid="3621" x="912" y="224" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="456" name="blueBook" gid="3622" x="912" y="240" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="457" name="openBook" gid="3879" x="928" y="240" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_2_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="459" name="blueBook" gid="3622" x="848" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="460" name="yellowBook" gid="3621" x="864" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="461" name="greenBook" gid="3815" x="880" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+    <property name="ConversationComponent" value="enabled: true, name: object_25_1_title, text: object_25_1_text"/>
+    <property name="SpriteComponent" value=""/>
+   </properties>
+  </object>
+  <object id="495" gid="3969" x="192" y="192" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="text: object_25_6_text, name: object_25_6_title"/>
+   </properties>
+  </object>
+  <object id="497" gid="3969" x="560" y="304" width="16" height="16">
+   <properties>
+    <property name="ConversationComponent" value="text: guardian_25_1_text, name: guardian_25_1_title"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="19" name="people1"/>
+ <objectgroup id="18" name="colliderWalls1" visible="0">
+  <object id="469" x="176" y="240" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="470" x="288" y="240" width="16" height="32">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="471" x="176" y="224" width="128" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="472" x="176" y="272" width="32" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="473" x="224" y="272" width="80" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="477" x="192" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+  <object id="478" x="224" y="288" width="16" height="16">
+   <properties>
+    <property name="ColliderComponent" value=""/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="14" name="animatedObjects1"/>
+</map>

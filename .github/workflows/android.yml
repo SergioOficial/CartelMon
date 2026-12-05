@@ -82,8 +82,6 @@ jobs:
           ls -lh "$APK"
           sha256sum "$APK"
 
-      # sdkmanager from the current Android SDK requires Java 17 (class-file 61).
-      # The legacy Gradle/Android Gradle Plugin build above remains on Java 11.
       - name: Preparar Java 17 para el SDK y el emulador
         uses: actions/setup-java@v4
         with:
