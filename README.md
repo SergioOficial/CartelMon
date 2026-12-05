@@ -30,7 +30,7 @@ CartelMon es un RPG de exploración, captura, entrenamiento y combate de criatur
 
 ## 📱 Descargar y compilar
 
-Los APK se generan mediante GitHub Actions cuando se actualiza el proyecto o se ejecuta manualmente el flujo **Android APK**.
+Los APK se generan mediante GitHub Actions cuando se actualiza el proyecto o se ejecuta manualmente el flujo **Android APK**. El primer trabajo automático se iniciará con el siguiente cambio en la rama `main`.
 
 1. Abre la pestaña **Actions**.
 2. Selecciona **Android APK**.
