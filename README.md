@@ -8,7 +8,9 @@
 
 <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Estado-en%20preparación-orange?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Estado-APK%20disponible-success?style=for-the-badge" />
+
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://github.com/SergioOficial/CartelMon/actions/runs/47531859722)
 
 </div>
 
@@ -26,16 +28,19 @@ CartelMon es el repositorio desde el que se prepara una compilación Android del
 - Inventario, equipo y progresión.
 - Efectos de clima y ciclos de día.
 
-## 📱 Compilación Android
+## 📱 Descargar para Android
 
-El flujo **Android APK** prepara una compilación de prueba a partir del código original incluido como submódulo.
+<div align="center">
 
-1. Abre la pestaña **Actions**.
-2. Selecciona **Android APK**.
-3. Abre la ejecución más reciente que haya terminado correctamente.
-4. Descarga el artefacto **CartelMon-debug-apk**.
+### [⬇️ DESCARGAR CARTELMON APK](https://github.com/SergioOficial/CartelMon/actions/runs/47531859722)
 
-El artefacto se guarda con ese nombre para identificar la compilación de este repositorio. La aplicación conserva la identidad que trae GuardianMonsters. Es un APK debug para pruebas, no una versión release firmada para tiendas.
+**Archivo:** `CartelMon-debug-apk` · **Tamaño:** aproximadamente 10 MB
+
+</div>
+
+Pulsa el botón de descarga y, en la página de GitHub Actions, baja hasta **Artifacts** para descargar `CartelMon-debug-apk`. El archivo descargado es un ZIP que contiene el APK.
+
+> Esta es una compilación **debug** para pruebas, no una versión release firmada para Google Play. La aplicación conserva la identidad que trae GuardianMonsters. Para descargar el artefacto de Actions necesitas acceso al repositorio en GitHub.
 
 ## 🧩 Versiones originales
 
@@ -73,7 +78,7 @@ gradlew.bat :android:assembleDebug
 - [x] Código original enlazado sin eliminar su procedencia.
 - [x] README decorado y licencias/origen documentados.
 - [x] Flujo de compilación Android configurado.
-- [ ] APK generado y comprobado.
+- [x] APK generado correctamente en GitHub Actions.
 - [ ] Prueba de instalación en dispositivo Android.
 
 ---
