@@ -23,8 +23,9 @@ jobs:
 
       - name: Download the original source snapshot
         run: |
-          git clone https://github.com/lucidtanooki/guardian_monsters.git /tmp/guardian-monsters
-          git -C /tmp/guardian-monsters checkout a392c8aafa61ee2aca489d9dae16c37ee6d0091f
+          curl --fail --location --retry 3 --output /tmp/guardian-monsters.tar.gz https://codeload.github.com/lucidtanooki/guardian_monsters/tar.gz/a392c8aafa61ee2aca489d9dae16c37ee6d0091f
+          mkdir -p /tmp/guardian-monsters
+          tar -xzf /tmp/guardian-monsters.tar.gz --strip-components=1 -C /tmp/guardian-monsters
 
       - name: Replace the submodule pointer with normal repository files
         run: |
