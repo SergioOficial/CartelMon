@@ -1,0 +1,51 @@
+name: Integrate game source locally
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vendor-source.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    name: Copy complete source into CartelMon
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout CartelMon without submodules
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+
+      - name: Download the original source snapshot
+        run: |
+          git clone https://github.com/lucidtanooki/guardian_monsters.git /tmp/guardian-monsters
+          git -C /tmp/guardian-monsters checkout a392c8aafa61ee2aca489d9dae16c37ee6d0091f
+
+      - name: Replace the submodule pointer with normal repository files
+        run: |
+          git rm --cached -f GuardianMonsters
+          rm -rf GuardianMonsters
+          mkdir -p GuardianMonsters
+          rsync -a --exclude='.git' /tmp/guardian-monsters/ GuardianMonsters/
+          rm -f .gitmodules
+          git add -A GuardianMonsters
+          git add -u .gitmodules || true
+          test -f GuardianMonsters/GuardianMonsters/android/gradlew
+          test -f GuardianMonsters/LICENSE.txt
+
+      - name: Commit the vendored source into CartelMon
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "El código ya está integrado."
+          else
+            git commit -m "Vendor complete game source into CartelMon"
+            git push origin HEAD:main
+          fi
