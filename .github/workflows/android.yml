@@ -26,7 +26,7 @@ jobs:
           java-version: '11'
 
       - name: Build Android debug APK
-        working-directory: GuardianMonsters/GuardianMonsters
+        working-directory: .
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :android:assembleDebug
@@ -34,7 +34,7 @@ jobs:
       - name: Place APK in repository downloads folder
         run: |
           mkdir -p downloads
-          cp GuardianMonsters/GuardianMonsters/android/build/outputs/apk/debug/*.apk downloads/CartelMon.apk
+          cp android/build/outputs/apk/debug/*.apk downloads/CartelMon.apk
           test -s downloads/CartelMon.apk
 
       - name: Commit generated APK into repository
