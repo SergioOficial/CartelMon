@@ -64,7 +64,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon --stacktrace clean :android:assembleDebug
 
-      - name: Validar APK y bibliotecas ARM64
+      - name: Validar APK, firma y bibliotecas ARM64
         shell: bash
         run: |
           set -euo pipefail
@@ -82,50 +82,72 @@ jobs:
           ls -lh "$APK"
           sha256sum "$APK"
 
-      - name: Preparar Java 17 para el SDK y el emulador
+      - name: Preparar Java 17 para el emulador
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Instalar y abrir en emulador Android
-        uses: reactivecircus/android-emulator-runner@v2
-        env:
-          ANDROID_I_WANT_MY_TCG: 'yes'
-        with:
-          api-level: 30
-          target: google_apis
-          arch: x86_64
-          profile: pixel_2
-          emulator-boot-timeout: 600
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            set -e
-            APK="android/build/outputs/apk/debug/android-debug.apk"
-            adb install -r "$APK"
-            adb logcat -c
-            adb shell am force-stop de.limbusdev.guardianmonsters
-            adb shell am start -W -n de.limbusdev.guardianmonsters/de.limbusdev.guardianmonsters.AndroidLauncher
-            sleep 25
-            adb shell pidof de.limbusdev.guardianmonsters
-            if adb logcat -d -s AndroidRuntime:E libc:F DEBUG:F | grep -E 'FATAL EXCEPTION|Fatal signal'; then
-              echo "Se detectó un cierre fatal al iniciar CartelMon."
-              exit 1
-            fi
-            adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep de.limbusdev.guardianmonsters
+      - name: Instalar imagen Android para prueba
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --install "platform-tools" "emulator" "platforms;android-28" "system-images;android-28;google_apis;x86"
+
+      - name: Crear y arrancar emulador sin wrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "no" | avdmanager create avd --force -n cartelmon-ci -k "system-images;android-28;google_apis;x86" -d pixel_2
+          emulator -avd cartelmon-ci -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel off -memory 2048 -cores 2 > /tmp/cartelmon-emulator.log 2>&1 &
+          echo $! > /tmp/cartelmon-emulator.pid
+          adb start-server
+          adb wait-for-device
+          READY=0
+          for attempt in $(seq 1 180); do
+            BOOT="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
+            if [ "$BOOT" = "1" ]; then READY=1; break; fi
+            sleep 5
+          done
+          if [ "$READY" -ne 1 ]; then
+            cat /tmp/cartelmon-emulator.log
+            echo "El emulador no completó el arranque."
+            exit 1
+          fi
+          adb shell wm dismiss-keyguard || true
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+
+      - name: Instalar, iniciar y comprobar CartelMon
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="android/build/outputs/apk/debug/android-debug.apk"
+          adb install -r "$APK"
+          adb logcat -c
+          adb shell am force-stop de.limbusdev.guardianmonsters
+          adb shell am start -W -n de.limbusdev.guardianmonsters/de.limbusdev.guardianmonsters.AndroidLauncher
+          sleep 25
+          adb shell pidof de.limbusdev.guardianmonsters
+          if adb logcat -d -s AndroidRuntime:E libc:F DEBUG:F | grep -E 'FATAL EXCEPTION|Fatal signal'; then
+            echo "Se detectó un cierre fatal al iniciar CartelMon."
+            exit 1
+          fi
+          adb shell dumpsys activity activities | grep -E 'ResumedActivity|topResumedActivity' | grep de.limbusdev.guardianmonsters
 
       - name: Publicar APK probado en el repositorio
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: success() && github.ref == 'refs/heads/main'
+        shell: bash
         run: |
           set -euo pipefail
           mkdir -p downloads
-          cp android/build/outputs/apk/debug/android-debug.apk downloads/CartelMon.apk
+          install -m 0644 android/build/outputs/apk/debug/android-debug.apk downloads/CartelMon.apk
+          test -s downloads/CartelMon.apk
+          unzip -t downloads/CartelMon.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add downloads/CartelMon.apk
-          if ! git diff --cached --quiet; then
-            git commit -m "Build: publish tested CartelMon APK"
-            git push origin HEAD:main
-          fi
+          git commit -m "Build: publish tested CartelMon APK"
+          git push origin HEAD:main
