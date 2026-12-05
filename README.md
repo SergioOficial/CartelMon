@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Proyecto-Cartels-7c3aed?style=for-the-badge" />
 
-[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://github.com/SergioOficial/CartelMon/releases/download/android-latest/CartelMon.apk)
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
 
 </div>
 
@@ -32,17 +32,17 @@ Cartels es la adaptación de este RPG de criaturas mantenida en el repositorio *
 
 <div align="center">
 
-### [⬇️ DESCARGAR CARTELMON APK](https://github.com/SergioOficial/CartelMon/releases/download/android-latest/CartelMon.apk)
+### [⬇️ DESCARGAR CARTELMON APK](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
 
-**Archivo:** `CartelMon.apk` · APK Android directo, sin ZIP.
+**Archivo:** `CartelMon.apk` · descarga directa desde la carpeta `downloads/`, sin ZIP.
 
 </div>
 
-Cada compilación correcta publica o reemplaza automáticamente el archivo `CartelMon.apk` en la versión `android-latest`. También se guarda una copia en [GitHub Actions](https://github.com/SergioOficial/CartelMon/actions) durante 30 días.
+GitHub Actions compila y valida el APK y después actualiza automáticamente `downloads/CartelMon.apk` dentro de este mismo repositorio. El botón descarga ese archivo directamente.
 
-> **Acceso:** este repositorio es privado. Para descargar el APK debes iniciar sesión en GitHub con una cuenta que tenga acceso al repositorio. La publicación Release no elimina esa restricción de privacidad.
+> **Importante:** como el repositorio es privado, el enlace funciona para cuentas que tengan acceso a CartelMon y hayan iniciado sesión en GitHub. Para que cualquier persona pueda descargarlo sin permisos, el repositorio tendría que ser público.
 
-> La compilación actual es **debug**, destinada a pruebas; no es una versión release firmada para Google Play.
+> La compilación es **debug**, destinada a pruebas; no es una versión release firmada para Google Play.
 
 ## 🧩 Base técnica conservada
 
