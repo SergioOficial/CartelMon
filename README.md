@@ -2,13 +2,13 @@
 
 # 🐾 CARTELMON
 
-### RPG de criaturas · Android
+### CARTELS · RPG de criaturas para Android
 
-**RPG de criaturas con el código y los recursos integrados directamente en este repositorio.**
+**Proyecto mantenido por [@SergioOficial](https://github.com/SergioOficial).**
 
 <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Estado-APK%20disponible-success?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Proyecto-Cartels-7c3aed?style=for-the-badge" />
 
 [![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
 
@@ -16,14 +16,14 @@
 
 ---
 
-## 🌿 Sobre el proyecto
+## 🌿 Sobre Cartels
 
-CartelMon contiene una copia local e integrada del código fuente y los recursos del RPG original. Los archivos del juego están dentro de este repositorio como archivos normales: no se usa un submódulo, no se descarga el código desde otro repositorio durante la compilación y el proyecto puede clonarse sin dependencias Git externas. Se conservan los menús, mecánicas, recursos y avisos de licencia del proyecto original.
+Cartels es la adaptación de este RPG de criaturas mantenida en el repositorio **CartelMon** por **@SergioOficial**. El código fuente, los módulos y los recursos están integrados directamente en la raíz del repositorio: no hay una carpeta contenedora del proyecto original ni un submódulo Git externo.
 
-## 🎮 Contenido del juego original
+## 🎮 Características
 
 - Exploración de mapas y movimiento en cuatro direcciones.
-- Captura y entrenamiento de criaturas.
+- Captura y entrenamiento de criaturas, llamadas **Cartels** en esta adaptación.
 - Combates por turnos con habilidades y elementos.
 - Inventario, equipo y progresión.
 - Efectos de clima y ciclos de día.
@@ -34,15 +34,15 @@ CartelMon contiene una copia local e integrada del código fuente y los recursos
 
 ### [⬇️ DESCARGAR CARTELMON APK](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
 
-**Archivo:** `CartelMon.apk` · descarga directa desde la carpeta `downloads/` del repositorio
+**Archivo:** `CartelMon.apk` · descarga directa desde `downloads/`
 
 </div>
 
-Pulsa el botón y se descargará directamente `CartelMon.apk` desde la carpeta `downloads/` del propio repositorio. GitHub Actions compila el proyecto y guarda el APK generado dentro del código; no se usa Releases ni un ZIP.
+GitHub Actions compila el proyecto y guarda el APK generado dentro del propio repositorio. No se utiliza GitHub Releases ni un ZIP.
 
-> Esta es una compilación **debug** para pruebas, no una versión release firmada para Google Play. La aplicación conserva la identidad que trae GuardianMonsters. El APK es un archivo generado por el flujo de compilación y guardado en este repositorio.
+> La compilación actual es **debug**, destinada a pruebas; no es una versión release firmada para Google Play.
 
-## 🧩 Versiones originales
+## 🧩 Base técnica conservada
 
 | Componente | Versión |
 |---|---:|
@@ -54,15 +54,15 @@ Pulsa el botón y se descargará directamente `CartelMon.apk` desde la carpeta `
 | Android min SDK | 19 |
 | Java para CI | 11 |
 
-Se mantienen las versiones del proyecto de origen para evitar mezclar dependencias incompatibles.
+Se mantienen las versiones de las dependencias originales para evitar incompatibilidades.
 
-## 🛠️ Obtener el código
+## 🛠️ Obtener y compilar el código
 
-Clona el repositorio normalmente; todo el código necesario está incluido:
+Todo el proyecto está directamente en la raíz:
 
 ```bash
 git clone https://github.com/SergioOficial/CartelMon.git
-cd CartelMon/GuardianMonsters/GuardianMonsters
+cd CartelMon
 ./gradlew :android:assembleDebug
 ```
 
@@ -72,30 +72,26 @@ En Windows:
 gradlew.bat :android:assembleDebug
 ```
 
-## 📌 Estado
+## 👤 Mantenimiento
 
-- [x] Repositorio CartelMon preparado.
-- [x] Código y recursos integrados como archivos propios del repositorio (sin submódulos).
-- [x] README decorado y licencias/origen documentados.
-- [x] Flujo de compilación Android configurado.
-- [x] APK generado correctamente en GitHub Actions.
-- [ ] Prueba de instalación en dispositivo Android.
+- **Repositorio y mantenimiento de esta adaptación:** [@SergioOficial](https://github.com/SergioOficial)
+- **Nombre del juego en esta adaptación:** Cartels
+- **Repositorio del proyecto original:** [lucidtanooki/guardian_monsters](https://github.com/lucidtanooki/guardian_monsters)
+
+Esta es una adaptación independiente; no es una publicación oficial ni está afiliada o respaldada por los autores del proyecto original.
+
+## 📜 Créditos y licencias
+
+El código base original fue desarrollado por sus autores y se distribuye bajo **Apache License 2.0**. Se conservan sus avisos de copyright, junto con las licencias y atribuciones individuales de fuentes, música, efectos de sonido, gráficos y dependencias.
+
+**Importante:** los nombres que aparecen como titulares de copyright o autores en las licencias no se sustituyen por el nombre del mantenedor. Esos avisos identifican a sus creadores reales y deben permanecer para respetar las licencias. La autoría y mantenimiento de esta adaptación se identifican por separado arriba.
+
+Consulta `LICENSE.txt` y `third-party-notes/` para ver los avisos completos.
 
 ---
 
-<details>
-<summary>📜 Origen, créditos y licencias</summary>
-
-**Crédito del proyecto original:** GuardianMonsters, desarrollado originalmente por sus autores en [lucidtanooki/guardian_monsters](https://github.com/lucidtanooki/guardian_monsters). El código se incorpora aquí localmente; este repositorio no es un fork ni depende del repositorio externo para compilar.
-
-Se conserva el código original y sus avisos de copyright. Según la documentación del proyecto, el código de GuardianMonsters está bajo **Apache License 2.0**. Los recursos gráficos y componentes de terceros tienen licencias propias; el proyecto original identifica recursos CC-BY-3.0 y otras licencias.
-
-Antes de redistribuir el APK o cualquier recurso, deben conservarse los avisos y atribuciones aplicables. Consulta los archivos de licencia y `GuardianMonsters/third-party-notes/` dentro del código original. Este README no sustituye ni elimina esos avisos.
-
-</details>
-
 <div align="center">
 
-**CartelMon · Compilación comunitaria de GuardianMonsters**
+**CartelMon · Cartels · Mantenido por @SergioOficial**
 
 </div>
