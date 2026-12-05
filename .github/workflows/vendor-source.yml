@@ -21,18 +21,21 @@ jobs:
           fetch-depth: 0
           submodules: false
 
-      - name: Download the original source snapshot
-        run: |
-          curl --fail --location --retry 3 --output /tmp/guardian-monsters.tar.gz https://codeload.github.com/lucidtanooki/guardian_monsters/tar.gz/a392c8aafa61ee2aca489d9dae16c37ee6d0091f
-          mkdir -p /tmp/guardian-monsters
-          tar -xzf /tmp/guardian-monsters.tar.gz --strip-components=1 -C /tmp/guardian-monsters
+      - name: Checkout original source and download Git LFS assets
+        uses: actions/checkout@v4
+        with:
+          repository: lucidtanooki/guardian_monsters
+          ref: a392c8aafa61ee2aca489d9dae16c37ee6d0091f
+          path: _guardian_source
+          lfs: true
+          persist-credentials: false
 
       - name: Replace the submodule pointer with normal repository files
         run: |
           git rm --cached -f GuardianMonsters
           rm -rf GuardianMonsters
           mkdir -p GuardianMonsters
-          rsync -a --exclude='.git' /tmp/guardian-monsters/ GuardianMonsters/
+          rsync -a --exclude='.git' _guardian_source/ GuardianMonsters/
           rm -f .gitmodules
           git add -A GuardianMonsters
           test -f GuardianMonsters/GuardianMonsters/gradlew
