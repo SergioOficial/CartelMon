@@ -10,13 +10,14 @@ permissions:
 
 jobs:
   build:
-    name: Build and publish CartelMon APK
+    name: Build CartelMon APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout CartelMon and source
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
 
       - name: Set up Java 11
         uses: actions/setup-java@v4
@@ -30,27 +31,20 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon :android:assembleDebug
 
-      - name: Prepare direct-download APK
+      - name: Place APK in repository downloads folder
         run: |
-          mkdir -p release
-          cp GuardianMonsters/GuardianMonsters/android/build/outputs/apk/debug/*.apk release/CartelMon.apk
-          test -s release/CartelMon.apk
+          mkdir -p downloads
+          cp GuardianMonsters/GuardianMonsters/android/build/outputs/apk/debug/*.apk downloads/CartelMon.apk
+          test -s downloads/CartelMon.apk
 
-      - name: Upload installable debug APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: CartelMon-debug-apk
-          path: release/CartelMon.apk
-          if-no-files-found: error
-          retention-days: 30
-
-      - name: Publish APK as a direct-download GitHub Release asset
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit generated APK into repository
         run: |
-          if gh release view android-latest >/dev/null 2>&1; then
-            gh release upload android-latest release/CartelMon.apk --clobber
-            gh release edit android-latest --title "CartelMon Android" --notes "APK Android de CartelMon. Descarga directa: CartelMon.apk. Compilación debug para pruebas; conserva el proyecto original GuardianMonsters y sus licencias." --latest
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/CartelMon.apk
+          if git diff --cached --quiet; then
+            echo "El APK no cambió; no hay nada que guardar."
           else
-            gh release create android-latest release/CartelMon.apk --title "CartelMon Android" --notes "APK Android de CartelMon. Descarga directa: CartelMon.apk. Compilación debug para pruebas; conserva el proyecto original GuardianMonsters y sus licencias." --latest --target "${{ github.sha }}"
+            git commit -m "Build: update generated CartelMon.apk"
+            git push origin HEAD:main
           fi
