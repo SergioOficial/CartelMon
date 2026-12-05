@@ -10,6 +10,7 @@ on:
       - '**/*.gradle'
       - '**/*.properties'
       - 'Assets/**'
+      - '.github/workflows/android.yml'
       - 'android/**'
       - 'assets/**'
       - 'battle/**'
@@ -31,7 +32,6 @@ on:
       - 'settings.gradle'
       - 'gradle.properties'
       - 'README.md'
-      - '.github/workflows/android.yml'
   workflow_dispatch:
 
 permissions:
@@ -53,7 +53,7 @@ jobs:
           fetch-depth: 0
           lfs: true
 
-      - name: Preparar Java 11
+      - name: Preparar Java 11 para Gradle
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -81,6 +81,14 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
           ls -lh "$APK"
           sha256sum "$APK"
+
+      # sdkmanager from the current Android SDK requires Java 17 (class-file 61).
+      # The legacy Gradle/Android Gradle Plugin build above remains on Java 11.
+      - name: Preparar Java 17 para el SDK y el emulador
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
       - name: Instalar y abrir en emulador Android
         uses: reactivecircus/android-emulator-runner@v2
