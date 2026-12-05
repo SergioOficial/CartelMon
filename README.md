@@ -4,7 +4,7 @@
 
 ### RPG de criaturas · Android
 
-**Proyecto basado en GuardianMonsters, conservando su juego original.**
+**RPG de criaturas con el código y los recursos integrados directamente en este repositorio.**
 
 <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
@@ -18,7 +18,7 @@
 
 ## 🌿 Sobre el proyecto
 
-CartelMon es el repositorio desde el que se prepara una compilación Android del RPG **GuardianMonsters**. Se conserva el proyecto original: su nombre dentro del juego, sus menús, sus mecánicas, sus recursos y su estructura. No se reemplaza el origen ni se presenta el trabajo original como creado desde cero.
+CartelMon contiene una copia local e integrada del código fuente y los recursos del RPG original. Los archivos del juego están dentro de este repositorio como archivos normales: no se usa un submódulo, no se descarga el código desde otro repositorio durante la compilación y el proyecto puede clonarse sin dependencias Git externas. Se conservan los menús, mecánicas, recursos y avisos de licencia del proyecto original.
 
 ## 🎮 Contenido del juego original
 
@@ -34,7 +34,7 @@ CartelMon es el repositorio desde el que se prepara una compilación Android del
 
 ### [⬇️ DESCARGAR CARTELMON APK](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
 
-**Archivo:** `CartelMon.apk` · descarga directa desde GitHub Releases
+**Archivo:** `CartelMon.apk` · descarga directa desde la carpeta `downloads/` del repositorio
 
 </div>
 
@@ -58,10 +58,10 @@ Se mantienen las versiones del proyecto de origen para evitar mezclar dependenci
 
 ## 🛠️ Obtener el código
 
-Clona el repositorio incluyendo el submódulo:
+Clona el repositorio normalmente; todo el código necesario está incluido:
 
 ```bash
-git clone --recurse-submodules https://github.com/SergioOficial/CartelMon.git
+git clone https://github.com/SergioOficial/CartelMon.git
 cd CartelMon/GuardianMonsters/GuardianMonsters
 ./gradlew :android:assembleDebug
 ```
@@ -75,7 +75,7 @@ gradlew.bat :android:assembleDebug
 ## 📌 Estado
 
 - [x] Repositorio CartelMon preparado.
-- [x] Código original enlazado sin eliminar su procedencia.
+- [x] Código y recursos integrados como archivos propios del repositorio (sin submódulos).
 - [x] README decorado y licencias/origen documentados.
 - [x] Flujo de compilación Android configurado.
 - [x] APK generado correctamente en GitHub Actions.
@@ -86,7 +86,7 @@ gradlew.bat :android:assembleDebug
 <details>
 <summary>📜 Origen, créditos y licencias</summary>
 
-**Proyecto original:** [GuardianMonsters — repositorio de origen](https://github.com/lucidtanooki/guardian_monsters).
+**Crédito del proyecto original:** GuardianMonsters, desarrollado originalmente por sus autores en [lucidtanooki/guardian_monsters](https://github.com/lucidtanooki/guardian_monsters). El código se incorpora aquí localmente; este repositorio no es un fork ni depende del repositorio externo para compilar.
 
 Se conserva el código original y sus avisos de copyright. Según la documentación del proyecto, el código de GuardianMonsters está bajo **Apache License 2.0**. Los recursos gráficos y componentes de terceros tienen licencias propias; el proyecto original identifica recursos CC-BY-3.0 y otras licencias.
 
