@@ -32,7 +32,6 @@ jobs:
 
       - name: Replace the submodule pointer with normal repository files
         run: |
-          git rm --cached -f GuardianMonsters
           rm -rf GuardianMonsters
           mkdir -p GuardianMonsters
           rsync -a --exclude='.git' _guardian_source/ GuardianMonsters/
