@@ -1,4 +1,4 @@
-name: Compilar y publicar CartelMon APK
+name: Compilar CartelMon APK
 
 on:
   push:
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   build-apk:
-    name: Compilar y publicar APK Android
+    name: Compilar y guardar APK en el repositorio
     runs-on: ubuntu-24.04
     steps:
       - name: Descargar el código
@@ -44,7 +44,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon clean :android:assembleDebug
 
-      - name: Validar y preparar APK
+      - name: Validar y colocar APK en downloads
         shell: bash
         run: |
           set -euxo pipefail
@@ -53,16 +53,16 @@ jobs:
           test -s "$APK"
           file "$APK"
           unzip -t "$APK"
-          mkdir -p build
           AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n 1)"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           test -x "$AAPT"
           test -x "$APKSIGNER"
           "$AAPT" dump badging "$APK" | head -n 8
           "$APKSIGNER" verify --verbose "$APK"
-          cp "$APK" build/CartelMon.apk
-          sha256sum build/CartelMon.apk
-          ls -lh build/CartelMon.apk
+          mkdir -p downloads
+          cp "$APK" downloads/CartelMon.apk
+          sha256sum downloads/CartelMon.apk
+          ls -lh downloads/CartelMon.apk
 
       - name: Comprobar que esta compilación es la última de main
         id: latest
@@ -74,30 +74,26 @@ jobs:
             echo "is_latest=true" >> "$GITHUB_OUTPUT"
           else
             echo "is_latest=false" >> "$GITHUB_OUTPUT"
-            echo "Esta compilación quedó detrás de main; no reemplazará el APK más reciente."
+            echo "Esta compilación quedó detrás de main; no reemplazará el APK actual."
           fi
 
-      - name: Publicar descarga directa
+      - name: Guardar APK en el repositorio
         if: steps.latest.outputs.is_latest == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: android-latest
-          name: CartelMon - APK más reciente
-          body: |
-            CartelMon / Cartels para Android.
-            APK debug compilado y verificado automáticamente.
-            Descarga CartelMon.apk e instálalo en tu dispositivo Android.
-          files: build/CartelMon.apk
-          overwrite_files: true
-          make_latest: true
-          fail_on_unmatched_files: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/CartelMon.apk
+          if git diff --cached --quiet; then
+            echo "El APK no cambió."
+          else
+            git commit -m "Build: update CartelMon APK"
+            git push origin HEAD:main
+          fi
 
       - name: Guardar copia descargable en GitHub Actions
         uses: actions/upload-artifact@v4
         with:
           name: CartelMon-APK
-          path: build/CartelMon.apk
+          path: downloads/CartelMon.apk
           if-no-files-found: error
           retention-days: 30
