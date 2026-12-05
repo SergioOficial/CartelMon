@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Estado-APK%20disponible-success?style=for-the-badge" />
 
-[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://github.com/SergioOficial/CartelMon/actions/runs/47531859722)
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://github.com/SergioOficial/CartelMon/releases/download/android-latest/CartelMon.apk)
 
 </div>
 
@@ -32,15 +32,15 @@ CartelMon es el repositorio desde el que se prepara una compilación Android del
 
 <div align="center">
 
-### [⬇️ DESCARGAR CARTELMON APK](https://github.com/SergioOficial/CartelMon/actions/runs/47531859722)
+### [⬇️ DESCARGAR CARTELMON APK](https://github.com/SergioOficial/CartelMon/releases/download/android-latest/CartelMon.apk)
 
-**Archivo:** `CartelMon-debug-apk` · **Tamaño:** aproximadamente 10 MB
+**Archivo:** `CartelMon.apk` · descarga directa desde GitHub Releases
 
 </div>
 
-Pulsa el botón de descarga y, en la página de GitHub Actions, baja hasta **Artifacts** para descargar `CartelMon-debug-apk`. El archivo descargado es un ZIP que contiene el APK.
+Pulsa el botón y se descargará directamente `CartelMon.apk`, sin entrar en Actions ni extraer archivos ZIP. El enlace apunta al APK publicado en la versión `android-latest`.
 
-> Esta es una compilación **debug** para pruebas, no una versión release firmada para Google Play. La aplicación conserva la identidad que trae GuardianMonsters. Para descargar el artefacto de Actions necesitas acceso al repositorio en GitHub.
+> Esta es una compilación **debug** para pruebas, no una versión release firmada para Google Play. La aplicación conserva la identidad que trae GuardianMonsters. La descarga se sirve desde GitHub Releases.
 
 ## 🧩 Versiones originales
 
