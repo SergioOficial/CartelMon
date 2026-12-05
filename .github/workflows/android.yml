@@ -18,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: cartelmon-android-${{ github.run_id }}
@@ -79,6 +80,7 @@ jobs:
           fi
 
       - name: Guardar APK en el repositorio
+        id: save_apk
         if: steps.latest.outputs.is_latest == 'true'
         run: |
           git config user.name "github-actions[bot]"
@@ -86,10 +88,19 @@ jobs:
           git add downloads/CartelMon.apk
           if git diff --cached --quiet; then
             echo "El APK no cambió."
+            echo "created=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "Build: update CartelMon APK"
             git push origin HEAD:main
+            echo "created=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Crear comprobación para el commit final de main
+        if: steps.save_apk.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run android.yml --ref main
 
       - name: Guardar copia descargable en GitHub Actions
         uses: actions/upload-artifact@v4
