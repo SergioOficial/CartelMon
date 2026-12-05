@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Proyecto-Cartels-7c3aed?style=for-the-badge" />
 
-[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://github.com/SergioOficial/CartelMon/releases/download/android-latest/CartelMon.apk)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 ## 🌿 Sobre Cartels
 
-Cartels es la adaptación de este RPG de criaturas mantenida en el repositorio **CartelMon** por **@SergioOficial**. El código fuente, los módulos y los recursos están integrados directamente en la raíz del repositorio: no hay una carpeta contenedora del proyecto original ni un submódulo Git externo.
+Cartels es la adaptación de este RPG de criaturas mantenida en el repositorio **CartelMon** por **@SergioOficial**. El código fuente, los módulos y los recursos están integrados directamente en la raíz del repositorio.
 
 ## 🎮 Características
 
@@ -32,13 +32,15 @@ Cartels es la adaptación de este RPG de criaturas mantenida en el repositorio *
 
 <div align="center">
 
-### [⬇️ DESCARGAR CARTELMON APK](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
+### [⬇️ DESCARGAR CARTELMON APK](https://github.com/SergioOficial/CartelMon/releases/download/android-latest/CartelMon.apk)
 
-**Archivo:** `CartelMon.apk` · descarga directa desde `downloads/`
+**Archivo:** `CartelMon.apk` · APK Android directo, sin ZIP.
 
 </div>
 
-GitHub Actions compila el proyecto y guarda el APK generado dentro del propio repositorio. No se utiliza GitHub Releases ni un ZIP.
+Cada compilación correcta publica o reemplaza automáticamente el archivo `CartelMon.apk` en la versión `android-latest`. También se guarda una copia en [GitHub Actions](https://github.com/SergioOficial/CartelMon/actions) durante 30 días.
+
+> **Acceso:** este repositorio es privado. Para descargar el APK debes iniciar sesión en GitHub con una cuenta que tenga acceso al repositorio. La publicación Release no elimina esa restricción de privacidad.
 
 > La compilación actual es **debug**, destinada a pruebas; no es una versión release firmada para Google Play.
 
@@ -57,8 +59,6 @@ GitHub Actions compila el proyecto y guarda el APK generado dentro del propio re
 Se mantienen las versiones de las dependencias originales para evitar incompatibilidades.
 
 ## 🛠️ Obtener y compilar el código
-
-Todo el proyecto está directamente en la raíz:
 
 ```bash
 git clone https://github.com/SergioOficial/CartelMon.git
@@ -84,7 +84,7 @@ Esta es una adaptación independiente; no es una publicación oficial ni está a
 
 El código base original fue desarrollado por sus autores y se distribuye bajo **Apache License 2.0**. Se conservan sus avisos de copyright, junto con las licencias y atribuciones individuales de fuentes, música, efectos de sonido, gráficos y dependencias.
 
-**Importante:** los nombres que aparecen como titulares de copyright o autores en las licencias no se sustituyen por el nombre del mantenedor. Esos avisos identifican a sus creadores reales y deben permanecer para respetar las licencias. La autoría y mantenimiento de esta adaptación se identifican por separado arriba.
+Los nombres que aparecen como titulares de copyright o autores en las licencias identifican a sus creadores reales y se mantienen. La autoría y el mantenimiento de esta adaptación se identifican por separado.
 
 Consulta `LICENSE.txt` y `third-party-notes/` para ver los avisos completos.
 
