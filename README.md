@@ -2,23 +2,23 @@
 
 # 🐾 CARTELMON
 
-### Captura · Entrena · Combate
+### RPG de criaturas · Android
 
-**Un RPG de criaturas para Android, con identidad propia.**
+**Proyecto basado en GuardianMonsters, conservando su juego original.**
 
 <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Status-en%20desarrollo-orange?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Estado-en%20preparación-orange?style=for-the-badge" />
 
 </div>
 
 ---
 
-## 🌿 Sobre el juego
+## 🌿 Sobre el proyecto
 
-CartelMon es un RPG de exploración, captura, entrenamiento y combate de criaturas. La primera versión Android parte de una base 2D ya existente y se está adaptando progresivamente con nombre, paquete y presentación propios.
+CartelMon es el repositorio desde el que se prepara una compilación Android del RPG **GuardianMonsters**. Se conserva el proyecto original: su nombre dentro del juego, sus menús, sus mecánicas, sus recursos y su estructura. No se reemplaza el origen ni se presenta el trabajo original como creado desde cero.
 
-## 🎮 Características de la base jugable
+## 🎮 Contenido del juego original
 
 - Exploración de mapas y movimiento en cuatro direcciones.
 - Captura y entrenamiento de criaturas.
@@ -26,38 +26,34 @@ CartelMon es un RPG de exploración, captura, entrenamiento y combate de criatur
 - Inventario, equipo y progresión.
 - Efectos de clima y ciclos de día.
 
-> CartelMon no es todavía un juego 3D tipo Pixelmon. La base actual es un RPG 2D; las funciones nuevas se incorporarán y probarán por etapas.
+## 📱 Compilación Android
 
-## 📱 Descargar y compilar
-
-Los APK se generan mediante GitHub Actions cuando se actualiza el proyecto o se ejecuta manualmente el flujo **Android APK**. El primer trabajo automático se iniciará con el siguiente cambio en la rama `main`.
+El flujo **Android APK** prepara una compilación de prueba a partir del código original incluido como submódulo.
 
 1. Abre la pestaña **Actions**.
 2. Selecciona **Android APK**.
-3. Entra en la ejecución más reciente que haya terminado correctamente.
+3. Abre la ejecución más reciente que haya terminado correctamente.
 4. Descarga el artefacto **CartelMon-debug-apk**.
 
-El APK debug queda firmado para instalación de prueba. Todavía no hay una versión de lanzamiento firmada para publicar en tiendas.
+El artefacto se guarda con ese nombre para identificar la compilación de este repositorio. La aplicación conserva la identidad que trae GuardianMonsters. Es un APK debug para pruebas, no una versión release firmada para tiendas.
 
-## 🧩 Tecnología y compatibilidad
+## 🧩 Versiones originales
 
-| Componente | Versión base |
+| Componente | Versión |
 |---|---:|
 | Gradle Wrapper | 7.1 |
 | Android Gradle Plugin | 4.1.3 |
 | Kotlin | 1.4.32 |
 | libGDX | 1.10.0 |
-| Compile SDK | 30 |
-| Min SDK | 19 |
-| Java | 11 en CI |
+| Android compile SDK | 30 |
+| Android min SDK | 19 |
+| Java para CI | 11 |
 
-Se conserva el conjunto de versiones de la base original para evitar incompatibilidades por actualizaciones aisladas. La compilación de CI sirve para detectar fallos; la compatibilidad final debe comprobarse en dispositivos reales.
+Se mantienen las versiones del proyecto de origen para evitar mezclar dependencias incompatibles.
 
-## 🛠️ Desarrollo
+## 🛠️ Obtener el código
 
-El código base se incorpora como submódulo en `GuardianMonsters/`. El script `scripts/brand_android.py` aplica la identidad Android de CartelMon durante la compilación sin alterar el historial del proyecto upstream.
-
-Para compilar localmente:
+Clona el repositorio incluyendo el submódulo:
 
 ```bash
 git clone --recurse-submodules https://github.com/SergioOficial/CartelMon.git
@@ -65,29 +61,36 @@ cd CartelMon/GuardianMonsters/GuardianMonsters
 ./gradlew :android:assembleDebug
 ```
 
-En Windows usa `gradlew.bat :android:assembleDebug`.
+En Windows:
 
-## 📌 Estado del proyecto
+```bat
+gradlew.bat :android:assembleDebug
+```
 
-- [x] Repositorio propio y nombre CartelMon.
-- [x] Identidad Android propia aplicada durante CI.
-- [x] Flujo automático para generar APK de prueba.
-- [ ] Adaptación de menús, interfaz y controles táctiles.
-- [ ] Sustituir progresivamente criaturas, mapas y recursos por contenido original.
-- [ ] Pruebas de rendimiento y compatibilidad en Android.
-- [ ] Firma de una versión release para distribución.
+## 📌 Estado
+
+- [x] Repositorio CartelMon preparado.
+- [x] Código original enlazado sin eliminar su procedencia.
+- [x] README decorado y licencias/origen documentados.
+- [x] Flujo de compilación Android configurado.
+- [ ] APK generado y comprobado.
+- [ ] Prueba de instalación en dispositivo Android.
 
 ---
 
 <details>
-<summary>📜 Créditos y licencias</summary>
+<summary>📜 Origen, créditos y licencias</summary>
 
-CartelMon utiliza como punto de partida el proyecto [GuardianMonsters](https://github.com/lucidtanooki/guardian_monsters). Su código se distribuye bajo Apache-2.0 y sus recursos gráficos indican CC-BY-3.0 y licencias de terceros. Se mantienen las atribuciones y avisos exigidos por cada licencia; consulta `GuardianMonsters/third-party-notes/` antes de redistribuir.
+**Proyecto original:** [GuardianMonsters — repositorio de origen](https://github.com/lucidtanooki/guardian_monsters).
+
+Se conserva el código original y sus avisos de copyright. Según la documentación del proyecto, el código de GuardianMonsters está bajo **Apache License 2.0**. Los recursos gráficos y componentes de terceros tienen licencias propias; el proyecto original identifica recursos CC-BY-3.0 y otras licencias.
+
+Antes de redistribuir el APK o cualquier recurso, deben conservarse los avisos y atribuciones aplicables. Consulta los archivos de licencia y `GuardianMonsters/third-party-notes/` dentro del código original. Este README no sustituye ni elimina esos avisos.
 
 </details>
 
 <div align="center">
 
-**CartelMon · Proyecto de SergioOficial**
+**CartelMon · Compilación comunitaria de GuardianMonsters**
 
 </div>
