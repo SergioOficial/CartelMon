@@ -16,7 +16,7 @@ import de.limbusdev.guardianmonsters.ui.Constant;
 /** CreditsScreenWidget */
 public class CreditsScreenWidget extends WidgetGroup {
 
-    private VerticalGroup credits;
+    private final VerticalGroup credits;
 
     public CreditsScreenWidget(Skin skin) {
         super();
@@ -36,35 +36,36 @@ public class CreditsScreenWidget extends WidgetGroup {
         originalLogo.setAlign(Align.top);
         credits.addActorAt(0, originalLogo);
 
-        Image sergioBanner = new Image(Services.Media().getTexture(AssetPath.Textures.SERGIO_DEV_BANNER));
-        sergioBanner.setSize(256, 128);
-        sergioBanner.setAlign(Align.center);
+        // SVG source banner is stored at Assets/Images/Logos/source/sergio-dev-banner.svg.
+        // LibGDX Texture does not load SVG directly, so keep the in-game credit vector-safe.
+        Label sergioBanner = new Label("◆ SERGIO DEV ◆", skin, "default-white");
+        sergioBanner.setAlignment(Align.center);
         credits.addActorAt(1, sergioBanner);
 
-        String creditText = "Sergio Dev\\n\\nMarca y aportes para esta edición de CartelMon\\n\\nDesarrollado originalmente por\\nGeorg Eckert (limbusdev 2017)";
+        String creditText = "Sergio Dev\n\nMarca y aportes para esta edición de CartelMon\n\nDesarrollado originalmente por\nGeorg Eckert (limbusdev 2017)";
         Label creditLabel = new Label(creditText, skin, "default-white");
         creditLabel.setAlignment(Align.top, Align.center);
         credits.addActorAt(2, creditLabel);
 
         creditText =
-            "Arte\\n\\n" +
-            "Monstruos: Moritz, Maria-Christin y Georg Eckert\\n\\n\\n" +
+            "Arte\n\n" +
+            "Monstruos: Moritz, Maria-Christin y Georg Eckert\n\n\n" +
             "Plantillas de personajes: PlayerRed-1";
         creditLabel = new Label(creditText, skin, "default-white");
         creditLabel.setAlignment(Align.top, Align.center);
         credits.addActorAt(3, creditLabel);
 
         creditText =
-            "Música\\n\\n" +
-            "Música de Matthew Pablo\\n" +
-            "http://www.matthewpablo.com\\n\\n" +
-            "The Last Encounter (tema de combate)\\n" +
+            "Música\n\n" +
+            "Música de Matthew Pablo\n" +
+            "http://www.matthewpablo.com\n\n" +
+            "The Last Encounter (tema de combate)\n" +
             "Liveley Meadow (fanfarrias y canción de victoria)" +
-            "\\n\\n\\n\\n" +
-            "Música de otros artistas\\n\\n" +
-            "City Loop de Homingstar (CC-BY-SA-3.0)\\n\\n" +
-            "CalmBGM de syncopika (CC-BY-3.0)\\n\\n" +
-            "XXXXXX, escrito y producido\\npor Ove Melaa (Omsofware@hotmail.com)";
+            "\n\n\n\n" +
+            "Música de otros artistas\n\n" +
+            "City Loop de Homingstar (CC-BY-SA-3.0)\n\n" +
+            "CalmBGM de syncopika (CC-BY-3.0)\n\n" +
+            "XXXXXX, escrito y producido\npor Ove Melaa (Omsofware@hotmail.com)";
         creditLabel = new Label(creditText, skin, "default-white");
         creditLabel.setAlignment(Align.top, Align.center);
         credits.addActorAt(4, creditLabel);
