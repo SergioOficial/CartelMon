@@ -94,16 +94,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p downloads
-          install -m 0644 android/build/outputs/apk/debug/android-debug.apk downloads/CartelMon.apk
-          test -s downloads/CartelMon.apk
-          unzip -t downloads/CartelMon.apk
+          install -m 0644 android/build/outputs/apk/debug/android-debug.apk downloads/Monstruos-Guardianes.apk
+          test -s downloads/Monstruos-Guardianes.apk
+          unzip -t downloads/Monstruos-Guardianes.apk
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloads/CartelMon.apk
+          git add downloads/Monstruos-Guardianes.apk
           if git diff --cached --quiet; then
             echo "El APK publicado ya está actualizado."
           else
-            git commit -m "Build: publish validated CartelMon APK"
+            git commit -m "Build: publish validated Monstruos Guardianes APK"
             git push origin HEAD:main
           fi
 
@@ -117,15 +117,15 @@ jobs:
           APK="android/build/outputs/apk/debug/android-debug.apk"
           NOTES="$(mktemp)"
           cat > "$NOTES" <<'EOF'
-          CartelMon para Android.
+          Monstruos Guardianes para Android.
           
           APK compilada y validada automáticamente con GitHub Actions.
           Incluye validación de firma, paquete, orientación horizontal y bibliotecas nativas ARM64.
           EOF
           if gh release view android-latest >/dev/null 2>&1; then
-            gh release edit android-latest --title "CartelMon Android" --notes-file "$NOTES"
+            gh release edit android-latest --title "Monstruos Guardianes Android" --notes-file "$NOTES"
           else
-            gh release create android-latest --title "CartelMon Android" --notes-file "$NOTES"
+            gh release create android-latest --title "Monstruos Guardianes Android" --notes-file "$NOTES"
           fi
-          gh release upload android-latest "$APK#CartelMon.apk" --clobber
+          gh release upload android-latest "$APK#Monstruos-Guardianes.apk" --clobber
           gh release view android-latest
