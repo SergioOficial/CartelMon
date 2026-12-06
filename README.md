@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Idioma-Español-orange?style=for-the-badge" />
 
-[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/CartelMon.apk)
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/Monstruos-Guardianes.apk)
 
 </div>
 
@@ -30,9 +30,9 @@ Moustro Guardian es una adaptación del proyecto original **Guardian Monsters**,
 
 <div align="center">
 
-### [⬇️ DESCARGAR MOUSTRO GUARDIAN (APK)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/CartelMon.apk)
+### [⬇️ DESCARGAR MOUSTRO GUARDIAN (APK)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/Monstruos-Guardianes.apk)
 
-**Descarga directa:** `downloads/CartelMon.apk` · archivo APK.
+**Descarga directa:** `downloads/Monstruos-Guardianes.apk` · archivo APK.
 
 </div>
 
