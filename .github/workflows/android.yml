@@ -39,7 +39,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: cartelmon-android-${{ github.ref }}
+  group: cartelmon-android-apk-validation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
