@@ -17,7 +17,7 @@ import de.limbusdev.guardianmonsters.services.Services;
 import de.limbusdev.guardianmonsters.ui.Constant;
 
 /**
- * Pantalla de presentación de CartelMon.
+ * Pantalla de presentación de Monstruos Guardianes.
  */
 public class StartScreenWidget extends WidgetGroup {
 
@@ -44,9 +44,8 @@ public class StartScreenWidget extends WidgetGroup {
         logo.setPosition(Constant.WIDTH / 2, Constant.HEIGHT / 2, Align.center);
         group.addActor(logo);
 
-        // Identidad visible del proyecto, incluso si el logo gráfico no carga.
-        Label titleLabel = new Label("CARTELMON", Services.UI().getDefaultSkin(), "trans-white");
-        titleLabel.setFontScale(1.8f);
+        Label titleLabel = new Label("MONSTRUOS GUARDIANES", Services.UI().getDefaultSkin(), "trans-white");
+        titleLabel.setFontScale(1.35f);
         titleLabel.setAlignment(Align.center);
         titleLabel.setPosition(Constant.WIDTH / 2, Constant.HEIGHT / 2 + 52, Align.center);
         group.addActor(titleLabel);
