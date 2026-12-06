@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
 <img src="https://img.shields.io/badge/Idioma-Español-orange?style=for-the-badge" />
 
-[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/Moustro_Guardian/main/downloads/CartelMon.apk)
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/CartelMon.apk)
 
 </div>
 
@@ -30,21 +30,23 @@ Moustro Guardian es una adaptación del proyecto original **Guardian Monsters**,
 
 <div align="center">
 
-### [⬇️ DESCARGAR MOUSTRO GUARDIAN (APK)](https://raw.githubusercontent.com/SergioOficial/Moustro_Guardian/main/downloads/CartelMon.apk)
+### [⬇️ DESCARGAR MOUSTRO GUARDIAN (APK)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/CartelMon.apk)
 
 **Descarga directa:** `downloads/CartelMon.apk` · archivo APK.
 
 </div>
 
-El proyecto incluye un flujo de GitHub Actions para compilar la aplicación Android. La existencia del archivo APK no significa que todas las funciones hayan sido probadas en un dispositivo; los errores de conversaciones con NPC y del tutorial siguen pendientes de validación.
+La APK se compila mediante GitHub Actions. La compilación correcta verifica que el proyecto genera el paquete Android, pero no sustituye las pruebas completas en un teléfono.
 
 ## 🌎 Traducción al español
 
-La localización al español está en progreso. Ya existen traducciones para la interfaz general, varios textos de mapas, combates, ataques, elementos e inventario.
+Se han completado las traducciones de las claves presentes en los archivos de interfaz general, mapas incluidos, ataques, combates, elementos, inventario y descripciones de criaturas. Los nombres propios de las criaturas y términos propios del universo se conservan cuando corresponde.
 
-**Todavía no es una traducción completa:** el archivo de nombres y descripciones de criaturas (`monsters.properties`) no tiene su correspondiente `monsters_es.properties`, y hay textos de mapas que deben revisarse y completar. No se presenta el juego como totalmente traducido hasta terminar esa revisión.
+Los archivos de idioma están en `android/assets/l18n/`. Si un texto es un nombre propio, una denominación del juego o un término que conviene conservar, se deja en su forma original.
 
-Los archivos de idioma están en `android/assets/l18n/`.
+## 🗨️ Conversaciones y escenas
+
+Se corrigió el lector de escenas para que interprete la propiedad `scenes` que utiliza la configuración de los mapas. Antes esperaba una propiedad llamada `actions`, por lo que podía dejar vacía la secuencia del tutorial y de las escenas automáticas.
 
 ## 🧰 Compilar desde el código fuente
 
@@ -52,16 +54,16 @@ Requisitos: JDK 11 y Android SDK.
 
 **Linux / macOS**
 ```bash
-git clone https://github.com/SergioOficial/Moustro_Guardian.git
-cd Moustro_Guardian
+git clone https://github.com/SergioOficial/Monstruos_Guardianes.git
+cd Monstruos_Guardianes
 chmod +x gradlew
 ./gradlew clean :android:assembleDebug
 ```
 
 **Windows**
 ```bat
-git clone https://github.com/SergioOficial/Moustro_Guardian.git
-cd Moustro_Guardian
+git clone https://github.com/SergioOficial/Monstruos_Guardianes.git
+cd Monstruos_Guardianes
 gradlew.bat clean :android:assembleDebug
 ```
 
@@ -79,7 +81,7 @@ El APK de depuración se genera en:
 ## 👥 Créditos y atribuciones
 
 **Adaptación de esta edición**
-- **SERGIO DEV** — mantenimiento del repositorio, adaptación y traducción al español en progreso, y aportes a esta edición.
+- **SERGIO DEV** — mantenimiento del repositorio, adaptación y traducción al español.
 
 **Proyecto original**
 - [Guardian Monsters — proyecto original](https://github.com/lucidtanooki/guardian_monsters).
