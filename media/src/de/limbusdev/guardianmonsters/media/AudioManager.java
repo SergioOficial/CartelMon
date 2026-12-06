@@ -10,14 +10,10 @@ import net.dermetfan.gdx.assets.AnnotationAssetManager;
 
 import de.limbusdev.guardianmonsters.assets.paths.AssetPath;
 
-/**
- * @author Georg Eckert
- */
+/** Audio playback manager for background music and sound effects. */
 public class AudioManager implements IAudioManager
 {
-
     private String currentlyPlayingBGMusic;
-
     private final AnnotationAssetManager assets;
 
     public AudioManager()
@@ -31,58 +27,58 @@ public class AudioManager implements IAudioManager
     @Override
     public void playSound(String path)
     {
-        Sound sfx = assets.get(path,Sound.class);
-        sfx.play();
+        if (path == null || path.isEmpty()) return;
+        Sound sfx = assets.get(path, Sound.class);
+        if (sfx != null) sfx.play();
     }
 
     @Override
     public void playMusic(String path)
     {
-        // TODO
-//        Music music = assets.get(path,Music.class);
-//
-//        // If there is music playing, check, whether it is the same, like the requested
-//        if(currentlyPlayingBGMusic != null && !path.equals(currentlyPlayingBGMusic)) {
-//            Music currentMusic = assets.get(currentlyPlayingBGMusic,Music.class);
-//            currentMusic.stop();
-//        }
-//
-//        // Prevents Music from starting again, if it is already playing
-//        if(!music.isPlaying())
-//            music.play();
-//
-//        // Store path of currently playing music
-//        currentlyPlayingBGMusic = path;
-
+        if (path == null || path.isEmpty()) return;
+        if (path.equals(currentlyPlayingBGMusic)) {
+            Music current = assets.get(path, Music.class);
+            if (!current.isPlaying()) current.play();
+            return;
+        }
+        if (currentlyPlayingBGMusic != null) {
+            Music previous = assets.get(currentlyPlayingBGMusic, Music.class);
+            if (previous != null) previous.stop();
+        }
+        Music music = assets.get(path, Music.class);
+        music.setLooping(false);
+        music.setVolume(0.75f);
+        music.play();
+        currentlyPlayingBGMusic = path;
     }
 
     @Override
     public void playLoopMusic(String path)
     {
-        Music music = assets.get(path,Music.class);
-        music.setVolume(1);
+        if (path == null || path.isEmpty()) return;
+        Music music = assets.get(path, Music.class);
+        music.setVolume(0.45f);
         music.setLooping(true);
-
         playMusic(path);
     }
 
     @Override
     public void stopMusic(String path)
     {
-        Music music = assets.get(path,Music.class);
-        music.stop();
-        currentlyPlayingBGMusic = null;
+        if (path == null || path.isEmpty()) return;
+        Music music = assets.get(path, Music.class);
+        if (music != null) music.stop();
+        if (path.equals(currentlyPlayingBGMusic)) currentlyPlayingBGMusic = null;
     }
 
     @Override
-    public void stopMusic() {
-        stopMusic(currentlyPlayingBGMusic);
+    public void stopMusic()
+    {
+        if (currentlyPlayingBGMusic != null) stopMusic(currentlyPlayingBGMusic);
     }
 
     @Override
-    public void dispose() {
-        assets.dispose();
-    }
+    public void dispose() { assets.dispose(); }
 
     @Override
     public Action createMuteAction(String musicPath)
@@ -90,19 +86,20 @@ public class AudioManager implements IAudioManager
         final Music mutable = assets.get(musicPath, Music.class);
         return Actions.sequence(
             Actions.delay(.005f),
-            Actions.repeat(100,Actions.run(new Runnable() {
-            private int vol = 100;
-            @Override
-            public void run() {
-                if(vol > 0) {
-                    --vol;
-                    mutable.setVolume(vol/100f);
-                } else {
-                    mutable.stop();
-                    mutable.setVolume(1);
+            Actions.repeat(100, Actions.run(new Runnable() {
+                private int vol = 100;
+                @Override public void run() {
+                    if (vol > 0) {
+                        --vol;
+                        mutable.setVolume(vol / 100f);
+                    } else {
+                        mutable.stop();
+                        mutable.setVolume(1);
+                        if (musicPath.equals(currentlyPlayingBGMusic)) currentlyPlayingBGMusic = null;
+                    }
                 }
-            }
-        })));
+            }))
+        );
     }
 
     @Override
@@ -110,45 +107,42 @@ public class AudioManager implements IAudioManager
     {
         final Music music = assets.get(musicPath, Music.class);
         music.setLooping(true);
-        Action fadeInAction = Actions.sequence(
+        return Actions.sequence(
             Actions.delay(.005f),
-            Actions.repeat(100,Actions.run(new Runnable() {
+            Actions.repeat(100, Actions.run(new Runnable() {
                 private int vol = 0;
-                @Override
-                public void run() {
-                    music.play();
-                    if(vol < 100) {
+                @Override public void run() {
+                    if (!music.isPlaying()) music.play();
+                    if (vol < 45) {
                         ++vol;
-                        music.setVolume(vol/100f);
-                    } else {
-                        music.setVolume(100);
-                    }
+                        music.setVolume(vol / 100f);
+                    } else music.setVolume(.45f);
+                    currentlyPlayingBGMusic = musicPath;
                 }
-            })));
-        return fadeInAction;
+            }))
+        );
     }
 
     @Override
     public Action createPlayMusicAction(String path)
     {
-        return Actions.run( () -> playMusic(path));
+        return Actions.run(() -> playMusic(path));
     }
 
     @Override
     public Action createStopMusicAction(String path)
     {
-        return Actions.run( () -> stopMusic(path));
+        return Actions.run(() -> stopMusic(path));
     }
 
     @Override
     public Action createEndOfBattleMusicSequence()
     {
         return Actions.sequence(
-
-                createMuteAction(AssetPath.Audio.Music.VICTORY_SONG),
-                createPlayMusicAction(AssetPath.Audio.Music.VICTORY_FANFARE),
-                Actions.delay(5f),
-                createPlayMusicAction(AssetPath.Audio.Music.VICTORY_SONG)
+            createMuteAction(AssetPath.Audio.Music.VICTORY_SONG),
+            createPlayMusicAction(AssetPath.Audio.Music.VICTORY_FANFARE),
+            Actions.delay(5f),
+            createPlayMusicAction(AssetPath.Audio.Music.VICTORY_SONG)
         );
     }
 }
