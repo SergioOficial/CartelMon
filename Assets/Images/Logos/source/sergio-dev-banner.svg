@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
+  <title id="title">Sergio Dev</title>
+  <desc id="desc">Pixel-art banner with a night sky, purple mountains, stars and the Sergio Dev name.</desc>
+  <rect width="960" height="320" fill="#101027"/>
+  <rect x="32" y="32" width="896" height="256" fill="#19183d" stroke="#9b6cff" stroke-width="8"/>
+  <path d="M40 224h80v-32h32v-32h32v32h32v32h64v-48h32v-32h32v32h32v48h64v-32h32v-32h32v-32h32v32h32v32h32v32h64v-48h32v-32h32v32h32v48h64v32H40z" fill="#382b75"/>
+  <path d="M40 256h880v24H40z" fill="#6d49c9"/>
+  <g fill="#f5d76e">
+    <path d="M112 80h8v8h-8zM184 120h8v8h-8zM280 72h8v8h-8zM736 80h8v8h-8zM824 128h8v8h-8zM880 72h8v8h-8z"/>
+    <path d="M640 48h8v24h-8zM632 56h24v8h-24z"/>
+  </g>
+  <g fill="#a98bff">
+    <path d="M72 56h16v8H72zM88 48h8v24h-8zM856 232h16v8h-16zM864 224h8v24h-8z"/>
+  </g>
+  <rect x="208" y="88" width="544" height="136" fill="#111126" stroke="#d2b7ff" stroke-width="6"/>
+  <text x="480" y="157" text-anchor="middle" font-family="monospace" font-size="76" font-weight="900" letter-spacing="5" fill="#ffffff">SERGIO</text>
+  <text x="480" y="205" text-anchor="middle" font-family="monospace" font-size="34" font-weight="700" letter-spacing="12" fill="#c5a4ff">DEV</text>
+  <path d="M272 236h416v8H272z" fill="#f5d76e"/>
+</svg>
