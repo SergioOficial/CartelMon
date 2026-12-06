@@ -152,6 +152,12 @@ class MainMenuScreen : Screen
         }
         tableButtons.add(buttonGuide).size(112f, 32f).spaceBottom(2f)
 
+        val buttonWhatsApp = TextButton("REPORTAR ERROR", skin, "button-96x32")
+        buttonWhatsApp.replaceOnButtonClick {
+            Gdx.net.openURI("https://wa.me/5358090650?text=Hola%2C%20encontr%C3%A9%20un%20error%20o%20un%20texto%20sin%20traducir%20en%20Monstruos%20Guardianes.")
+        }
+        tableButtons.add(buttonWhatsApp).size(112f, 32f).spaceBottom(2f)
+
         startMenu.addActor(tableButtons)
         startMenu.isVisible = false
         stage.addActor(startMenu)
