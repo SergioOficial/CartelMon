@@ -102,7 +102,9 @@ jobs:
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/emulator" >> "$GITHUB_PATH"
           export PATH="$SDK_BIN:$SDK_ROOT/platform-tools:$SDK_ROOT/emulator:$PATH"
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses <<< "y"
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses
+          set -o pipefail
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" --install "platform-tools" "emulator" "platforms;android-28" "system-images;android-28;google_apis;x86"
 
       - name: Crear y arrancar emulador sin wrapper
