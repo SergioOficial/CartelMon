@@ -13,12 +13,7 @@ import de.limbusdev.guardianmonsters.assets.paths.AssetPath;
 import de.limbusdev.guardianmonsters.services.Services;
 import de.limbusdev.guardianmonsters.ui.Constant;
 
-/**
- * CreditsScreenWidget
- *
- * @author Georg Eckert 2017
- */
-
+/** CreditsScreenWidget */
 public class CreditsScreenWidget extends WidgetGroup {
 
     private VerticalGroup credits;
@@ -27,78 +22,74 @@ public class CreditsScreenWidget extends WidgetGroup {
         super();
         setSize(Constant.WIDTH, Constant.HEIGHT);
 
-        // Background Transparent Black
         Image bgImg = new Image(skin.getDrawable("black"));
-        bgImg.setColor(0,0,0,.75f);
+        bgImg.setColor(0, 0, 0, .75f);
         bgImg.setSize(Constant.WIDTH, Constant.HEIGHT);
-        bgImg.setPosition(0,0, Align.bottomLeft);
+        bgImg.setPosition(0, 0, Align.bottomLeft);
         addActor(bgImg);
 
-        // Credits
         credits = new VerticalGroup();
         credits.space(32);
         TextureAtlas logos = Services.Media().getTextureAtlas(AssetPath.Spritesheet.LOGOS);
 
-        Image creditImg = new Image(logos.findRegion("limbusdev3dbit"));
-        creditImg.setAlign(Align.top);
-        credits.addActorAt(0, creditImg);
+        Image originalLogo = new Image(logos.findRegion("limbusdev3dbit"));
+        originalLogo.setAlign(Align.top);
+        credits.addActorAt(0, originalLogo);
 
         Image sergioBanner = new Image(Services.Media().getTexture(AssetPath.Textures.SERGIO_DEV_BANNER));
         sergioBanner.setSize(256, 128);
         sergioBanner.setAlign(Align.center);
         credits.addActorAt(1, sergioBanner);
 
-        String creditText = "Sergio Dev\n\nMarca y aportes para esta edición de CartelMon\n\nDesarrollado originalmente por\nGeorg Eckert (limbusdev 2017)";
+        String creditText = "Sergio Dev\\n\\nMarca y aportes para esta edición de CartelMon\\n\\nDesarrollado originalmente por\\nGeorg Eckert (limbusdev 2017)";
         Label creditLabel = new Label(creditText, skin, "default-white");
-        creditLabel.setAlignment(Align.top,Align.center);
-        credits.addActorAt(5, creditLabel);
-
-        creditText =
-            "Artwork\n\n" +
-            "Monsters by\n" +
-            "Moritz, Maria-Christin & Georg Eckert\n\n\n" +
-            "Character Templates by PlayerRed-1";
-        creditLabel = new Label(creditText, skin, "default-white");
-        creditLabel.setAlignment(Align.top,Align.center);
+        creditLabel.setAlignment(Align.top, Align.center);
         credits.addActorAt(2, creditLabel);
 
         creditText =
-            "Music\n\n" +
-            "Music by Matthew Pablo\n" +
-            "http://www.matthewpablo.com\n\n" +
-            "The Last Encounter (Battle Theme)\n" +
-            "Liveley Meadow (Victory Fanfare & Song)" +
-            "\n\n\n\n" +
-            "Music by other Artists\n\n" +
-            "City Loop by Homingstar (CC-BY-SA-3.0)\n\n" +
-            "CalmBGM by syncopika (CC-BY-3.0)\n\n" +
-            "XXXXXX written and produced\nby Ove Melaa (Omsofware@hotmail.com)";
+            "Arte\\n\\n" +
+            "Monstruos: Moritz, Maria-Christin y Georg Eckert\\n\\n\\n" +
+            "Plantillas de personajes: PlayerRed-1";
         creditLabel = new Label(creditText, skin, "default-white");
-        creditLabel.setAlignment(Align.top,Align.center);
+        creditLabel.setAlignment(Align.top, Align.center);
         credits.addActorAt(3, creditLabel);
 
-        creditText = "powered by";
+        creditText =
+            "Música\\n\\n" +
+            "Música de Matthew Pablo\\n" +
+            "http://www.matthewpablo.com\\n\\n" +
+            "The Last Encounter (tema de combate)\\n" +
+            "Liveley Meadow (fanfarrias y canción de victoria)" +
+            "\\n\\n\\n\\n" +
+            "Música de otros artistas\\n\\n" +
+            "City Loop de Homingstar (CC-BY-SA-3.0)\\n\\n" +
+            "CalmBGM de syncopika (CC-BY-3.0)\\n\\n" +
+            "XXXXXX, escrito y producido\\npor Ove Melaa (Omsofware@hotmail.com)";
         creditLabel = new Label(creditText, skin, "default-white");
-        creditLabel.setAlignment(Align.top,Align.center);
+        creditLabel.setAlignment(Align.top, Align.center);
         credits.addActorAt(4, creditLabel);
 
-        creditImg = new Image(logos.findRegion("libgdx_pixel"));
-        creditImg.setAlign(Align.top);
-        credits.addActorAt(6, creditImg);
+        creditText = "Con tecnología de";
+        creditLabel = new Label(creditText, skin, "default-white");
+        creditLabel.setAlignment(Align.top, Align.center);
+        credits.addActorAt(5, creditLabel);
 
-        credits.setPosition(Constant.WIDTH/2, 0, Align.top);
+        Image libgdxLogo = new Image(logos.findRegion("libgdx_pixel"));
+        libgdxLogo.setAlign(Align.top);
+        credits.addActorAt(6, libgdxLogo);
+
+        credits.setPosition(Constant.WIDTH / 2, 0, Align.top);
         credits.validate();
         addActor(credits);
     }
 
     public void start(float time) {
         credits.addAction(Actions.sequence(
-            Actions.moveBy(0, credits.getPrefHeight()+ Constant.HEIGHT, time),
+            Actions.moveBy(0, credits.getPrefHeight() + Constant.HEIGHT, time),
             Actions.run(() -> {
                 remove();
-                credits.setPosition(Constant.WIDTH/2, 0, Align.top);
+                credits.setPosition(Constant.WIDTH / 2, 0, Align.top);
             })
         ));
     }
-
 }
