@@ -29,8 +29,8 @@ public interface Constant
     int zoom = 1;
 
     // ............................................................................................. DEBUGGING
-    boolean DEBUGGING_ON = true;
-    DebugMode DEBUG_MODE = DebugMode.WORLD;
+    boolean DEBUGGING_ON = false;
+    DebugMode DEBUG_MODE = DebugMode.RELEASE;
     int startMap = 25;
     int startX = 1, startY = 1;
 }
