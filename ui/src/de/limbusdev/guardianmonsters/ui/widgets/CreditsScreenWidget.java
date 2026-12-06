@@ -43,10 +43,15 @@ public class CreditsScreenWidget extends WidgetGroup {
         creditImg.setAlign(Align.top);
         credits.addActorAt(0, creditImg);
 
-        String creditText = "developed by\n\nGeorg Eckert (limbusdev 2017)";
+        Image sergioBanner = new Image(Services.Media().getTexture(AssetPath.Textures.SERGIO_DEV_BANNER));
+        sergioBanner.setSize(256, 128);
+        sergioBanner.setAlign(Align.center);
+        credits.addActorAt(1, sergioBanner);
+
+        String creditText = "Sergio Dev\n\nMarca y aportes para esta edición de CartelMon\n\nDesarrollado originalmente por\nGeorg Eckert (limbusdev 2017)";
         Label creditLabel = new Label(creditText, skin, "default-white");
         creditLabel.setAlignment(Align.top,Align.center);
-        credits.addActorAt(1, creditLabel);
+        credits.addActorAt(5, creditLabel);
 
         creditText =
             "Artwork\n\n" +
@@ -79,7 +84,7 @@ public class CreditsScreenWidget extends WidgetGroup {
 
         creditImg = new Image(logos.findRegion("libgdx_pixel"));
         creditImg.setAlign(Align.top);
-        credits.addActorAt(5, creditImg);
+        credits.addActorAt(6, creditImg);
 
         credits.setPosition(Constant.WIDTH/2, 0, Align.top);
         credits.validate();
