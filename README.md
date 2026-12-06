@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🐾 MOUSTRO GUARDIAN
+# 🐾 MONSTRUOS GUARDIANES
 
 ### RPG de aventura, exploración y captura de criaturas para Android
 
@@ -18,7 +18,7 @@
 
 ## 🌿 Sobre el juego
 
-Moustro Guardian es una adaptación del proyecto original **Guardian Monsters**, un RPG de aventura en el que exploras el mundo, conoces criaturas guardianas y participas en combates por turnos.
+Monstruos Guardianes es una adaptación del proyecto original **Guardian Monsters**, un RPG de aventura en el que exploras el mundo, conoces criaturas guardianas y participas en combates por turnos.
 
 - Explora diferentes mapas y zonas.
 - Encuentra, captura y entrena criaturas.
@@ -30,7 +30,7 @@ Moustro Guardian es una adaptación del proyecto original **Guardian Monsters**,
 
 <div align="center">
 
-### [⬇️ DESCARGAR MOUSTRO GUARDIAN (APK)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/Monstruos-Guardianes.apk)
+### [⬇️ DESCARGAR MONSTRUOS GUARDIANES (APK)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/Monstruos-Guardianes.apk)
 
 **Descarga directa:** `downloads/Monstruos-Guardianes.apk` · archivo APK.
 
@@ -92,6 +92,6 @@ Se mantienen los créditos, avisos de autoría y licencias originales. Esta adap
 
 <div align="center">
 
-**MOUSTRO GUARDIAN · SERGIO DEV**
+**MONSTRUOS GUARDIANES · SERGIO DEV**
 
 </div>
