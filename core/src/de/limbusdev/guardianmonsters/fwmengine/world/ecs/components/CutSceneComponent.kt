@@ -59,6 +59,7 @@ class CutSceneComponent(
                 {
                     "say" -> cutSceneElements.add(Pair(person, ConversationScene(action.value)))
                     "walk" -> cutSceneElements.add(Pair(person, PathScene(PathComponentParser.parse(action.value))))
+                    else -> Unit // Ignorar acciones desconocidas para mantener compatible el mapa.
                 }
             }
         }
