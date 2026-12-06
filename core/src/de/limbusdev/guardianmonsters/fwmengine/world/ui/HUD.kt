@@ -194,7 +194,6 @@ class HUD
         // Open Conversation, if there is one
         val conversation = interactionGameObject?.get<ConversationComponent>() ?: return
         openConversation(conversation.text, conversation.name, gameArea.areaID)
-        currentlyShownHUDWidget = HUDWidgets.SIGN
     }
 
     /** Finds a LimbusGameObject on the next cell in looking direction, if there is one. */
@@ -223,8 +222,11 @@ class HUD
         bButton.isVisible = false
 
         // Retrieve and set conversation content
-        val conversationText = Services.I18N().i18nMap(mapID).get(text)
-        val conversationTitle = Services.I18N().i18nMap(mapID).get(name)
+        // A missing translation must never crash the game or close the world screen.
+        // Keep the original key visible as a safe fallback.
+        val mapBundle = Services.I18N().i18nMap(mapID)
+        val conversationText = runCatching { mapBundle.get(text) }.getOrElse { text }
+        val conversationTitle = runCatching { mapBundle.get(name) }.getOrElse { name }
         conversationWidget.setContent(conversationText, conversationTitle)
 
         // Show conversation
@@ -255,12 +257,12 @@ class HUD
         heroInput.talking = false
         currentlyShownHUDWidget = HUDWidgets.NONE
 
-        val otherInputComponent = interactionGameObject?.get<InputComponent>() ?: return
-        otherInputComponent.talking = false
-
         bButton.isVisible = true
 
+        // Cut-scene speakers may not have an InputComponent.
+        interactionGameObject?.get<InputComponent>()?.talking = false
         interactionGameObject?.get<ConversationComponent>()?.closeConversation()
+        interactionGameObject = null
     }
 
 
