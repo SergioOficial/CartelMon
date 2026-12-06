@@ -5,7 +5,6 @@ package de.limbusdev.guardianmonsters.ui
  *
  * @author Georg Eckert 2018
  */
-
 object Constant
 {
     const val LEFT = true
@@ -21,13 +20,12 @@ object Constant
     const val ROW = 8
     const val zoom = 1
 
-
     // Float Variants for Kotlin
     const val WIDTHf = WIDTH.toFloat()
     const val HEIGHTf = HEIGHT.toFloat()
     const val RES_Xf = RES_X.toFloat()
     const val RES_Yf = RES_Y.toFloat()
 
-    // ............................................................................................. DEBUGGING
-    const val DEBUGGING_ON = true
+    // Debug overlays must stay disabled in the player build.
+    const val DEBUGGING_ON = false
 }
