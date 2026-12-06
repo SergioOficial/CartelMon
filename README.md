@@ -37,7 +37,7 @@ CartelMon es un RPG de aventura y captura de criaturas inspirado en los RPG clá
 
 </div>
 
-El APK se genera automáticamente con GitHub Actions. La compilación comprueba que el archivo sea válido, que incluya las bibliotecas nativas ARM64 y que la aplicación pueda instalarse y arrancar en un emulador Android antes de publicarlo.
+El APK se genera automáticamente con GitHub Actions. Antes de publicarlo, el flujo comprueba que el archivo sea válido, que esté firmado, que incluya las bibliotecas nativas ARM64 y que conserve el paquete, la actividad de inicio y la orientación horizontal. Esta validación de compilación no sustituye una prueba de ejecución en un dispositivo Android.
 
 > La primera instalación puede mostrar el aviso habitual de Android para aplicaciones instaladas fuera de Google Play. Instala únicamente el APK publicado en este repositorio.
 
