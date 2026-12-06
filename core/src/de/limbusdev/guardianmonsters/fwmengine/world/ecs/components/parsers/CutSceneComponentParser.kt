@@ -7,42 +7,54 @@ import de.limbusdev.guardianmonsters.fwmengine.world.ui.get
 
 object CutSceneComponentParser : IComponentParser<CutSceneComponent>
 {
-    private data class Data(var triggerID: Int = 0, var people: ArrayList<String> = ArrayList(), var actions: ArrayList<String> = ArrayList())
+    // The Tiled component JSON uses the property name "scenes".
+    private data class Data(
+        var triggerID: Int = 0,
+        var people: ArrayList<String> = ArrayList(),
+        var scenes: ArrayList<String> = ArrayList()
+    )
+
     data class Action(var person: String, var action: String, var value: String)
-    data class Person(var ID: String, var male: Boolean, var index: Int, var offX: Int, var offY : Int)
+    data class Person(var ID: String, var male: Boolean, var index: Int, var offX: Int, var offY: Int)
 
     override fun createComponent() = CutSceneComponent()
 
     override fun parseComponent(json: Json, mapObject: MapObject): CutSceneComponent?
     {
-        val json = Json()
+        if (!mapObject.properties.containsKey(CutSceneComponent.className)) return null
 
-        // MapObject must contain proper component
-        if(!mapObject.properties.containsKey(CutSceneComponent.className)) { return null }
-
-        val jsonStringWithoutBrackets = mapObject.properties[CutSceneComponent.className, CutSceneComponent.defaultJson]
+        val jsonStringWithoutBrackets =
+            mapObject.properties[CutSceneComponent.className, CutSceneComponent.defaultJson]
         val data = json.fromJson(Data::class.java, "{$jsonStringWithoutBrackets}")
 
         val people = mutableListOf<Person>()
-        for(person in data.people)
+        for (person in data.people)
         {
-            var p = person.trim()              // removes start and end white space
-            p = p.replace("\\s".toRegex(), "") // removes all white space
-            p = p.replace("\\n*", "") // removes all line breaks
-            val details = p.split(",")
-            people.add(Person(details[0], details[1].toBoolean(), details[2].toInt(), details[3].toInt(), details[4].toInt()))
+            val details = person.trim()
+                .replace("\\s".toRegex(), "")
+                .split(",")
+            if (details.size != 5) continue
+
+            val male = details[1].toBooleanStrictOrNull() ?: continue
+            val index = details[2].toIntOrNull() ?: continue
+            val offX = details[3].toIntOrNull() ?: continue
+            val offY = details[4].toIntOrNull() ?: continue
+            people.add(Person(details[0], male, index, offX, offY))
         }
 
         val actions = mutableListOf<Action>()
-        for(scene in data.actions)
+        for (scene in data.scenes)
         {
-            val person = scene.substringBefore(",")
-            val action = scene.substringAfter(",").substringBefore("(")
-            val value = scene.substringAfter(",").substringAfter("(").substringBefore(")")
-            actions.add(Action(person, action, value))
+            val person = scene.substringBefore(",").trim()
+            val actionPart = scene.substringAfter(",", "").trim()
+            val action = actionPart.substringBefore("(").trim()
+            val value = actionPart.substringAfter("(", "").substringBefore(")").trim()
+            if (person.isNotEmpty() && action.isNotEmpty())
+            {
+                actions.add(Action(person, action, value))
+            }
         }
 
-        val cutScene = CutSceneComponent(data.triggerID, people, actions)
-        return cutScene
+        return CutSceneComponent(data.triggerID, people, actions)
     }
 }
