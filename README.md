@@ -8,9 +8,13 @@
 
 <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Idioma-Español-orange?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Traducción-completa%20al%20español-2ea44f?style=for-the-badge" />
 
 [![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/downloads/Monstruos-Guardianes.apk)
+
+[![Reportar error por WhatsApp](https://img.shields.io/badge/WhatsApp-Reportar%20error-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5358090650?text=Hola%2C%20encontr%C3%A9%20un%20error%20o%20un%20texto%20sin%20traducir%20en%20Monstruos%20Guardianes.)
+
+**¿Encontraste un error o algún texto que todavía aparece en otro idioma?** Comunícate conmigo por WhatsApp usando el botón de arriba.
 
 </div>
 
@@ -43,6 +47,8 @@ La APK se compila mediante GitHub Actions. La compilación correcta verifica que
 Se han completado las traducciones de las claves presentes en los archivos de interfaz general, mapas incluidos, ataques, combates, elementos, inventario y descripciones de criaturas. Los nombres propios de las criaturas y términos propios del universo se conservan cuando corresponde.
 
 Los archivos de idioma están en `android/assets/l18n/`. Si un texto es un nombre propio, una denominación del juego o un término que conviene conservar, se deja en su forma original.
+
+Si detectas cualquier texto sin traducir o un error de traducción, puedes avisar mediante el botón de WhatsApp del encabezado.
 
 ## 🗨️ Conversaciones y escenas
 
