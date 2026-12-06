@@ -28,41 +28,30 @@ import de.limbusdev.guardianmonsters.ui.widgets.StartScreenWidget
 import ktx.actors.then
 import ktx.style.get
 
-
-/**
- * @author Georg Eckert 2017
- */
 class MainMenuScreen : Screen
 {
-    // --------------------------------------------------------------------------------------------- PROPERTIES
-    // Scene2D.ui
     private val black: Image
-
-    private lateinit var stage      : Stage
-
-    private lateinit var startMenu  : Group
+    private lateinit var stage: Stage
+    private lateinit var startMenu: Group
     private lateinit var introScreen: Group
-    private lateinit var logoScreen : StartScreenWidget
-    private lateinit var credits    : CreditsScreenWidget
+    private lateinit var logoScreen: StartScreenWidget
+    private lateinit var credits: CreditsScreenWidget
 
-    // --------------------------------------------------------------------------------------------- CONSTRUCTORS
     init
     {
         val skin = Services.UI().defaultSkin
-
         black = makeImage(skin["black"], Scene2DLayout(Constant.WIDTHf, Constant.HEIGHTf))
-
         setUpIntro(skin)
         setUpUI(skin)
         setUpStartMenu(skin)
-
         stage.addActor(black)
         stage.addActor(introScreen)
     }
 
-    /* ............................................................................... METHODS .. */
     override fun show()
     {
+        // Música de fondo del menú; la biblioteca ya incluye esta pista.
+        Services.Audio().playLoopMusic(AssetPath.Audio.Music.BG_TOWN_0)
         introScreen.addAction(fadeIn(1f) then delay(1f) then fadeOut(1f) then hideActor())
         black.addAction(delay(3f) then fadeOut(1f) then hideActor())
     }
@@ -71,8 +60,6 @@ class MainMenuScreen : Screen
     {
         Gdx.gl.glClearColor(0f, 0f, 0f, 1f)
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
-
-        // UI
         stage.act(delta)
         stage.draw()
     }
@@ -82,67 +69,37 @@ class MainMenuScreen : Screen
         stage.viewport.update(width, height)
     }
 
-    override fun pause()
-    {
-        // TODO
-    }
-
-    override fun resume()
-    {
-        // TODO
-    }
-
-    override fun hide()
-    {
-        // TODO
-    }
-
-    override fun dispose()
-    {
-        // TODO
-    }
-
+    override fun pause() {}
+    override fun resume() {}
+    override fun hide() {}
+    override fun dispose() {}
 
     fun setUpUI(skin: Skin)
     {
-        // Scene2D
         stage = Stage(FitViewport(Constant.WIDTHf, Constant.HEIGHTf))
         Gdx.input.inputProcessor = stage
-
         logoScreen = StartScreenWidget(skin)
-
         logoScreen.startButton.replaceOnButtonClick {
-
             logoScreen.addAction(fadeOut(1f) then hideActor())
             startMenu.addAction(alpha(0f) then showActor() then delay(1f) then fadeIn(1f))
         }
-
         stage.addActor(logoScreen)
     }
 
     fun setUpStartMenu(skin: Skin)
     {
         startMenu = Group()
-
-        // .................................................................................. IMAGES
         val bg = makeImage(skin["black"], Scene2DLayout(Constant.WIDTHf, Constant.HEIGHTf), startMenu)
         bg.addAction(alpha(.75f))
-
         val mon = Image(Services.Media().getMonsterSprite(100, 0))
-        mon.setup(PositionXYA(Constant.WIDTHf-8, 8f, Align.bottomRight))
+        mon.setup(PositionXYA(Constant.WIDTHf - 8, 8f, Align.bottomRight))
         startMenu.addActor(mon)
 
-        // ................................................................................. BUTTONS
         val i18n = Services.I18N().General()
-
-        // ............................................................................ START BUTTON
         var label = i18n.get("main_menu_start_new")
         val buttonStart = TextButton(label, skin, "button-96x32")
-
         buttonStart.replaceOnButtonClick {
-
             stage.addAction(fadeOut(1f) then runThis {
-
                 SaveGameManager.newSaveGame()
                 Services.ScreenManager().pushScreen(WorldScreen(25, 1, false))
             })
@@ -150,76 +107,63 @@ class MainMenuScreen : Screen
 
         label = i18n.get("main_menu_load_saved")
         val buttonContinue = TextButton(label, skin, "button-96x32")
-
         buttonContinue.replaceOnButtonClick {
-
             stage.addAction(fadeOut(1f) then runThis {
-
                 val state = SaveGameManager.loadSaveGame()
                 Services.ScreenManager().pushScreen(WorldScreen(state.map, 1, true))
             })
         }
 
-        // .......................................................................... CREDITS BUTTON
         credits = CreditsScreenWidget(skin)
-
-        val buttonCredtis = TextButton(i18n.get("main_menu_credits"), skin, "button-96x32")
-
-        buttonCredtis.replaceOnButtonClick {
-
+        val buttonCredits = TextButton(i18n.get("main_menu_credits"), skin, "button-96x32")
+        buttonCredits.replaceOnButtonClick {
             startMenu.addAction(fadeOut(1f) then hideActor() then delay(20f) then showActor() then fadeIn(1f))
             stage.addActor(credits)
             credits.start(20f)
         }
 
-        // Layout
         val tableButtons = Table()
         tableButtons.top().left()
-        tableButtons.debug = Constant.DEBUGGING_ON
-        tableButtons.setSize(96f, Constant.HEIGHTf)
+        tableButtons.debug = false
+        tableButtons.setSize(112f, Constant.HEIGHTf)
         tableButtons.setPosition(4f, Constant.HEIGHTf - 4, Align.topLeft)
 
-        if (SaveGameManager.doesGameSaveExist())
-        {
-            tableButtons.add(buttonContinue).size(96f, 32f).spaceBottom(2f)
+        if (SaveGameManager.doesGameSaveExist()) {
+            tableButtons.add(buttonContinue).size(112f, 32f).spaceBottom(2f)
             tableButtons.row()
         }
-
-        tableButtons.add(buttonStart).size(96f, 32f).spaceBottom(2f)
+        tableButtons.add(buttonStart).size(112f, 32f).spaceBottom(2f)
         tableButtons.row()
-        tableButtons.add(buttonCredtis).size(96f, 32f).spaceBottom(2f)
+        tableButtons.add(buttonCredits).size(112f, 32f).spaceBottom(2f)
 
         val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
         buttonGuide.replaceOnButtonClick {
             Dialog("GUÍA DE CARTELMON", skin)
                 .text(
-                    "¡Bienvenido a CartelMon!\n\n" +
-                    "• Explora el mundo y sigue los caminos.\n" +
-                    "• Habla con los personajes para descubrir pistas.\n" +
-                    "• Encuentra objetos y revisa tu inventario.\n" +
-                    "• Forma tu equipo de Guardianes y usa sus habilidades.\n" +
-                    "• En combate, elige acciones y objetivos con los botones de la pantalla.\n" +
+                    "¡Bienvenido a CartelMon!\\n\\n" +
+                    "• Explora el mundo y sigue los caminos.\\n" +
+                    "• Habla con los personajes para descubrir pistas.\\n" +
+                    "• Encuentra objetos y revisa tu inventario.\\n" +
+                    "• Forma tu equipo de Guardianes y usa sus habilidades.\\n" +
+                    "• En combate, elige acciones y objetivos con los botones de la pantalla.\\n" +
                     "• Guarda tu progreso y usa CONTINUAR para volver a tu partida."
                 )
                 .button("¡ENTENDIDO!")
                 .show(stage)
         }
-
-        tableButtons.add(buttonGuide).size(96f, 32f).spaceBottom(2f)
+        tableButtons.add(buttonGuide).size(112f, 32f).spaceBottom(2f)
 
         startMenu.addActor(tableButtons)
         startMenu.isVisible = false
         stage.addActor(startMenu)
     }
 
-
     fun setUpIntro(skin: Skin)
     {
         val logos = Services.Media().getTextureAtlas(AssetPath.Spritesheet.LOGOS)
-        this.introScreen = Group()
-        val bg = makeImage(skin["black"], Scene2DLayout(Constant.WIDTHf, Constant.HEIGHTf), introScreen)
-
+        introScreen = Group()
+        makeImage(skin["black"], Scene2DLayout(Constant.WIDTHf, Constant.HEIGHTf), introScreen)
         val logo = Image(logos.findRegion("limbusdevIntro"))
-        logo.setup(PositionXYA(Constant.WIDTHf/2, Constant.HEIGHTf/2, Align.center), introScreen)
+        logo.setup(PositionXYA(Constant.WIDTHf / 2, Constant.HEIGHTf / 2, Align.center), introScreen)
     }
 }
