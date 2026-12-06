@@ -46,8 +46,7 @@ public class AudioManager implements IAudioManager
             if (previous != null) previous.stop();
         }
         Music music = assets.get(path, Music.class);
-        music.setLooping(false);
-        music.setVolume(0.75f);
+        music.setVolume(0.45f);
         music.play();
         currentlyPlayingBGMusic = path;
     }
