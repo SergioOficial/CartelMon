@@ -47,6 +47,7 @@ object AssetPath
 
         @Asset(Texture::class) const val MAIN_MENU_BG1 = "$rootPath/GM_logo.png"
         @Asset(Texture::class) const val MAIN_MENU_BG2 = "$rootPath/main_logo_bg.png"
+        @Asset(Texture::class) const val SERGIO_DEV_BANNER = "$rootPath/sergio_dev_banner.png"
         @Asset(Texture::class) val weather0 = WEATHER[0]
         @Asset(Texture::class) val weather1 = WEATHER[1]
         @Asset(Texture::class) val weather2 = WEATHER[2]
