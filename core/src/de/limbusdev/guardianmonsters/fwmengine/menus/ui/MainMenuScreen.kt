@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions.show as showActor
 import com.badlogic.gdx.scenes.scene2d.actions.Actions.hide as hideActor
 import com.badlogic.gdx.scenes.scene2d.actions.Actions.run as runThis
 import com.badlogic.gdx.scenes.scene2d.ui.Image
+import com.badlogic.gdx.scenes.scene2d.ui.Dialog
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
@@ -187,6 +188,24 @@ class MainMenuScreen : Screen
         tableButtons.add(buttonStart).size(96f, 32f).spaceBottom(2f)
         tableButtons.row()
         tableButtons.add(buttonCredtis).size(96f, 32f).spaceBottom(2f)
+
+        val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
+        buttonGuide.replaceOnButtonClick {
+            Dialog("GUÍA DE CARTELMON", skin)
+                .text(
+                    "¡Bienvenido a CartelMon!\n\n" +
+                    "• Explora el mundo y sigue los caminos.\n" +
+                    "• Habla con los personajes para descubrir pistas.\n" +
+                    "• Encuentra objetos y revisa tu inventario.\n" +
+                    "• Forma tu equipo de Guardianes y usa sus habilidades.\n" +
+                    "• En combate, elige acciones y objetivos con los botones de la pantalla.\n" +
+                    "• Guarda tu progreso y usa CONTINUAR para volver a tu partida."
+                )
+                .button("¡ENTENDIDO!")
+                .show(stage)
+        }
+
+        tableButtons.add(buttonGuide).size(96f, 32f).spaceBottom(2f)
 
         startMenu.addActor(tableButtons)
         startMenu.isVisible = false
