@@ -50,7 +50,6 @@ class MainMenuScreen : Screen
 
     override fun show()
     {
-        // Música de fondo del menú; la biblioteca ya incluye esta pista.
         Services.Audio().playLoopMusic(AssetPath.Audio.Music.BG_TOWN_0)
         introScreen.addAction(fadeIn(1f) then delay(1f) then fadeOut(1f) then hideActor())
         black.addAction(delay(3f) then fadeOut(1f) then hideActor())
@@ -138,14 +137,14 @@ class MainMenuScreen : Screen
 
         val buttonGuide = TextButton("CÓMO JUGAR", skin, "button-96x32")
         buttonGuide.replaceOnButtonClick {
-            Dialog("GUÍA DE CARTELMON", skin)
+            Dialog("GUÍA DE MONSTRUOS GUARDIANES", skin)
                 .text(
-                    "¡Bienvenido a CartelMon!\\n\\n" +
-                    "• Explora el mundo y sigue los caminos.\\n" +
-                    "• Habla con los personajes para descubrir pistas.\\n" +
-                    "• Encuentra objetos y revisa tu inventario.\\n" +
-                    "• Forma tu equipo de Guardianes y usa sus habilidades.\\n" +
-                    "• En combate, elige acciones y objetivos con los botones de la pantalla.\\n" +
+                    "¡Bienvenido a Monstruos Guardianes!\n\n" +
+                    "• Explora el mundo y sigue los caminos.\n" +
+                    "• Habla con los personajes para descubrir pistas.\n" +
+                    "• Encuentra objetos y revisa tu inventario.\n" +
+                    "• Forma tu equipo de Guardianes y usa sus habilidades.\n" +
+                    "• En combate, elige acciones y objetivos con los botones de la pantalla.\n" +
                     "• Guarda tu progreso y usa CONTINUAR para volver a tu partida."
                 )
                 .button("¡ENTENDIDO!")
