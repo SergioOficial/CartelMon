@@ -1,45 +1,50 @@
 <div align="center">
 
-# 🐾 CARTELMON
+# 🐾 MOUSTRO GUARDIAN
 
-### CARTELS · RPG de criaturas para Android
+### RPG de aventura, exploración y captura de criaturas para Android
 
-**Proyecto independiente mantenido por [@SergioOficial](https://github.com/SergioOficial).**
+**Adaptación independiente mantenida por [@SergioOficial](https://github.com/SergioOficial).**
 
 <img src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white" />
 <img src="https://img.shields.io/badge/Engine-libGDX-blueviolet?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Criaturas-Cartels-7c3aed?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Idioma-Español-orange?style=for-the-badge" />
 
-[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
+[![Descargar APK](https://img.shields.io/badge/⬇️%20DESCARGAR-APK%20ANDROID-2ea44f?style=for-the-badge)](https://raw.githubusercontent.com/SergioOficial/Moustro_Guardian/main/downloads/CartelMon.apk)
 
 </div>
 
 ---
 
-## 🌿 El juego
+## 🌿 Sobre el juego
 
-CartelMon es un RPG de aventura y captura de criaturas inspirado en los RPG clásicos. Las criaturas del juego reciben el nombre de **Cartels**.
+Moustro Guardian es una adaptación del proyecto original **Guardian Monsters**, un RPG de aventura en el que exploras el mundo, conoces criaturas guardianas y participas en combates por turnos.
 
-- Explora mapas y zonas del mundo.
-- Muévete en cuatro direcciones.
-- Encuentra, captura y entrena Cartels.
-- Combate por turnos con habilidades y elementos.
-- Gestiona el inventario, el equipo y la progresión.
-- Disfruta de efectos de clima y ciclos de día.
+- Explora diferentes mapas y zonas.
+- Encuentra, captura y entrena criaturas.
+- Combate por turnos usando habilidades y elementos.
+- Administra tu equipo, inventario y progreso.
+- Descubre personajes, conversaciones y secretos del mundo.
 
 ## 📱 Descargar para Android
 
 <div align="center">
 
-### [⬇️ DESCARGAR CARTELMON APK](https://raw.githubusercontent.com/SergioOficial/CartelMon/main/downloads/CartelMon.apk)
+### [⬇️ DESCARGAR MOUSTRO GUARDIAN (APK)](https://raw.githubusercontent.com/SergioOficial/Moustro_Guardian/main/downloads/CartelMon.apk)
 
-**Descarga directa:** `downloads/CartelMon.apk` · no es un ZIP.
+**Descarga directa:** `downloads/CartelMon.apk` · archivo APK.
 
 </div>
 
-El APK se genera automáticamente con GitHub Actions. Antes de publicarlo, el flujo comprueba que el archivo sea válido, que esté firmado, que incluya las bibliotecas nativas ARM64 y que conserve el paquete, la actividad de inicio y la orientación horizontal. Esta validación de compilación no sustituye una prueba de ejecución en un dispositivo Android.
+El proyecto incluye un flujo de GitHub Actions para compilar la aplicación Android. La existencia del archivo APK no significa que todas las funciones hayan sido probadas en un dispositivo; los errores de conversaciones con NPC y del tutorial siguen pendientes de validación.
 
-> La primera instalación puede mostrar el aviso habitual de Android para aplicaciones instaladas fuera de Google Play. Instala únicamente el APK publicado en este repositorio.
+## 🌎 Traducción al español
+
+La localización al español está en progreso. Ya existen traducciones para la interfaz general, varios textos de mapas, combates, ataques, elementos e inventario.
+
+**Todavía no es una traducción completa:** el archivo de nombres y descripciones de criaturas (`monsters.properties`) no tiene su correspondiente `monsters_es.properties`, y hay textos de mapas que deben revisarse y completar. No se presenta el juego como totalmente traducido hasta terminar esa revisión.
+
+Los archivos de idioma están en `android/assets/l18n/`.
 
 ## 🧰 Compilar desde el código fuente
 
@@ -47,16 +52,16 @@ Requisitos: JDK 11 y Android SDK.
 
 **Linux / macOS**
 ```bash
-git clone https://github.com/SergioOficial/CartelMon.git
-cd CartelMon
+git clone https://github.com/SergioOficial/Moustro_Guardian.git
+cd Moustro_Guardian
 chmod +x gradlew
 ./gradlew clean :android:assembleDebug
 ```
 
 **Windows**
 ```bat
-git clone https://github.com/SergioOficial/CartelMon.git
-cd CartelMon
+git clone https://github.com/SergioOficial/Moustro_Guardian.git
+cd Moustro_Guardian
 gradlew.bat clean :android:assembleDebug
 ```
 
@@ -66,24 +71,25 @@ El APK de depuración se genera en:
 
 ## 🧩 Tecnología
 
-- Kotlin
+- Kotlin y Java
 - libGDX
 - Gradle
 - Android
 
-El código y los módulos del juego están integrados directamente en este repositorio. No se utiliza ningún submódulo ni se requiere clonar otro repositorio para compilarlo.
+## 👥 Créditos y atribuciones
 
-## 👤 Mantenimiento y créditos
+**Adaptación de esta edición**
+- **SERGIO DEV** — mantenimiento del repositorio, adaptación y traducción al español en progreso, y aportes a esta edición.
 
-- **Adaptación y mantenimiento:** [@SergioOficial](https://github.com/SergioOficial).
-- **Proyecto base:** [lucidtanooki/guardian_monsters](https://github.com/lucidtanooki/guardian_monsters).
+**Proyecto original**
+- [Guardian Monsters — proyecto original](https://github.com/lucidtanooki/guardian_monsters).
 
-CartelMon es una adaptación independiente y no es una publicación oficial ni está afiliada a los autores originales. Se conservan los avisos de autoría, las licencias y las atribuciones de los recursos originales y de terceros. Consulta [LICENSE.txt](LICENSE.txt) y [third-party-notes](third-party-notes/).
+Se mantienen los créditos, avisos de autoría y licencias originales. Esta adaptación no es una publicación oficial ni está afiliada a los autores originales. Consulta [LICENSE.txt](LICENSE.txt) y [third-party-notes/](third-party-notes/).
 
 ---
 
 <div align="center">
 
-**CARTELMON · CARTELS · @SergioOficial**
+**MOUSTRO GUARDIAN · SERGIO DEV**
 
 </div>
