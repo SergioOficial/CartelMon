@@ -32,7 +32,7 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v1.2.2-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v1.2.2">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v1.2.3-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v1.2.3">
   </a>
 </p>
 
@@ -41,8 +41,19 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 ## Próximas expansiones
 Familia, estudios más completos, profesiones, economía, relaciones, propiedades, actividades y acontecimientos inspirados en la vida cotidiana cubana.
 
+## Firma permanente de Android (requisito de compilación)
+
+Las APK oficiales se firman con una clave de publicación permanente. Para activar la compilación firmada, configura estos cuatro secretos en **Settings → Secrets and variables → Actions**:
+
+- `CUBALIFE_KEYSTORE_BASE64`: contenido completo del archivo Base64 del keystore privado.
+- `CUBALIFE_KEYSTORE_PASSWORD`: contraseña del almacén.
+- `CUBALIFE_KEY_ALIAS`: alias de la clave.
+- `CUBALIFE_KEY_PASSWORD`: contraseña de la clave.
+
+No subas el keystore ni sus contraseñas al repositorio. Conserva varias copias seguras: perder esta clave impedirá publicar actualizaciones compatibles. La nueva firma se utilizará desde CubaLife 1.2.3; no coincide con la firma temporal de las APK de depuración anteriores, por lo que la primera instalación de esta versión puede requerir exportar/resguardar las partidas y reinstalar.
+
 ## Compilar
-El workflow Android APK compila la aplicación Android con Gradle. Las versiones oficiales se publican mediante etiquetas vX.Y.Z.
+El workflow Android APK compila la variante release con la clave permanente configurada en GitHub Actions. Las versiones oficiales se publican mediante etiquetas vX.Y.Z.
 
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
