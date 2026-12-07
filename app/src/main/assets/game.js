@@ -102,7 +102,8 @@ function startWorld(){
       const tx=Math.floor(state.x),ty=Math.floor(state.y);
       if(tiles[ty]?.[tx]===1&&Math.random()<dt*.12&&state.encounter<=0){
         state.encounter=5;
-        toast('¡Algo se mueve entre la hierba alta!');
+        toast('¡Un Crat salvaje apareció entre la hierba!');
+        window.setTimeout(()=>{if(worldEngine===state&&state.running)startBattle();},650);
       }
     }
     draw();requestAnimationFrame(step);
