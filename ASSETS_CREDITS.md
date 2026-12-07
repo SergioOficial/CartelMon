@@ -16,3 +16,8 @@ Se incorporaron sprites de personaje y NPC, controles direccionales, emblema, fo
 - Fuente Pixel Operator: `Assets/Fonts/pixel_operator`.
 
 Se conservan los avisos de licencia de imágenes en `app/src/main/assets/guardian/ASSET-LICENSE.txt` y de la fuente en `app/src/main/assets/guardian/PIXEL-FONT-LICENSE.txt`. Los recursos se usan como elementos visuales de Cartel Mon; la historia, los Crats y el código del juego son propios.
+
+## Biblioteca de sonido y recursos de juego
+El workflow incorpora el paquete **RPG Sound Pack** de OpenGameArt, marcado como **Public Domain** en `Assets/SFX/rpg_sound_pack/LICENSE.txt` del repositorio de Guardianes. Se usan efectos para ataques, capturas y recompensas, y se conserva el resto de la biblioteca local para futuros eventos de juego.
+
+También se empaquetan spritesheets, mapas TMX, animaciones y texturas PNG de Guardianes para el desarrollo de nuevas zonas y efectos. No se usan como sustituto de los diseños propios de los Crats.
