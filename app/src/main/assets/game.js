@@ -30,8 +30,8 @@ function startWorld(){
   const state={running:true,x:32,y:22,dir:'down',frame:0,moving:false,last:0,keys:{},encounter:0};
   worldEngine=state;
   const mapImage=new Image();mapImage.src='maps/route-29.png';
-  const spriteImages={hero:new Image(),mother:new Image(),father:new Image()};
-  spriteImages.hero.src='guardian/hero.png';spriteImages.mother.src='guardian/mother.png';spriteImages.father.src='guardian/father.png';
+  const spriteImages={hero:{down:new Image(),up:new Image(),left:new Image(),right:new Image()},mother:new Image(),father:new Image()};
+  spriteImages.hero.down.src='guardian/hero.png';spriteImages.hero.up.src='guardian/hero-up.png';spriteImages.hero.left.src='guardian/hero-left.png';spriteImages.hero.right.src='guardian/hero-right.png';spriteImages.mother.src='guardian/mother.png';spriteImages.father.src='guardian/father.png';
   const npcs=[
     {id:'naira',sprite:'mother',name:'Doctora Naira',x:29,y:15,color:'#e5d5a3',hair:'#69452e',text:'Tom, el meteorito cayó hace millones de años y sus fragmentos despertaron a los Crats. Los Chips no los dominan: crean un vínculo entre ambos. La Orden del Eclipse está buscando el núcleo del meteorito. No podemos dejar que lo encuentre.'},
     {id:'yeyo',sprite:'father',name:'Yeyo, explorador',x:37,y:18,color:'#6fa9bd',hair:'#47372b',text:'Este sendero conecta el pueblo con el bosque. La hierba alta esconde Crats salvajes. Si uno aparece, puedes combatirlo o usar un Chip para intentar que se una a tu equipo.'},
@@ -42,8 +42,8 @@ function startWorld(){
   const blocked=(x,y)=>x<1||y<1||x>mapW-2||y>mapH-2||npcs.some(n=>Math.hypot(n.x-x,n.y-y)<.58);
   function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);}
   function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
-  function drawPerson(px,py,color,hair,kind='hero'){
-    const sprite=spriteImages[kind]||spriteImages.hero;
+  function drawPerson(px,py,color,hair,kind='hero',direction='down'){
+    const sprite=kind==='hero'?(spriteImages.hero[direction]||spriteImages.hero.down):(spriteImages[kind]||spriteImages.hero.down);
     if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,px-16,py-43,32,43);}
     else{fill(px-7,py-2,14,5,'#26352b');fill(px-5,py-13,10,13,color);fill(px-5,py-20,10,8,'#e5b98a');fill(px-6,py-22,12,4,hair);}
   }
@@ -54,7 +54,7 @@ function startWorld(){
     if(mapImage.complete&&mapImage.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(mapImage,-camX*tile,-camY*tile,mapW*tile,mapH*tile);}
     else{fill(0,0,w,h,'#477b48');ctx.fillStyle='#f4e2a0';ctx.font='14px monospace';ctx.fillText('Cargando Sendero del Primer Metal…',16,28);}
     for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair,n.sprite);fill(nx-22,ny-37,44,12,'rgba(12,22,27,.8)');ctx.fillStyle='#fff4cf';ctx.font='8px PixelOperator,monospace';ctx.textAlign='center';ctx.fillText(n.name.split(' ')[0],nx,ny-28);ctx.textAlign='left';}
-    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425','hero');
+    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425','hero',state.dir);
     fill(8,8,Math.min(236,w-16),25,'rgba(10,23,29,.84)');ctx.fillStyle='#fff0bd';ctx.font='13px PixelOperator,monospace';ctx.fillText('SENDERO DEL PRIMER METAL',15,25);
   }
   function nearestNpc(){return npcs.map(n=>({...n,d:Math.hypot(n.x-state.x,n.y-state.y)})).sort((a,b)=>a.d-b.d)[0];}
@@ -111,7 +111,7 @@ function migrateSave(data){
   migrated.story = safeNumber(migrated.story,0,99,0);
   migrated.crats = Array.isArray(migrated.crats) ? migrated.crats.filter(c=>c && typeof c==='object') : [];
   migrated.seen = Array.isArray(migrated.seen) ? migrated.seen.filter(x=>typeof x==='string') : [];
-  if(migrated.crats.length===0) migrated.crats=[{...starter}];
+  if(migrated.crats.length===0 && migrated.story>0) migrated.crats=[{...starter}];
   migrated.crats = migrated.crats.map((crat)=>{
     const base = catalog.find(item=>item.id===crat.id) || catalog[0];
     return {...base,...crat,
@@ -283,7 +283,7 @@ function setMusic(enabled){
 }
 $('#music-toggle').addEventListener('click',()=>setMusic(!musicEnabled));
 $('#new').addEventListener('click',()=>{playMusic();startNewGame();});
-$('#continue').addEventListener('click',()=>{playMusic();if(loadSave())showPage('world');else startNewGame();});
+$('#continue').addEventListener('click',()=>{playMusic();if(loadSave()){if(save.crats.length)showPage('world');else showOpeningScene();}else startNewGame();});
 document.querySelectorAll('#nav button').forEach(button=>button.addEventListener('click',()=>showPage(button.dataset.page)));
 $('#continue').hidden=!localStorage.getItem(SAVE_KEY);
 
