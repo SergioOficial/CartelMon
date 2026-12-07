@@ -1,7 +1,10 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s),screen=$('#screen'),content=$('#content'),nav=$('#nav'),music=$('#menu-music');
 const SAVE_KEY='cartelmon-save',SAVE_SCHEMA=2,INSTALLED_VERSION_CODE=1;
-function playMusic(){if(music&&!music.paused){return;}if(music){music.volume=.26;music.play().catch(()=>{});}}\nconst musicToggle=$('#music-toggle');let musicEnabled=true;\nif(musicToggle){musicToggle.onclick=()=>{musicEnabled=!musicEnabled;if(music){if(musicEnabled){playMusic();}else{music.pause();}}musicToggle.textContent=musicEnabled?'♫ MÚSICA ON':'♫ MÚSICA OFF';musicToggle.classList.toggle('off',!musicEnabled);};}\n
+function playMusic(){if(music&&!music.paused){return;}if(music){music.volume=.26;music.play().catch(()=>{});}}
+const musicToggle=$('#music-toggle');let musicEnabled=true;
+if(musicToggle){musicToggle.onclick=()=>{musicEnabled=!musicEnabled;if(music){if(musicEnabled){playMusic();}else{music.pause();}}musicToggle.textContent=musicEnabled?'♫ MÚSICA ON':'♫ MÚSICA OFF';musicToggle.classList.toggle('off',!musicEnabled);};}
+
 function heroSprite(){return '<div class="sprite tom" role="img" aria-label="Tom, entrenador"></div>';}
 function cratSprite(){return '<div class="sprite crat" role="img" aria-label="Crat"></div>';}
 const starter={id:'brasal',name:'Brasal',emoji:'🦎',element:'Fuego',rarity:'Común',hp:32,maxHp:32,atk:9,level:5,known:true};
