@@ -74,8 +74,8 @@ jobs:
           cp -R /tmp/guardian-src/android/assets/spritesheets/. "$ASSETS/spritesheets/"
           cp -R /tmp/guardian-src/android/assets/tilemaps/. "$ASSETS/tilemaps/"
           cd /tmp/guardian-src
-          find Assets/Images/Animations -type f -name '*.png' -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/animations/" \\;
-          find Assets/Images/Tilesets -type f \\( -name '*.png' -o -name '*.tsx' \\) -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/tilesets/" \\;
+          find Assets/Images/Animations -type f -name '*.png' -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/animations/" \;
+          find Assets/Images/Tilesets -type f \( -name '*.png' -o -name '*.tsx' \) -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/tilesets/" \;
           cd "$GITHUB_WORKSPACE"
           echo "Guardian asset library:"
           du -sh "$ASSETS" "$ASSETS/sfx-library" "$ASSETS/spritesheets" "$ASSETS/tilemaps" "$ASSETS/animations" "$ASSETS/tilesets"
