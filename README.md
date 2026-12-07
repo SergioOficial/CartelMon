@@ -32,7 +32,7 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v1.2.1-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v1.2.1">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v1.2.2-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v1.2.2">
   </a>
 </p>
 
