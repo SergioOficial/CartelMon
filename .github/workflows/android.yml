@@ -43,7 +43,11 @@ jobs:
           test -s app/src/main/assets/guardian/battle-cave.png
           test -s app/src/main/assets/guardian/battle-ui.png
           test -s app/src/main/res/drawable-nodpi/cartelmon_icon.png
-          test -s app/src/main/assets/guardian/menu-music.ogg\n          test -s app/src/main/assets/guardian/hero.png\n          test -s app/src/main/assets/guardian/monsters.png\n          test -s app/src/main/assets/guardian/PixelOperator.ttf\n          test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
+          test -s app/src/main/assets/guardian/menu-music.ogg
+          test -s app/src/main/assets/guardian/hero.png
+          test -s app/src/main/assets/guardian/monsters.png
+          test -s app/src/main/assets/guardian/PixelOperator.ttf
+          test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
       - name: Build installable APK
         run: |
           gradle --no-daemon --stacktrace :app:assembleDebug
