@@ -29,8 +29,8 @@ function startWorld(){
   const state={running:true,x:7.5,y:18.5,dir:'down',frame:0,moving:false,last:0,keys:{},encounter:0};
   worldEngine=state;
   const mapW=48,mapH=36,tile=24;
-  // Diseño adaptado como ruta de aventura clásica: pueblo al sur, sendero central,
-  // bosque al norte y claro de desafío al este. No se copian mapas ni gráficos Pokémon.
+  // Mapa 1: trazado de aventura inspirado en Route 29 de Project Palladium,
+  // redibujado para Cartel Mon con geografía, colores y elementos propios.
   const tiles=Array.from({length:mapH},(_,y)=>Array.from({length:mapW},(_,x)=>{
     if(x===0||y===0||x===mapW-1||y===mapH-1)return 3;
     if(x<5||x>42||y<3)return 3;
@@ -41,12 +41,14 @@ function startWorld(){
   rect(1,1,46,34,3);
   rect(5,5,42,31,0);
   rect(2,2,45,4,3);rect(2,5,4,30,3);rect(43,5,45,30,3);rect(2,31,45,34,3);
-  rect(28,6,38,11,2);rect(31,8,35,10,0);
+  // Laguna al noreste y riachuelo que atraviesa el bosque; el puente de piedra
+  // permite cruzar hacia el claro donde se celebra la prueba de la primera Metal.
+  rect(27,5,39,10,2);rect(29,10,31,17,2);rect(28,13,32,14,1);rect(33,7,37,9,0);
   rect(6,7,12,12,4);rect(17,5,23,9,4);rect(6,23,12,29,4);
   rect(19,24,26,29,4);rect(37,21,41,28,4);
   // Senderos que conectan Villa Meteoro, la laguna y el claro de la primera Metal.
   rect(20,10,23,30,1);rect(13,17,32,20,1);rect(32,17,35,20,1);
-  rect(33,12,35,24,1);rect(36,17,41,20,1);
+  rect(30,13,31,16,1);rect(33,12,35,24,1);rect(36,17,41,20,1);
   rect(16,28,24,32,1);rect(8,17,15,20,1);
   // Casas y centro de investigación.
   rect(8,14,12,16,5);rect(14,14,18,16,5);rect(20,13,24,16,5);
@@ -58,10 +60,10 @@ function startWorld(){
   // Bordes de camino limpios y entrada desde el sur.
   rect(20,29,23,35,1);rect(19,32,24,34,1);
   const npcs=[
-    {id:'naira',name:'Investigadora Naira',x:10.5,y:17.5,color:'#e5d5a3',hair:'#69452e',text:'Tom, ¡por fin llegaste! El meteorito que cayó hace millones de años trajo a los Crats. Los Chips permiten formar un vínculo con ellos. Tu viaje comienza aquí.'},
-    {id:'nilo',name:'Explorador Nilo',x:17.5,y:18.5,color:'#6fa9bd',hair:'#47372b',text:'La senda del norte rodea la Laguna Esmeralda. No te metas en la hierba alta sin preparar a tu Crat. Allí se esconden criaturas salvajes.'},
-    {id:'darek',name:'Darek',x:22.5,y:12.5,color:'#bd775d',hair:'#332d3a',text:'¡Tom! Yo también voy tras los ocho Metals. La primera prueba está en el claro del este. No creas que te lo pondrán fácil.'},
-    {id:'lia',name:'Guardiana Lía',x:38.5,y:18.5,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, guardiana de la primera Metal. Para ganarla tendrás que demostrar que sabes cuidar y dirigir a tu Crat. ¿Aceptas el desafío?'}
+    {id:'naira',name:'Naira · investigadora',x:10.5,y:17.5,color:'#e5d5a3',hair:'#69452e',text:'Tom, escucha bien. Hace millones de años un meteorito cayó en esta región y de sus fragmentos surgieron los primeros Crats. No son herramientas ni trofeos: cada uno tiene voluntad propia. Los Chips ayudan a crear un vínculo cuando un Crat decide acompañarte. Cuídalo y creceréis juntos.'},
+    {id:'nilo',name:'Nilo · rastreador',x:17.5,y:18.5,color:'#6fa9bd',hair:'#47372b',text:'Esta es la Ruta del Bosque Antiguo. La laguna se formó alrededor de un fragmento del meteorito. Los Crats salvajes se esconden entre la hierba alta. Si encuentras uno, mantén la calma y usa un Chip cuando esté listo para confiar en ti.'},
+    {id:'darek',name:'Darek · rival',x:22.5,y:12.5,color:'#bd775d',hair:'#332d3a',text:'¡Tom! Ya sé lo de los ocho Metals. No pienso dejar que llegues primero. La primera prueba está al otro lado del puente, en el Claro de la Piedra Antigua. Entrena a tu Crat; la guardiana no acepta atajos.'},
+    {id:'lia',name:'Lía · guardiana',x:38.5,y:18.5,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, protectora del primer santuario. La primera Metal no se entrega por ganar una pelea sin más. Quiero comprobar que sabes confiar en tu Crat y luchar a su lado. Si estás preparado, acepta la prueba.'}
   ];
   state.npcs=npcs;
   const blocked=(x,y)=>{
@@ -95,7 +97,7 @@ function startWorld(){
     for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair);}
     drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425',state.frame);
     fill(8,8,Math.min(250,w-16),26,'rgba(10,23,29,.82)');
-    ctx.fillStyle='#fff0bd';ctx.font='14px PixelOperator,monospace';ctx.fillText('VILLA METEORO · LAGUNA ESMERALDA',16,26);
+    ctx.fillStyle='#fff0bd';ctx.font='14px PixelOperator,monospace';ctx.fillText('PUEBLO COMETA · RUTA DEL BOSQUE',16,26);
   }
   function nearestNpc(){return npcs.map(n=>({...n,d:Math.hypot(n.x-state.x,n.y-state.y)})).sort((a,b)=>a.d-b.d)[0];}
   function talk(){
@@ -222,7 +224,7 @@ function showPage(page){
 }
 function renderWorld(){
   stopWorld();
-  content.innerHTML='<div class="world-heading"><b>VILLA METEORO · LAGUNA ESMERALDA</b><small>Habla con los personajes usando ENTER o el botón de acción</small></div>'+
+  content.innerHTML='<div class="world-heading"><b>PUEBLO COMETA · LAGUNA ESMERALDA</b><small>Explora la ruta, cruza el puente y habla con sus habitantes</small></div>'+
     '<div class="world-viewport"><canvas id="world-canvas" aria-label="Mapa explorable de Cartel Mon"></canvas></div>'+
     '<div class="world-controls"><div class="dpad"><button data-move="ArrowUp" aria-label="Arriba">▲</button><div><button data-move="ArrowLeft" aria-label="Izquierda">◀</button><button data-move="ArrowDown" aria-label="Abajo">▼</button><button data-move="ArrowRight" aria-label="Derecha">▶</button></div></div>'+
     '<button id="world-action" class="world-action" type="button">HABLAR / ACCIÓN</button><div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
@@ -231,9 +233,9 @@ function renderWorld(){
 function startBattle(type='wild'){
   stopWorld();
   const isMetal=type==='metal1';
-  const foe={name:isMetal?'Guardia Rocoso':'Rocoso',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
+  const foe={name:isMetal?'Vigía de la Piedra':'Rocoso salvaje',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
   let ended=false;
-  content.innerHTML='<div class="battle-scene"><div class="battle-sky"></div><div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>'+foe.name.toUpperCase()+'</b><span>Nv. '+(isMetal?6:3)+'</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small></div></div><div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div></div><div class="battle-message" id="battle-message">'+(isMetal?'¡La Guardiana Lía envía a su Crat de prueba!':'¡Un Rocoso salvaje apareció!')+'</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button><button id="escape-button" class="button-blue">'+(isMetal?'RENDIRSE':'HUIR')+'</button></div>';
+  content.innerHTML='<div class="battle-scene"><div class="battle-sky"></div><div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>'+foe.name.toUpperCase()+'</b><span>Nv. '+(isMetal?6:3)+'</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small></div></div><div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div></div><div class="battle-message" id="battle-message">'+(isMetal?'¡Lía invoca al Vigía de la Piedra para probar vuestro vínculo!':'¡Un Rocoso salvaje apareció!')+'</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button><button id="escape-button" class="button-blue">'+(isMetal?'RENDIRSE':'HUIR')+'</button></div>';
   const player=save.crats[0];
   const refresh=()=>{$('#enemy-hp').style.width=Math.max(0,foe.hp/foe.maxHp*100)+'%';$('#player-hp').style.width=Math.max(0,player.hp/player.maxHp*100)+'%';$('#enemy-hp-text').textContent=Math.max(0,foe.hp)+' / '+foe.maxHp+' HP';$('#player-hp-text').textContent=player.hp+' / '+player.maxHp+' HP';};
   refresh();
@@ -242,9 +244,9 @@ function startBattle(type='wild'){
     foe.hp=Math.max(0,foe.hp+0-player.atk);
     if(foe.hp===0){
       ended=true;player.level=Math.min(99,player.level+1);player.hp=player.maxHp;save.chips=Math.min(999,save.chips+1);
-      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);toast('¡Has conseguido la Metal 1!');}
+      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);toast('¡Has conseguido la Metal 1 del Santuario de la Piedra!');}
       if(!save.seen.includes('rocoso'))save.seen.push('rocoso');
-      persist();refresh();$('#battle-message').textContent=isMetal?'¡Victoria! Lía te entrega la primera Metal. ¡Ya formas parte del desafío!':'¡Victoria! Tu Crat ganó experiencia y un Chip.';
+      persist();refresh();$('#battle-message').textContent=isMetal?'¡Victoria! Lía reconoce el vínculo entre tú y tu Crat y te entrega la primera Metal.':'¡Victoria! Tu Crat ganó experiencia y un Chip.';
       $('#attack-button').disabled=true;$('#attack-button').textContent='VICTORIA';$('#escape-button').textContent='CONTINUAR';updateHud();return;
     }
     player.hp=Math.max(1,player.hp-foe.atk);$('#battle-message').textContent=player.name+' ataca. '+foe.name+' contraataca.';refresh();persist();
