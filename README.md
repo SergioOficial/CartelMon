@@ -46,5 +46,5 @@ Los Crats son criaturas originales de Cartel Mon. Los Crats legendarios se incor
 ## Créditos
 Cartel Mon reutilizará recursos compatibles de Monstruos Guardianes, respetando las licencias y créditos originales. Los recursos originales de Crats, personajes y mundo se irán incorporando al proyecto.
 
-## Recursos visuales y música
+## Dirección visual pixel art\nLa interfaz usa ventanas de diálogo y marcos de estilo RPG clásico, tipografía Pixel Operator, spritesheets de personajes y criaturas, y texturas de Guardianes. Se reutilizan el sprite del héroe y sprites de monstruos como recursos visuales de referencia; los Crats propios seguirán teniendo diseños originales.\n\n## Recursos visuales y música
 La pantalla principal incorpora una ilustración del menú y el emblema de **Monstruos Guardianes**, además de música local incluida en el APK. Se conservan los avisos y atribuciones del proyecto de origen en app/src/main/assets/guardian/. La ilustración se distribuye bajo CC-BY-3.0; la música de Matthew Pablo requiere atribución y se conserva su información de licencia. Créditos musicales visibles en el menú: **Featuring Music by Matthew Pablo — http://www.matthewpablo.com**.
