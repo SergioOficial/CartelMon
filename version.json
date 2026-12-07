@@ -1,6 +1,6 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2.0",
-  "message": "CubaLife 1.2.0: interfaz vertical para móviles, varias vidas guardadas, creación de personajes, ajustes y un catálogo de más de 1.000 profesiones.",
+  "versionCode": 4,
+  "versionName": "1.2.1",
+  "message": "CubaLife 1.2.1: pantalla de presentación Sergio Dev en SVG, navegación móvil sin pantalla duplicada y botón para descargar actualizaciones.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
 }
