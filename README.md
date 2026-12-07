@@ -20,7 +20,8 @@
 - Equipo de hasta seis Crats.
 - Cratopedia y ocho Metals.
 - Guardado local con migración de datos entre versiones.
-- Biblioteca local de spritesheets, animaciones, texturas de mundo, mapas TMX y efectos de sonido para el juego y las próximas regiones.\n- Comprobación online opcional de nuevas versiones; el juego sigue funcionando sin conexión.
+- Biblioteca local de spritesheets, animaciones, texturas de mundo, mapas TMX y efectos de sonido para el juego y las próximas regiones.
+- Comprobación online opcional de nuevas versiones; el juego sigue funcionando sin conexión.
 
 ## Exploración
 La nueva aventura comienza en casa de Tom. Sus padres le cuentan el origen de los Crats y le entregan tres Chips para que escoja a su primer compañero: Brasal, Burbu o Voltín. Después de la elección comienza la exploración del primer mapa, que utiliza el mapa gráfico Route 29, compartido por Project Palladium en Team Aqua's Asset Repo para uso gratuito con atribución. Los NPC y Tom usan sprites de personajes de Monstruos Guardianes; el protagonista tiene apariencias direccionales y el control táctil usa el D-pad gráfico de Guardianes. La Guardiana Lía protege la primera Metal y entrega la medalla cuando Tom supera su prueba. En ordenador se puede usar las flechas o WASD. Los encuentros aparecen al caminar por la hierba alta.
