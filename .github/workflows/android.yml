@@ -62,6 +62,24 @@ jobs:
           download "Assets/Images/LICENSE.txt" "$ASSETS/IMAGES-LICENSE.txt"
           download "third-party-notes/THIRD-PARTY-NOTES.md" "$ASSETS/THIRD-PARTY-NOTES.md"
           download "Assets/Music/Matthew%20Pablo/LICENSE" "$ASSETS/MUSIC-CREDITS.txt"
+          # Biblioteca de recursos reales para mapas, combates y efectos.
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/SergioOficial/Monstruos_Guardianes.git /tmp/guardian-src
+          git -C /tmp/guardian-src sparse-checkout set "Assets/SFX/rpg_sound_pack" "android/assets/spritesheets" "android/assets/tilemaps" "Assets/Images/Animations" "Assets/Images/Tilesets"
+          mkdir -p "$ASSETS/sfx" "$ASSETS/sfx-library" "$ASSETS/spritesheets" "$ASSETS/tilemaps" "$ASSETS/animations" "$ASSETS/tilesets"
+          cp -R "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/." "$ASSETS/sfx-library/"
+          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/battle/spell.wav" "$ASSETS/sfx/attack.wav"
+          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/battle/magic1.wav" "$ASSETS/sfx/capture.wav"
+          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/inventory/coin.wav" "$ASSETS/sfx/reward.wav"
+          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/LICENSE.txt" "$ASSETS/SFX-LICENSE.txt"
+          cp -R /tmp/guardian-src/android/assets/spritesheets/. "$ASSETS/spritesheets/"
+          cp -R /tmp/guardian-src/android/assets/tilemaps/. "$ASSETS/tilemaps/"
+          cd /tmp/guardian-src
+          find Assets/Images/Animations -type f -name '*.png' -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/animations/" \\;
+          find Assets/Images/Tilesets -type f \\( -name '*.png' -o -name '*.tsx' \\) -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/tilesets/" \\;
+          cd "$GITHUB_WORKSPACE"
+          echo "Guardian asset library:"
+          du -sh "$ASSETS" "$ASSETS/sfx-library" "$ASSETS/spritesheets" "$ASSETS/tilemaps" "$ASSETS/animations" "$ASSETS/tilesets"
+          echo "Sound effects: $(find "$ASSETS/sfx-library" -type f | wc -l)"
           echo "Guardian assets downloaded:"
           du -h "$ASSETS"/*
       - name: Validate project files
@@ -87,6 +105,10 @@ jobs:
           test -s app/src/main/assets/guardian/dpad-down.png
           test -s app/src/main/assets/guardian/dpad-left.png
           test -s app/src/main/assets/guardian/dpad-right.png
+          test -s app/src/main/assets/guardian/sfx/attack.wav
+          test -s app/src/main/assets/guardian/sfx/capture.wav
+          test -s app/src/main/assets/guardian/sfx/reward.wav
+          test -s app/src/main/assets/guardian/SFX-LICENSE.txt
           test -s app/src/main/assets/guardian/monsters.png
           test -s app/src/main/assets/guardian/PixelOperator.ttf
           test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
@@ -101,6 +123,12 @@ jobs:
           mkdir -p release
           cp app/build/outputs/apk/debug/app-debug.apk release/cartel-mon.apk
           test -s release/cartel-mon.apk
+          APK_BYTES=$(stat -c%s release/cartel-mon.apk)
+          echo "APK bytes: $APK_BYTES"
+          if [ "$APK_BYTES" -lt 10485760 ]; then
+            echo "APK inferior a 10 MiB: no se publicará. Añade contenido real antes de liberar la versión."
+            exit 1
+          fi
           ls -lh release/cartel-mon.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
