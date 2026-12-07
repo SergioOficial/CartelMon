@@ -22,7 +22,7 @@ let currentPage = 'world';
 let musicEnabled = true;
 
 let worldEngine=null;
-function stopWorld(){if(worldEngine){worldEngine.running=false;worldEngine=null;}}
+function stopWorld(){if(worldEngine){worldEngine.running=false;if(worldEngine.cleanup)worldEngine.cleanup();worldEngine=null;}}
 function startWorld(){
   stopWorld();
   const canvas=$('#world-canvas'),ctx=canvas.getContext('2d');
@@ -110,7 +110,7 @@ function startWorld(){
   function keyDown(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();state.keys[e.key]=true;}
   function keyUp(e){state.keys[e.key]=false;}
   window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
-  const cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);};
+  const cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('resize',resize);};
   const buttons=document.querySelectorAll('[data-move]');
   buttons.forEach(b=>{
     const dir=b.dataset.move;
