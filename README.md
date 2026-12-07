@@ -4,7 +4,7 @@
 <p align="center"><img src="https://img.shields.io/badge/Android-APK-3b8054?style=for-the-badge&logo=android" alt="Android APK"></p>
 
 <p align="center">
-  <img src="https://avatars.githubusercontent.com/u/261575256?v=4" width="112" height="112" alt="Foto de perfil de SergioOficial" style="border-radius:50%">
+  <img src="https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/1796649252363.jpg" width="112" height="112" alt="Foto de perfil de SergioOficial" style="border-radius:50%; object-fit:cover">
   <br><b>Creado por SergioOficial</b>
 </p>
 
