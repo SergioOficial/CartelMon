@@ -24,7 +24,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Download pixel art resources
+      - name: Download pixel art resources and app icon
         shell: bash
         run: |
           set -euo pipefail
@@ -39,7 +39,8 @@ jobs:
           download "Assets/Images/Sprites/hero/s_1.png" "$ASSETS/hero.png"
           download "Assets/Images/Sprites/person1m/s_1.png" "$ASSETS/father.png"
           download "Assets/Images/Sprites/person1f/s_1.png" "$ASSETS/mother.png"
-          download "Assets/Images/Logos/gm_logo_1024x1024.png" "app/src/main/res/drawable-nodpi/cartelmon_icon.png"
+          curl --fail --location --silent --show-error --retry 3 "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/1796649252363.jpg" --output "app/src/main/res/drawable-nodpi/cubalife_icon.jpg"
+          test -s "app/src/main/res/drawable-nodpi/cubalife_icon.jpg"
           download "android/assets/fonts/PixelOperator.ttf" "$ASSETS/PixelOperator.ttf"
           download "android/assets/fonts/PixelOperator-Bold.ttf" "$ASSETS/PixelOperator-Bold.ttf"
           download "third-party-notes/PixelOperator_LICENSE.txt" "$ASSETS/PIXEL-FONT-LICENSE.txt"
@@ -55,6 +56,7 @@ jobs:
           test -s app/src/main/assets/guardian/father.png
           test -s app/src/main/assets/guardian/mother.png
           test -s app/src/main/assets/guardian/PixelOperator.ttf
+          test -s app/src/main/res/drawable-nodpi/cubalife_icon.jpg
           grep -q 'CUBALIFE' app/src/main/assets/index.html
           grep -q 'PASAR UN AÑO' app/src/main/assets/index.html
           grep -q 'CubaLife' app/src/main/AndroidManifest.xml
