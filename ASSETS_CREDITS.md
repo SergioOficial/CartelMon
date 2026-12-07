@@ -6,3 +6,13 @@ El archivo `app/src/main/assets/maps/route-29.png` utiliza el mapa **Route 29** 
 El README de la colección declara que el equipo de Project Palladium liberó sus recursos para uso público y pide acreditar al equipo completo. Se mantiene esa atribución. Cartel Mon adapta el escenario con sus propios NPC, diálogos, Crats, Chips, historia y desafío de la Metal 1.
 
 Consulta también `app/src/main/assets/MAP-CREDITS.md` para los detalles de la adaptación.
+
+## Recursos visuales y controles de Monstruos Guardianes
+Se incorporaron sprites de personaje y NPC, controles direccionales, emblema, fondos de batalla, texturas de escenario y la fuente Pixel Operator desde el repositorio [SergioOficial/Monstruos_Guardianes](https://github.com/SergioOficial/Monstruos_Guardianes).
+
+- Sprites de Tom y personajes: `Assets/Images/Sprites/hero`, `person1m` y `person1f`.
+- D-pad y estados de dirección: `Assets/Images/UI/General/dpad_*.png`.
+- Emblema, fondos y textura de mundo: `Assets/Images/Logos`, `Assets/Images/Backgrounds/Battle` y `Assets/Images/Tilesets`.
+- Fuente Pixel Operator: `Assets/Fonts/pixel_operator`.
+
+Se conservan los avisos de licencia de imágenes en `app/src/main/assets/guardian/ASSET-LICENSE.txt` y de la fuente en `app/src/main/assets/guardian/PIXEL-FONT-LICENSE.txt`. Los recursos se usan como elementos visuales de Cartel Mon; la historia, los Crats y el código del juego son propios.
