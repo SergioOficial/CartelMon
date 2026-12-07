@@ -5,6 +5,8 @@ const screen = $('#screen');
 const content = $('#content');
 const nav = $('#nav');
 const music = $('#menu-music');
+const soundEffects={attack:new Audio('guardian/sfx/attack.wav'),capture:new Audio('guardian/sfx/capture.wav'),reward:new Audio('guardian/sfx/reward.wav')};
+function playSfx(name){const sound=soundEffects[name];if(!sound)return;try{sound.currentTime=0;sound.volume=.58;sound.play().catch(()=>{});}catch(error){console.warn('Efecto de sonido no disponible:',error);}}
 const SAVE_KEY = 'cartelmon-save';
 const SAVE_SCHEMA = 4;
 const APP_VERSION_CODE = 6;
@@ -215,11 +217,11 @@ function startBattle(type='wild'){
   const refresh=()=>{$('#enemy-hp').style.width=Math.max(0,foe.hp/foe.maxHp*100)+'%';$('#player-hp').style.width=Math.max(0,player.hp/player.maxHp*100)+'%';$('#enemy-hp-text').textContent=Math.max(0,foe.hp)+' / '+foe.maxHp+' HP';$('#player-hp-text').textContent=player.hp+' / '+player.maxHp+' HP';};
   refresh();
   $('#attack-button').onclick=()=>{
-    if(ended)return;
+    if(ended)return;playSfx('attack');
     foe.hp=Math.max(0,foe.hp-player.atk);
     if(foe.hp===0){
       ended=true;player.level=Math.min(99,player.level+1);player.hp=player.maxHp;save.chips=Math.min(999,save.chips+1);
-      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);toast('¡Has conseguido la Metal 1!');}
+      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);playSfx('reward');toast('¡Has conseguido la Metal 1!');}
       if(!save.seen.includes('rocoso'))save.seen.push('rocoso');
       persist();refresh();$('#battle-message').textContent=isMetal?'¡Victoria! Lía te entrega la primera Metal. ¡Un paso más cerca de reunir las ocho!':'¡Victoria! Tu Crat ganó experiencia y recibiste un Chip.';
       $('#attack-button').disabled=true;if($('#chip-button'))$('#chip-button').disabled=true;$('#attack-button').textContent='VICTORIA';$('#escape-button').textContent='CONTINUAR';updateHud();return;
@@ -236,7 +238,7 @@ function startBattle(type='wild'){
       const base=catalog.find(c=>c.id==='rocoso')||catalog[4];
       const captured={...base,captured:true,hp:base.maxHp};
       save.crats.push(captured);if(!save.seen.includes(captured.id))save.seen.push(captured.id);
-      ended=true;persist();$('#battle-message').textContent='¡Rocoso quedó vinculado a tu Chip y se unió al equipo!';$('#attack-button').disabled=true;$('#chip-button').disabled=true;$('#escape-button').textContent='CONTINUAR';updateHud();
+      ended=true;playSfx('capture');persist();$('#battle-message').textContent='¡Rocoso quedó vinculado a tu Chip y se unió al equipo!';$('#attack-button').disabled=true;$('#chip-button').disabled=true;$('#escape-button').textContent='CONTINUAR';updateHud();
     }else{$('#battle-message').textContent='¡Rocoso rompió el vínculo y escapó del Chip! Inténtalo de nuevo.';persist();updateHud();}
   };
   $('#escape-button').onclick=()=>{if(isMetal&&!ended){toast('Puedes volver cuando estés preparado.');}showPage('world');};
