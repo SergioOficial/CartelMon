@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "message": "Primera versión de CubaLife: simulador de vida con etapas, decisiones, estadísticas, escuela, trabajo y acontecimientos.",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "message": "CubaLife 1.0.1: mejoras en los acontecimientos para reducir repeticiones y actualización del icono de la aplicación.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
 }
