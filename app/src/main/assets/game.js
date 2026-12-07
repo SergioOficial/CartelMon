@@ -7,7 +7,7 @@ const nav = $('#nav');
 const music = $('#menu-music');
 const SAVE_KEY = 'cartelmon-save';
 const SAVE_SCHEMA = 3;
-const APP_VERSION_CODE = 2;
+const APP_VERSION_CODE = 4;
 
 const catalog = [
   {id:'brasal',name:'Brasal',element:'Fuego',rarity:'Común',hp:32,maxHp:32,atk:9,level:5,sprite:0},
@@ -26,103 +26,103 @@ function stopWorld(){if(worldEngine){worldEngine.running=false;if(worldEngine.cl
 function startWorld(){
   stopWorld();
   const canvas=$('#world-canvas'),ctx=canvas.getContext('2d');
-  const state={running:true,x:7.5,y:8.5,dir:'down',frame:0,moving:false,last:0,keys:{},touch:null,encounter:0};
+  const state={running:true,x:7.5,y:18.5,dir:'down',frame:0,moving:false,last:0,keys:{},encounter:0};
   worldEngine=state;
-  const mapW=64,mapH=44,tile=24;
+  const mapW=48,mapH=36,tile=24;
+  // Diseño adaptado como ruta de aventura clásica: pueblo al sur, sendero central,
+  // bosque al norte y claro de desafío al este. No se copian mapas ni gráficos Pokémon.
   const tiles=Array.from({length:mapH},(_,y)=>Array.from({length:mapW},(_,x)=>{
     if(x===0||y===0||x===mapW-1||y===mapH-1)return 3;
-    if((x===18&&y>3&&y<39)||(y===16&&x>25&&x<61))return 2;
-    if((x>2&&x<16&&y>3&&y<13)||(x>32&&x<59&&y>20&&y<40))return ((x*7+y*11)%13===0)?4:1;
-    if((x>20&&x<29&&y>5&&y<12)||(x>39&&x<47&&y>5&&y<12))return 5;
-    if((x*13+y*17)%37===0)return 3;
-    if((x*3+y*5)%29===0)return 4;
+    if(x<5||x>42||y<3)return 3;
     return 0;
   }));
-  for(let x=4;x<17;x++)tiles[10][x]=0;
-  for(let y=7;y<20;y++)tiles[y][9]=0;
-  for(let x=8;x<14;x++)tiles[6][x]=0;
-  const blocked=(x,y)=>{const tx=Math.floor(x),ty=Math.floor(y);return tx<0||ty<0||tx>=mapW||ty>=mapH||[2,3,5].includes(tiles[ty][tx]);};
-  function resize(){const rect=canvas.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
-  function roundedRect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
-  function drawHero(px,py){
-    const bob=state.moving&&Math.floor(state.frame/6)%2?2:0;
-    ctx.save();ctx.translate(px,py+bob);
-    roundedRect(-7,-2,14,5,'#17251d');
-    roundedRect(-5,-13,10,13,'#315d9a');
-    roundedRect(-5,-20,10,8,'#e9b47c');
-    roundedRect(-6,-22,12,4,'#5b3425');
-    roundedRect(-7,-17,3,3,'#222b36');roundedRect(4,-17,3,3,'#222b36');
-    roundedRect(-5,-1,4,5,'#47302b');roundedRect(1,-1,4,5,'#47302b');
-    if(state.dir==='left')roundedRect(-7,-12,3,8,'#e9b47c');
-    if(state.dir==='right')roundedRect(4,-12,3,8,'#e9b47c');
-    ctx.restore();
+  const rect=(x1,y1,x2,y2,t)=>{for(let y=y1;y<=y2;y++)for(let x=x1;x<=x2;x++)if(tiles[y]&&tiles[y][x]!==undefined)tiles[y][x]=t;};
+  // Bosque exterior y laguna.
+  rect(1,1,46,34,3);
+  rect(5,5,42,31,0);
+  rect(2,2,45,4,3);rect(2,5,4,30,3);rect(43,5,45,30,3);rect(2,31,45,34,3);
+  rect(28,6,38,11,2);rect(31,8,35,10,0);
+  rect(6,7,12,12,4);rect(17,5,23,9,4);rect(6,23,12,29,4);
+  rect(19,24,26,29,4);rect(37,21,41,28,4);
+  // Senderos que conectan Villa Meteoro, la laguna y el claro de la primera Metal.
+  rect(20,10,23,30,1);rect(13,17,32,20,1);rect(32,17,35,20,1);
+  rect(33,12,35,24,1);rect(36,17,41,20,1);
+  rect(16,28,24,32,1);rect(8,17,15,20,1);
+  // Casas y centro de investigación.
+  rect(8,14,12,16,5);rect(14,14,18,16,5);rect(20,13,24,16,5);
+  // Plaza de desafío, cercada con piedras.
+  rect(36,13,41,15,4);rect(36,22,41,24,4);rect(36,15,37,22,4);rect(40,15,41,22,4);
+  rect(38,17,39,20,1);
+  // Hierba alta en zonas concretas.
+  rect(6,8,10,10,6);rect(16,6,21,7,6);rect(7,25,10,27,6);rect(25,25,27,28,6);rect(38,26,40,27,6);
+  // Bordes de camino limpios y entrada desde el sur.
+  rect(20,29,23,35,1);rect(19,32,24,34,1);
+  const npcs=[
+    {id:'naira',name:'Investigadora Naira',x:10.5,y:17.5,color:'#e5d5a3',hair:'#69452e',text:'Tom, ¡por fin llegaste! El meteorito que cayó hace millones de años trajo a los Crats. Los Chips permiten formar un vínculo con ellos. Tu viaje comienza aquí.'},
+    {id:'nilo',name:'Explorador Nilo',x:17.5,y:18.5,color:'#6fa9bd',hair:'#47372b',text:'La senda del norte rodea la Laguna Esmeralda. No te metas en la hierba alta sin preparar a tu Crat. Allí se esconden criaturas salvajes.'},
+    {id:'darek',name:'Darek',x:22.5,y:12.5,color:'#bd775d',hair:'#332d3a',text:'¡Tom! Yo también voy tras los ocho Metals. La primera prueba está en el claro del este. No creas que te lo pondrán fácil.'},
+    {id:'lia',name:'Guardiana Lía',x:38.5,y:18.5,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, guardiana de la primera Metal. Para ganarla tendrás que demostrar que sabes cuidar y dirigir a tu Crat. ¿Aceptas el desafío?'}
+  ];
+  state.npcs=npcs;
+  const blocked=(x,y)=>{
+    const tx=Math.floor(x),ty=Math.floor(y),t=tiles[ty]?.[tx];
+    if(t===undefined||[2,3,4,5].includes(t))return true;
+    return npcs.some(n=>Math.floor(n.x)===tx&&Math.floor(n.y)===ty);
+  };
+  function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);}
+  function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+  function drawPerson(px,py,color,hair,frame=0){
+    fill(px-7,py-2,14,5,'#26352b');fill(px-5,py-13,10,13,color);fill(px-5,py-20,10,8,'#e5b98a');
+    fill(px-6,py-22,12,4,hair);fill(px-6,py-16,3,2,'#28303a');fill(px+3,py-16,3,2,'#28303a');
+    fill(px-5,py-1,4,5,'#46312a');fill(px+1,py-1,4,5,'#46312a');
   }
   function draw(){
-    const w=canvas.clientWidth,h=canvas.clientHeight;
-    const viewW=w/tile,viewH=h/tile;
-    const camX=Math.max(0,Math.min(mapW-viewW,state.x-viewW/2));
-    const camY=Math.max(0,Math.min(mapH-viewH,state.y-viewH/2));
+    const w=canvas.clientWidth,h=canvas.clientHeight,vw=w/tile,vh=h/tile;
+    const camX=Math.max(0,Math.min(mapW-vw,state.x-vw/2)),camY=Math.max(0,Math.min(mapH-vh,state.y-vh/2));
     ctx.clearRect(0,0,w,h);
-    const colors=['#6f9b55','#6a9650','#3c83a0','#344d36','#4c7441','#9b7650'];
-    const sx=Math.floor(camX),sy=Math.floor(camY);
-    for(let y=sy;y<Math.min(mapH,sy+viewH+2);y++)for(let x=sx;x<Math.min(mapW,sx+viewW+2);x++){
+    const colors=['#79a95d','#b79a60','#397e9b','#294d36','#477747','#9c704d','#4c8746'];
+    for(let y=Math.floor(camY);y<Math.min(mapH,camY+vh+2);y++)for(let x=Math.floor(camX);x<Math.min(mapW,camX+vw+2);x++){
       const px=Math.floor((x-camX)*tile),py=Math.floor((y-camY)*tile),t=tiles[y][x];
-      roundedRect(px,py,tile+1,tile+1,colors[t]);
-      if(t===0||t===1){
-        if((x*7+y*3)%5===0){roundedRect(px+5,py+7,2,3,'#91b76a');roundedRect(px+16,py+17,2,3,'#4d7d46');}
-      }
-      if(t===2){roundedRect(px,py+4,tile,2,'#65b3bd');roundedRect(px+7,py+14,7,2,'#77bdc2');}
-      if(t===3){roundedRect(px+3,py+8,18,15,'#60452f');roundedRect(px+1,py+1,22,13,'#28563b');roundedRect(px+5,py+3,14,8,'#397449');}
-      if(t===5){roundedRect(px+2,py+5,20,18,'#b77c50');roundedRect(px,py+2,24,7,'#7b4637');roundedRect(px+9,py+14,6,9,'#4b302b');}
-      if(t===4){roundedRect(px+3,py+10,5,8,'#32633d');roundedRect(px+1,py+4,10,8,'#3f7c46');roundedRect(px+14,py+11,5,7,'#32633d');roundedRect(px+12,py+5,10,8,'#477f4b');}
+      fill(px,py,tile+1,tile+1,colors[t]);
+      if(t===0&&(x*7+y*11)%4===0){fill(px+5,py+8,2,3,'#8fba6d');fill(px+17,py+17,2,2,'#5c914d');}
+      if(t===1){fill(px,py+3,tile,2,'#c7ae7c');fill(px+4,py+17,4,2,'#9c8053');}
+      if(t===2){fill(px,py+5,tile,2,'#6eb9c2');fill(px+7,py+14,8,2,'#79c6c9');}
+      if(t===3){fill(px+3,py+10,18,14,'#5a422e');fill(px+1,py+2,22,14,'#28563a');fill(px+5,py+4,14,8,'#39774a');fill(px+8,py+1,8,5,'#477f4a');}
+      if(t===4){fill(px+3,py+7,18,15,'#625b4d');fill(px+5,py+5,14,13,'#8b8672');}
+      if(t===5){fill(px+2,py+6,20,17,'#b77d51');fill(px,py+2,24,7,'#744338');fill(px+9,py+14,6,9,'#48332b');}
+      if(t===6){fill(px+4,py+6,4,15,'#2d6738');fill(px+1,py+2,10,11,'#4b9148');fill(px+13,py+7,5,14,'#2d6738');fill(px+11,py+3,11,11,'#559b4e');}
     }
-    const npcX=11.5,npcY=8.5,nx=(npcX-camX)*tile,ny=(npcY-camY)*tile;
-    roundedRect(nx-5,ny-12,10,12,'#d8bd65');roundedRect(nx-5,ny-19,10,8,'#d78d63');roundedRect(nx-6,ny-21,12,4,'#60462e');
-    drawHero((state.x-camX)*tile,(state.y-camY)*tile);
-    ctx.fillStyle='rgba(10,23,29,.78)';ctx.fillRect(8,8,Math.min(210,w-16),25);
-    ctx.fillStyle='#fff0bd';ctx.font='14px PixelOperator,monospace';ctx.fillText('PRADERA DEL METEORITO',16,25);
+    for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair);}
+    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425',state.frame);
+    fill(8,8,Math.min(250,w-16),26,'rgba(10,23,29,.82)');
+    ctx.fillStyle='#fff0bd';ctx.font='14px PixelOperator,monospace';ctx.fillText('VILLA METEORO · LAGUNA ESMERALDA',16,26);
+  }
+  function nearestNpc(){return npcs.map(n=>({...n,d:Math.hypot(n.x-state.x,n.y-state.y)})).sort((a,b)=>a.d-b.d)[0];}
+  function talk(){
+    const n=nearestNpc();if(!n||n.d>1.5){toast('No hay nadie cerca.');return;}
+    const isGuardian=n.id==='lia';
+    content.insertAdjacentHTML('beforeend','<div class="dialog-shade" id="npc-dialog"><div class="dialog-box"><b>'+n.name.toUpperCase()+'</b><p>'+n.text+'</p><div class="button-row"><button id="dialog-close">SEGUIR</button>'+(isGuardian&&save.metals<1?'<button id="metal-challenge" class="button-blue">ACEPTAR DESAFÍO</button>':'')+'</div></div></div>');
+    $('#dialog-close').onclick=()=>$('#npc-dialog')?.remove();
+    if($('#metal-challenge'))$('#metal-challenge').onclick=()=>{save.story=Math.max(save.story,1);persist();startBattle('metal1');};
   }
   function step(now){
-    if(!state.running)return;
-    const dt=Math.min(.05,(now-state.last)/1000||0);state.last=now;
-    let dx=0,dy=0;
-    if(state.keys.ArrowLeft||state.keys.a)dx=-1;
-    if(state.keys.ArrowRight||state.keys.d)dx=1;
-    if(state.keys.ArrowUp||state.keys.w)dy=-1;
-    if(state.keys.ArrowDown||state.keys.s)dy=1;
-    if(dx&&dy){dx*=.707;dy*=.707;}
-    state.moving=!!(dx||dy);
-    if(state.moving){
-      if(Math.abs(dx)>Math.abs(dy))state.dir=dx<0?'left':'right';else state.dir=dy<0?'up':'down';
-      const speed=3.25*dt,nx=state.x+dx*speed,ny=state.y+dy*speed;
-      if(!blocked(nx, state.y))state.x=nx;
-      if(!blocked(state.x,ny))state.y=ny;
-      state.frame+=dt*18;
-      if(state.encounter>0)state.encounter-=dt;
-      const tx=Math.floor(state.x),ty=Math.floor(state.y);
-      if(tiles[ty]?.[tx]===1&&Math.random()<dt*.12&&state.encounter<=0){
-        state.encounter=5;
-        toast('¡Un Crat salvaje apareció entre la hierba!');
-        window.setTimeout(()=>{if(worldEngine===state&&state.running)startBattle();},650);
-      }
+    if(!state.running)return;const dt=Math.min(.05,(now-state.last)/1000||0);state.last=now;
+    let dx=0,dy=0;if(state.keys.ArrowLeft||state.keys.a)dx=-1;if(state.keys.ArrowRight||state.keys.d)dx=1;if(state.keys.ArrowUp||state.keys.w)dy=-1;if(state.keys.ArrowDown||state.keys.s)dy=1;
+    if(dx&&dy){dx*=.707;dy*=.707;}state.moving=!!(dx||dy);
+    if(state.moving){state.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const speed=3.1*dt,nx=state.x+dx*speed,ny=state.y+dy*speed;if(!blocked(nx,state.y))state.x=nx;if(!blocked(state.x,ny))state.y=ny;state.frame+=dt*18;
+      const t=tiles[Math.floor(state.y)]?.[Math.floor(state.x)];
+      if(t===6&&state.encounter<=0&&Math.random()<dt*.18){state.encounter=6;toast('¡Un Crat salvaje salió de la hierba!');window.setTimeout(()=>{if(worldEngine===state&&state.running)startBattle('wild');},700);}
     }
     draw();requestAnimationFrame(step);
   }
-  function keyDown(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();state.keys[e.key]=true;}
+  function keyDown(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if((e.key==='Enter'||e.key===' ')&&!state.keys[e.key]){talk();}state.keys[e.key]=true;}
   function keyUp(e){state.keys[e.key]=false;}
   window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
-  const cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('resize',resize);};
   const buttons=document.querySelectorAll('[data-move]');
-  buttons.forEach(b=>{
-    const dir=b.dataset.move;
-    const down=e=>{e.preventDefault();state.keys[dir]=true;};
-    const up=e=>{e.preventDefault();state.keys[dir]=false;};
-    b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
-  });
-  state.cleanup=cleanup;
+  buttons.forEach(b=>{const dir=b.dataset.move,down=e=>{e.preventDefault();state.keys[dir]=true;},up=e=>{e.preventDefault();state.keys[dir]=false;};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);});
+  state.cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('resize',resize);};
   window.addEventListener('resize',resize);resize();requestAnimationFrame(step);
 }
-
 
 function playMusic(){
   if(!music || !musicEnabled) return;
@@ -221,48 +221,34 @@ function showPage(page){
 }
 function renderWorld(){
   stopWorld();
-  content.innerHTML='<div class="world-heading"><b>PRADERA DEL METEORITO</b><small>Explora con las flechas o el pad táctil</small></div>'+
+  content.innerHTML='<div class="world-heading"><b>VILLA METEORO · LAGUNA ESMERALDA</b><small>Habla con los personajes usando ENTER o el botón de acción</small></div>'+
     '<div class="world-viewport"><canvas id="world-canvas" aria-label="Mapa explorable de Cartel Mon"></canvas></div>'+
     '<div class="world-controls"><div class="dpad"><button data-move="ArrowUp" aria-label="Arriba">▲</button><div><button data-move="ArrowLeft" aria-label="Izquierda">◀</button><button data-move="ArrowDown" aria-label="Abajo">▼</button><button data-move="ArrowRight" aria-label="Derecha">▶</button></div></div>'+
     '<div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
   startWorld();
 }
-function startBattle(){
+function startBattle(type='wild'){
   stopWorld();
-  const foe={name:'Rocoso',hp:24,maxHp:24,atk:5,sprite:4};
+  const isMetal=type==='metal1';
+  const foe={name:isMetal?'Guardia Rocoso':'Rocoso',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
   let ended=false;
-  content.innerHTML=
-    '<div class="battle-scene"><div class="battle-sky"></div>'+
-    '<div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>ROcoso</b><span>Nv. 3</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text">24 / 24 HP</small></div></div>'+
-    '<div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div>'+
-    '</div><div class="battle-message" id="battle-message">¡Un Rocoso salvaje apareció!</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button><button id="escape-button" class="button-blue">HUIR</button></div>';
+  content.innerHTML='<div class="battle-scene"><div class="battle-sky"></div><div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>'+foe.name.toUpperCase()+'</b><span>Nv. '+(isMetal?6:3)+'</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small></div></div><div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div></div><div class="battle-message" id="battle-message">'+(isMetal?'¡La Guardiana Lía envía a su Crat de prueba!':'¡Un Rocoso salvaje apareció!')+'</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button><button id="escape-button" class="button-blue">'+(isMetal?'RENDIRSE':'HUIR')+'</button></div>';
   const player=save.crats[0];
-  const refresh=()=>{
-    $('#enemy-hp').style.width=Math.max(0,foe.hp/foe.maxHp*100)+'%';
-    $('#player-hp').style.width=Math.max(0,player.hp/player.maxHp*100)+'%';
-    $('#enemy-hp-text').textContent=Math.max(0,foe.hp)+' / '+foe.maxHp+' HP';
-    $('#player-hp-text').textContent=player.hp+' / '+player.maxHp+' HP';
-  };
+  const refresh=()=>{$('#enemy-hp').style.width=Math.max(0,foe.hp/foe.maxHp*100)+'%';$('#player-hp').style.width=Math.max(0,player.hp/player.maxHp*100)+'%';$('#enemy-hp-text').textContent=Math.max(0,foe.hp)+' / '+foe.maxHp+' HP';$('#player-hp-text').textContent=player.hp+' / '+player.maxHp+' HP';};
   refresh();
   $('#attack-button').onclick=()=>{
     if(ended)return;
-    foe.hp=Math.max(0,foe.hp-player.atk);
+    foe.hp=Math.max(0,foe.hp+0-player.atk);
     if(foe.hp===0){
-      ended=true;save.story=Math.max(save.story,1);player.level=Math.min(99,player.level+1);
-      player.hp=player.maxHp;save.chips=Math.min(999,save.chips+1);
-      if(save.metals===0)save.metals=1;
+      ended=true;player.level=Math.min(99,player.level+1);player.hp=player.maxHp;save.chips=Math.min(999,save.chips+1);
+      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);toast('¡Has conseguido la Metal 1!');}
       if(!save.seen.includes('rocoso'))save.seen.push('rocoso');
-      persist();refresh();
-      $('#battle-message').textContent='¡Victoria! '+player.name+' subió de nivel. Ganaste tu primera Metal y un Chip.';
-      $('#attack-button').disabled=true;$('#attack-button').textContent='VICTORIA';$('#escape-button').textContent='CONTINUAR';
-      updateHud();
-      return;
+      persist();refresh();$('#battle-message').textContent=isMetal?'¡Victoria! Lía te entrega la primera Metal. ¡Ya formas parte del desafío!':'¡Victoria! Tu Crat ganó experiencia y un Chip.';
+      $('#attack-button').disabled=true;$('#attack-button').textContent='VICTORIA';$('#escape-button').textContent='CONTINUAR';updateHud();return;
     }
-    player.hp=Math.max(1,player.hp-foe.atk);
-    $('#battle-message').textContent=player.name+' golpea. Rocoso contraataca.';
-    refresh();persist();
+    player.hp=Math.max(1,player.hp-foe.atk);$('#battle-message').textContent=player.name+' ataca. '+foe.name+' contraataca.';refresh();persist();
   };
-  $('#escape-button').onclick=()=>showPage('world');
+  $('#escape-button').onclick=()=>{if(isMetal&&!ended){toast('Puedes volver cuando estés preparado.');}showPage('world');};
 }
 function captureWild(){
   if(save.crats.length>=6){toast('Tu equipo ya tiene seis Crats.');return;}
