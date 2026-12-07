@@ -9,55 +9,79 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Import Guardian Monsters artwork and music
+      - name: Download Guardian Monsters assets
+        shell: bash
         run: |
-          mkdir -p app/src/main/assets/guardian app/src/main/res/drawable-nodpi
+          set -euo pipefail
           BASE="https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main"
-          curl -fL --retry 3 "$BASE/Assets/Images/Animations/Big/mainMenuAnimation_0.png" -o app/src/main/assets/guardian/menu-bg.png
-          curl -fL --retry 3 "$BASE/Assets/Images/Backgrounds/Battle/grass.png" -o app/src/main/assets/guardian/battle-grass.png
-          curl -fL --retry 3 "$BASE/Assets/Images/Backgrounds/Battle/forest.png" -o app/src/main/assets/guardian/battle-forest.png
-          curl -fL --retry 3 "$BASE/Assets/Images/Backgrounds/Battle/cave.png" -o app/src/main/assets/guardian/battle-cave.png
-          curl -fL --retry 3 "$BASE/Assets/Images/UI/Battle/bg.png" -o app/src/main/assets/guardian/battle-ui.png
-          curl -fL --retry 3 "$BASE/Assets/Images/Logos/gm_logo_1024x1024.png" -o app/src/main/res/drawable-nodpi/cartelmon_icon.png
-          curl -fL --retry 3 "$BASE/android/assets/music/guardosphere.ogg" -o app/src/main/assets/guardian/menu-music.ogg
-          curl -fL --retry 3 "$BASE/android/assets/spritesheets/hero.png" -o app/src/main/assets/guardian/hero.png
-          curl -fL --retry 3 "$BASE/android/assets/spritesheets/monsters.png" -o app/src/main/assets/guardian/monsters.png
-          curl -fL --retry 3 "$BASE/android/assets/fonts/PixelOperator.ttf" -o app/src/main/assets/guardian/PixelOperator.ttf
-          curl -fL --retry 3 "$BASE/android/assets/fonts/PixelOperator-Bold.ttf" -o app/src/main/assets/guardian/PixelOperator-Bold.ttf
-          curl -fL --retry 3 "$BASE/third-party-notes/PixelOperator_LICENSE.txt" -o app/src/main/assets/guardian/PIXEL-FONT-LICENSE.txt
-          curl -fL --retry 3 "$BASE/Assets/Images/Logos/gm_logo_1024x1024.png" -o app/src/main/assets/guardian/emblem.png
-          curl -fL --retry 3 "$BASE/Assets/Images/LICENSE.txt" -o app/src/main/assets/guardian/IMAGES-LICENSE.txt
-          curl -fL --retry 3 "$BASE/third-party-notes/THIRD-PARTY-NOTES.md" -o app/src/main/assets/guardian/THIRD-PARTY-NOTES.md
-          curl -fL --retry 3 "$BASE/Assets/Music/Matthew%20Pablo/LICENSE" -o app/src/main/assets/guardian/MUSIC-CREDITS.txt
+          ASSETS="app/src/main/assets/guardian"
+          mkdir -p "$ASSETS" app/src/main/res/drawable-nodpi
+          download() {
+            local source="$1"
+            local destination="$2"
+            curl --fail --location --silent --show-error --retry 3 "$BASE/$source" --output "$destination"
+            test -s "$destination"
+          }
+          download "Assets/Images/Animations/Big/mainMenuAnimation_0.png" "$ASSETS/menu-bg.png"
+          download "Assets/Images/Backgrounds/Battle/grass.png" "$ASSETS/battle-grass.png"
+          download "Assets/Images/Backgrounds/Battle/forest.png" "$ASSETS/battle-forest.png"
+          download "Assets/Images/Backgrounds/Battle/cave.png" "$ASSETS/battle-cave.png"
+          download "Assets/Images/UI/Battle/bg.png" "$ASSETS/battle-ui.png"
+          download "Assets/Images/Logos/gm_logo_1024x1024.png" "$ASSETS/emblem.png"
+          download "Assets/Images/Logos/gm_logo_1024x1024.png" "app/src/main/res/drawable-nodpi/cartelmon_icon.png"
+          download "android/assets/music/guardosphere.ogg" "$ASSETS/menu-music.ogg"
+          download "android/assets/spritesheets/hero.png" "$ASSETS/hero.png"
+          download "android/assets/spritesheets/monsters.png" "$ASSETS/monsters.png"
+          download "android/assets/fonts/PixelOperator.ttf" "$ASSETS/PixelOperator.ttf"
+          download "android/assets/fonts/PixelOperator-Bold.ttf" "$ASSETS/PixelOperator-Bold.ttf"
+          download "third-party-notes/PixelOperator_LICENSE.txt" "$ASSETS/PIXEL-FONT-LICENSE.txt"
+          download "Assets/Images/LICENSE.txt" "$ASSETS/IMAGES-LICENSE.txt"
+          download "third-party-notes/THIRD-PARTY-NOTES.md" "$ASSETS/THIRD-PARTY-NOTES.md"
+          download "Assets/Music/Matthew%20Pablo/LICENSE" "$ASSETS/MUSIC-CREDITS.txt"
+          echo "Guardian assets downloaded:"
+          du -h "$ASSETS"/*
+      - name: Validate project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s app/src/main/assets/index.html
+          test -s app/src/main/assets/style.css
+          test -s app/src/main/assets/game.js
           test -s app/src/main/assets/guardian/menu-bg.png
-          test -s app/src/main/assets/guardian/battle-grass.png
-          test -s app/src/main/assets/guardian/battle-forest.png
-          test -s app/src/main/assets/guardian/battle-cave.png
-          test -s app/src/main/assets/guardian/battle-ui.png
-          test -s app/src/main/res/drawable-nodpi/cartelmon_icon.png
+          test -s app/src/main/assets/guardian/emblem.png
           test -s app/src/main/assets/guardian/menu-music.ogg
           test -s app/src/main/assets/guardian/hero.png
           test -s app/src/main/assets/guardian/monsters.png
           test -s app/src/main/assets/guardian/PixelOperator.ttf
           test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
-      - name: Build installable APK
+          grep -q 'id="music-toggle"' app/src/main/assets/index.html
+          grep -q 'cartelMonUpdateResult' app/src/main/assets/game.js
+      - name: Build debug APK
+        shell: bash
         run: |
+          set -euo pipefail
           gradle --no-daemon --stacktrace :app:assembleDebug
           mkdir -p release
           cp app/build/outputs/apk/debug/app-debug.apk release/cartel-mon.apk
+          test -s release/cartel-mon.apk
           ls -lh release/cartel-mon.apk
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
         with:
           name: cartel-mon-android
           path: release/cartel-mon.apk
+          if-no-files-found: error
       - name: Publish latest APK
         uses: softprops/action-gh-release@v2
         with:
@@ -65,3 +89,5 @@ jobs:
           name: Cartel Mon - Android
           files: release/cartel-mon.apk
           make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
