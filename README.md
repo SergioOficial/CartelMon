@@ -1,11 +1,11 @@
 # Cartel Mon
 
 <p align="center">
-  <a href="https://github.com/SergioOficial/CartelMon/releases/download/android-latest/cartel-mon.apk">
+  <a href="https://github.com/SergioOficial/CartelMon/releases/latest/download/cartel-mon.apk">
     <img src="https://img.shields.io/badge/DESCARGAR-APK%20ANDROID-7C4DFF?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Cartel Mon para Android">
   </a>
   <br>
-  <a href="https://github.com/SergioOficial/CartelMon/releases/tag/android-latest">Ver versión y cambios</a>
+  <a href="https://github.com/SergioOficial/CartelMon/releases/latest">Ver versión y cambios</a>
 </p>
 
 **Cartel Mon** es una aventura RPG para Android protagonizada por Tom y los Crats, criaturas llegadas a la Tierra dentro de un meteorito hace millones de años.
@@ -36,7 +36,7 @@ La banda sonora de Guardianes se integra como música de fondo y continúa duran
 El contenido se ampliará en ocho actualizaciones: nuevas zonas, Crats, personajes, historia, desafíos y Metals.
 
 ## Compilar
-El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. El APK se publica como artefacto de Actions y en la release `android-latest`.
+El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. El APK se publica como artefacto de Actions y en un lanzamiento nuevo e inmutable por cada compilación; el botón del README siempre apunta al lanzamiento más reciente..
 
 ## Créditos y licencias
 Los recursos reutilizados mantienen sus licencias y atribuciones originales. Las notas y archivos de licencia se incluyen dentro de `app/src/main/assets/guardian/`.
