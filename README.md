@@ -12,9 +12,9 @@
 
 ## Características
 - Aventura individual en orientación horizontal.
-- Primer mapa de aventura: Pueblo Cometa, Ruta del Bosque Antiguo, Laguna Esmeralda y Santuario de la Piedra.
+- Primer mapa de aventura: Sendero del Primer Metal, adaptado a partir del mapa Route 29 de Project Palladium.
 - Movimiento en cuatro direcciones con teclado o controles táctiles.
-- Mapa de ruta clásica adaptado a Cartel Mon, con NPC interactivos, diálogos originales, hierba alta, laguna, puente, casas y Santuario de la Piedra.
+- Mapa de ruta clásica con NPC y diálogos originales de Cartel Mon, hierba alta, zonas de exploración y la prueba de la Guardiana Lía.
 - Captura de Crats mediante Chips.
 - Combates por turnos.
 - Equipo de hasta seis Crats.
@@ -23,10 +23,13 @@
 - Comprobación online opcional de nuevas versiones; el juego sigue funcionando sin conexión.
 
 ## Exploración
-La aventura comienza en Pueblo Cometa y continúa por la Ruta del Bosque Antiguo, una zona de senderos, árboles, hierba alta, laguna y un puente que conduce al Santuario de la Piedra. Tom puede caminar en cuatro direcciones y la cámara acompaña su movimiento. En Android se incluye un pad táctil y en ordenador se puede usar las flechas o WASD. Los encuentros aparecen al caminar por la hierba alta.
+La aventura comienza en el Sendero del Primer Metal. El mapa base procede de Route 29, un recurso de Project Palladium publicado en Team Aqua's Asset Repo para uso y edición gratuitos. Se adaptaron los nombres, personajes, diálogos y acontecimientos a la historia de Tom, los Crats, los Chips y la Orden del Eclipse. La Guardiana Lía protege la primera Metal y entrega la medalla cuando Tom supera su prueba. Tom puede caminar en cuatro direcciones y la cámara acompaña su movimiento. En Android se incluye un pad táctil y en ordenador se puede usar las flechas o WASD. Los encuentros aparecen al caminar por la hierba alta.
 
 ## Dirección artística
 Cartel Mon utiliza una presentación RPG de **pixel art**, con ventanas de diálogo, marcos clásicos, fondos y spritesheets de Monstruos Guardianes. El emblema original de Guardianes aparece acompañado por el título CARTEL MON. Los Crats de la historia seguirán desarrollándose como criaturas propias.
+
+## Créditos de recursos
+Consulta [ASSETS_CREDITS.md](ASSETS_CREDITS.md) para la atribución del mapa base de Project Palladium y el repositorio de Team Aqua's Asset Repo.
 
 ## Música
 La banda sonora de Guardianes se integra como música de fondo y continúa durante la aventura. El reproductor comienza tras la primera interacción del jugador y dispone de un control visible para silenciar o activar la música. Se conserva la atribución: **Featuring Music by Matthew Pablo — http://www.matthewpablo.com**.
