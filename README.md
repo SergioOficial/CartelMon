@@ -44,13 +44,14 @@ La banda sonora de Guardianes se integra como música de fondo y continúa duran
 
 ## Progreso de la aventura
 - **Mapa 1 — Pueblo Cometa y Ruta 29:** explora el Bosque Antiguo, habla con la doctora Naira, el explorador Yeyo y Darek. Encuentra a la Guardiana Lía y vence al **Vigía de Piedra** junto a tu Crat para conseguir la **Metal 1**.
-- Las siguientes actualizaciones añadirán una región nueva y una Metal nueva cada vez, conservando las zonas y el progreso anteriores.
+- El plan de contenido tendrá **8 versiones grandes en total**, una por cada Metal. La versión 0.6.0 contiene la primera región y la Metal 1; quedan **7 versiones grandes** para completar la aventura. Cada una añadirá una región y una Metal, conservando las zonas y el progreso anteriores.
+- Las compilaciones automáticas de prueba no cuentan como versiones oficiales. Solo se publicará una versión oficial cuando se cree una etiqueta `vX.Y.Z` (por ejemplo, `v0.7.0`); así no se llenará la sección Releases con cada cambio del código.
 
 ## Referencia de diseño y créditos
 El mapa gráfico Route 29 procede de la colección de *Project Palladium* conservada en [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/Maps/Project%20Palladium). El README de esa colección indica que el equipo liberó sus recursos para uso gratuito y solicita acreditar al equipo completo. Cartel Mon adapta el escenario con los NPC, diálogos, encuentros y progresión propios de su historia; no reutiliza personajes ni argumentos de Pokémon. Créditos al equipo completo de Project Palladium y a los mantenedores de Team Aqua's Asset Repo.
 
 ## Compilar
-El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. El APK se publica como artefacto de Actions y en un lanzamiento nuevo e inmutable por cada compilación; el botón del README siempre apunta al lanzamiento más reciente.
+El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. Cada cambio genera un artefacto de prueba en Actions; las publicaciones oficiales se crean únicamente al subir una etiqueta de versión `vX.Y.Z`. El botón del README apunta a la última versión oficial.
 
 ## Créditos y licencias
 Los recursos reutilizados mantienen sus licencias y atribuciones originales. Las notas y archivos de licencia se incluyen dentro de `app/src/main/assets/guardian/`.
