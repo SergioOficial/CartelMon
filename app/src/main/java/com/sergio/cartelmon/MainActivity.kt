@@ -1,9 +1,12 @@
 package com.sergio.cartelmon
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.WindowManager
+import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -26,10 +29,22 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
             settings.allowFileAccess = true
             settings.allowContentAccess = false
+            addJavascriptInterface(AppBridge(), "Android")
             webViewClient = WebViewClient()
             webChromeClient = WebChromeClient()
         }
         setContentView(gameView)
         gameView.loadUrl("file:///android_asset/index.html")
+    }
+
+    inner class AppBridge {
+        @JavascriptInterface
+        fun openUrl(url: String) {
+            runOnUiThread {
+                if (url.startsWith("https://github.com/SergioOficial/CubaLife-Simulator/releases/")) {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                }
+            }
+        }
     }
 }
