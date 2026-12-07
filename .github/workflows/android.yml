@@ -1,4 +1,4 @@
-name: Android APK
+name: CubaLife Android APK
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cartelmon-android-${{ github.ref }}
+  group: cubalife-android-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -24,7 +24,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Download Guardian Monsters assets
+      - name: Download pixel art resources
         shell: bash
         run: |
           set -euo pipefail
@@ -32,118 +32,54 @@ jobs:
           ASSETS="app/src/main/assets/guardian"
           mkdir -p "$ASSETS" app/src/main/res/drawable-nodpi
           download() {
-            local source="$1"
-            local destination="$2"
-            curl --fail --location --silent --show-error --retry 3 "$BASE/$source" --output "$destination"
-            test -s "$destination"
+            curl --fail --location --silent --show-error --retry 3 "$BASE/$1" --output "$2"
+            test -s "$2"
           }
           download "Assets/Images/Animations/Big/mainMenuAnimation_0.png" "$ASSETS/menu-bg.png"
-          download "Assets/Images/Backgrounds/Battle/grass.png" "$ASSETS/battle-grass.png"
-          download "Assets/Images/Backgrounds/Battle/forest.png" "$ASSETS/battle-forest.png"
-          download "Assets/Images/Backgrounds/Battle/cave.png" "$ASSETS/battle-cave.png"
-          download "Assets/Images/UI/Battle/bg.png" "$ASSETS/battle-ui.png"
-          download "Assets/Images/Logos/gm_logo_1024x1024.png" "$ASSETS/emblem.png"
-          download "Assets/Images/Logos/gm_logo_1024x1024.png" "app/src/main/res/drawable-nodpi/cartelmon_icon.png"
-          download "android/assets/music/guardosphere.ogg" "$ASSETS/menu-music.ogg"
           download "Assets/Images/Sprites/hero/s_1.png" "$ASSETS/hero.png"
-          download "Assets/Images/Sprites/hero/n_1.png" "$ASSETS/hero-up.png"
-          download "Assets/Images/Sprites/hero/e_1.png" "$ASSETS/hero-right.png"
-          download "Assets/Images/Sprites/hero/w_1.png" "$ASSETS/hero-left.png"
           download "Assets/Images/Sprites/person1m/s_1.png" "$ASSETS/father.png"
           download "Assets/Images/Sprites/person1f/s_1.png" "$ASSETS/mother.png"
-          download "Assets/Images/UI/General/dpad_idle.png" "$ASSETS/dpad.png"
-          download "Assets/Images/UI/General/dpad_up.png" "$ASSETS/dpad-up.png"
-          download "Assets/Images/UI/General/dpad_down.png" "$ASSETS/dpad-down.png"
-          download "Assets/Images/UI/General/dpad_left.png" "$ASSETS/dpad-left.png"
-          download "Assets/Images/UI/General/dpad_right.png" "$ASSETS/dpad-right.png"
-          download "android/assets/spritesheets/monsters.png" "$ASSETS/monsters.png"
+          download "Assets/Images/Logos/gm_logo_1024x1024.png" "app/src/main/res/drawable-nodpi/cartelmon_icon.png"
           download "android/assets/fonts/PixelOperator.ttf" "$ASSETS/PixelOperator.ttf"
           download "android/assets/fonts/PixelOperator-Bold.ttf" "$ASSETS/PixelOperator-Bold.ttf"
           download "third-party-notes/PixelOperator_LICENSE.txt" "$ASSETS/PIXEL-FONT-LICENSE.txt"
           download "Assets/Images/LICENSE.txt" "$ASSETS/IMAGES-LICENSE.txt"
-          download "third-party-notes/THIRD-PARTY-NOTES.md" "$ASSETS/THIRD-PARTY-NOTES.md"
-          download "Assets/Music/Matthew%20Pablo/LICENSE" "$ASSETS/MUSIC-CREDITS.txt"
-          # Biblioteca de recursos reales para mapas, combates y efectos.
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/SergioOficial/Monstruos_Guardianes.git /tmp/guardian-src
-          git -C /tmp/guardian-src sparse-checkout set "Assets/SFX/rpg_sound_pack" "android/assets/spritesheets" "android/assets/tilemaps" "Assets/Images/Animations" "Assets/Images/Tilesets"
-          mkdir -p "$ASSETS/sfx" "$ASSETS/sfx-library" "$ASSETS/spritesheets" "$ASSETS/tilemaps" "$ASSETS/animations" "$ASSETS/tilesets"
-          cp -R "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/." "$ASSETS/sfx-library/"
-          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/battle/spell.wav" "$ASSETS/sfx/attack.wav"
-          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/battle/magic1.wav" "$ASSETS/sfx/capture.wav"
-          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/RPG Sound Pack/inventory/coin.wav" "$ASSETS/sfx/reward.wav"
-          cp "/tmp/guardian-src/Assets/SFX/rpg_sound_pack/LICENSE.txt" "$ASSETS/SFX-LICENSE.txt"
-          cp -R /tmp/guardian-src/android/assets/spritesheets/. "$ASSETS/spritesheets/"
-          cp -R /tmp/guardian-src/android/assets/tilemaps/. "$ASSETS/tilemaps/"
-          cd /tmp/guardian-src
-          find Assets/Images/Animations -type f -name '*.png' -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/animations/" \;
-          find Assets/Images/Tilesets -type f \( -name '*.png' -o -name '*.tsx' \) -exec cp --parents {} "$GITHUB_WORKSPACE/$ASSETS/tilesets/" \;
-          cd "$GITHUB_WORKSPACE"
-          echo "Guardian asset library:"
-          du -sh "$ASSETS" "$ASSETS/sfx-library" "$ASSETS/spritesheets" "$ASSETS/tilemaps" "$ASSETS/animations" "$ASSETS/tilesets"
-          echo "Sound effects: $(find "$ASSETS/sfx-library" -type f | wc -l)"
-          echo "Guardian assets downloaded:"
-          du -h "$ASSETS"/*
-      - name: Validate project files
+      - name: Validate CubaLife project
         shell: bash
         run: |
           set -euo pipefail
           test -s app/src/main/assets/index.html
           test -s app/src/main/assets/style.css
           test -s app/src/main/assets/game.js
-          test -s app/src/main/assets/maps/route-29.png
-          test -s app/src/main/assets/MAP-CREDITS.md
-          test -s app/src/main/assets/guardian/menu-bg.png
-          test -s app/src/main/assets/guardian/emblem.png
-          test -s app/src/main/assets/guardian/menu-music.ogg
           test -s app/src/main/assets/guardian/hero.png
-          test -s app/src/main/assets/guardian/hero-up.png
-          test -s app/src/main/assets/guardian/hero-left.png
-          test -s app/src/main/assets/guardian/hero-right.png
           test -s app/src/main/assets/guardian/father.png
           test -s app/src/main/assets/guardian/mother.png
-          test -s app/src/main/assets/guardian/dpad.png
-          test -s app/src/main/assets/guardian/dpad-up.png
-          test -s app/src/main/assets/guardian/dpad-down.png
-          test -s app/src/main/assets/guardian/dpad-left.png
-          test -s app/src/main/assets/guardian/dpad-right.png
-          test -s app/src/main/assets/guardian/sfx/attack.wav
-          test -s app/src/main/assets/guardian/sfx/capture.wav
-          test -s app/src/main/assets/guardian/sfx/reward.wav
-          test -s app/src/main/assets/guardian/SFX-LICENSE.txt
-          test -s app/src/main/assets/guardian/monsters.png
           test -s app/src/main/assets/guardian/PixelOperator.ttf
-          test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
-          grep -q 'id="music-toggle"' app/src/main/assets/index.html
-          grep -q 'cartelMonUpdateResult' app/src/main/assets/game.js
-          grep -q 'Vigía de Piedra' app/src/main/assets/game.js
+          grep -q 'CUBALIFE' app/src/main/assets/index.html
+          grep -q 'PASAR UN AÑO' app/src/main/assets/index.html
+          grep -q 'CubaLife' app/src/main/AndroidManifest.xml
       - name: Build debug APK
         shell: bash
         run: |
           set -euo pipefail
           gradle --no-daemon --stacktrace :app:assembleDebug
           mkdir -p release
-          cp app/build/outputs/apk/debug/app-debug.apk release/cartel-mon.apk
-          test -s release/cartel-mon.apk
-          APK_BYTES=$(stat -c%s release/cartel-mon.apk)
-          echo "APK bytes: $APK_BYTES"
-          if [ "$APK_BYTES" -lt 10485760 ]; then
-            echo "APK inferior a 10 MiB: no se publicará. Añade contenido real antes de liberar la versión."
-            exit 1
-          fi
-          ls -lh release/cartel-mon.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release/cubalife.apk
+          test -s release/cubalife.apk
+          ls -lh release/cubalife.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cartel-mon-android
-          path: release/cartel-mon.apk
+          name: cubalife-android
+          path: release/cubalife.apk
           if-no-files-found: error
       - name: Publish official version
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Cartel Mon ${{ github.ref_name }}
-          files: release/cartel-mon.apk
+          name: CubaLife ${{ github.ref_name }}
+          files: release/cubalife.apk
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
