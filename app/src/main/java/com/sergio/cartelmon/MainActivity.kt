@@ -41,7 +41,7 @@ class MainActivity : Activity() {
             Thread {
                 var response = ""
                 try {
-                    val connection = URL("https://raw.githubusercontent.com/SergioOficial/CartelMon/main/version.json?t=" + System.currentTimeMillis())
+                    val connection = URL("https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/cartelmon-version.json?t=" + System.currentTimeMillis())
                         .openConnection() as HttpURLConnection
                     connection.requestMethod = "GET"
                     connection.connectTimeout = 6000
