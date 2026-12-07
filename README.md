@@ -21,11 +21,11 @@ El desarrollo se organizará en **ocho actualizaciones de contenido**. Cada vers
 - No desinstales la aplicación ni borres sus datos si quieres conservar tu partida. Como precaución, conserva una copia de seguridad cuando se habilite la exportación de partidas.
 
 ## Aviso de nuevas versiones
-Al iniciar, la aplicación consulta version.json en este repositorio. Si encuentra un versionCode superior al de la aplicación instalada, muestra un aviso con el botón para abrir la descarga oficial. Si no hay internet o falla la consulta, el juego continúa funcionando sin conexión.
+Al iniciar, la aplicación consulta el archivo público cartelmon-version.json del repositorio Monstruos_Guardianes. Si encuentra un versionCode superior al de la aplicación instalada, muestra un aviso con el botón para abrir la descarga oficial. Si no hay internet o falla la consulta, el juego continúa funcionando sin conexión.
 
 Para publicar una actualización:
 1. Aumentar versionCode y versionName en app/build.gradle.kts.
-2. Actualizar versionCode, versionName y el mensaje en version.json.
+2. Actualizar versionCode, versionName y el mensaje en cartelmon-version.json del repositorio público Monstruos_Guardianes.
 3. Compilar y publicar el APK en la release android-latest.
 4. Mantener el mismo applicationId y la misma firma de publicación para permitir la actualización conservando los datos.
 
