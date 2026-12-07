@@ -6,8 +6,8 @@ const content = $('#content');
 const nav = $('#nav');
 const music = $('#menu-music');
 const SAVE_KEY = 'cartelmon-save';
-const SAVE_SCHEMA = 3;
-const APP_VERSION_CODE = 5;
+const SAVE_SCHEMA = 4;
+const APP_VERSION_CODE = 6;
 
 const catalog = [
   {id:'brasal',name:'Brasal',element:'Fuego',rarity:'Común',hp:32,maxHp:32,atk:9,level:5,sprite:0},
@@ -30,18 +30,22 @@ function startWorld(){
   const state={running:true,x:32,y:22,dir:'down',frame:0,moving:false,last:0,keys:{},encounter:0};
   worldEngine=state;
   const mapImage=new Image();mapImage.src='maps/route-29.png';
+  const spriteImages={hero:new Image(),mother:new Image(),father:new Image()};
+  spriteImages.hero.src='guardian/hero.png';spriteImages.mother.src='guardian/mother.png';spriteImages.father.src='guardian/father.png';
   const npcs=[
-    {id:'naira',name:'Doctora Naira',x:29,y:15,color:'#e5d5a3',hair:'#69452e',text:'Tom, el meteorito cayó hace millones de años y sus fragmentos despertaron a los Crats. Los Chips no los dominan: crean un vínculo entre ambos. La Orden del Eclipse está buscando el núcleo del meteorito. No podemos dejar que lo encuentre.'},
-    {id:'yeyo',name:'Yeyo, explorador',x:37,y:18,color:'#6fa9bd',hair:'#47372b',text:'Este sendero conecta el pueblo con el bosque. La hierba alta esconde Crats salvajes. Si uno aparece, puedes combatirlo o usar un Chip para intentar que se una a tu equipo.'},
-    {id:'darek',name:'Darek',x:46,y:12,color:'#bd775d',hair:'#332d3a',text:'Yo también quiero reunir los ocho Metals, pero no por fama. Cada Metal protege un fragmento de energía del meteorito. Si la Orden los reúne primero, los Crats podrían perder el control.'},
-    {id:'lia',name:'Guardiana Lía',x:53,y:17,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, guardiana del primer Metal. Antes de entregártelo debo comprobar que tú y tu Crat podéis luchar en equipo. Cuando estés preparado, acepta mi prueba.'}
+    {id:'naira',sprite:'mother',name:'Doctora Naira',x:29,y:15,color:'#e5d5a3',hair:'#69452e',text:'Tom, el meteorito cayó hace millones de años y sus fragmentos despertaron a los Crats. Los Chips no los dominan: crean un vínculo entre ambos. La Orden del Eclipse está buscando el núcleo del meteorito. No podemos dejar que lo encuentre.'},
+    {id:'yeyo',sprite:'father',name:'Yeyo, explorador',x:37,y:18,color:'#6fa9bd',hair:'#47372b',text:'Este sendero conecta el pueblo con el bosque. La hierba alta esconde Crats salvajes. Si uno aparece, puedes combatirlo o usar un Chip para intentar que se una a tu equipo.'},
+    {id:'darek',sprite:'father',name:'Darek',x:46,y:12,color:'#bd775d',hair:'#332d3a',text:'Yo también quiero reunir los ocho Metals, pero no por fama. Cada Metal protege un fragmento de energía del meteorito. Si la Orden los reúne primero, los Crats podrían perder el control.'},
+    {id:'lia',sprite:'mother',name:'Guardiana Lía',x:53,y:17,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, guardiana del primer Metal. Antes de entregártelo debo comprobar que tú y tu Crat podéis luchar en equipo. Cuando estés preparado, acepta mi prueba.'}
   ];
   state.npcs=npcs;
   const blocked=(x,y)=>x<1||y<1||x>mapW-2||y>mapH-2||npcs.some(n=>Math.hypot(n.x-x,n.y-y)<.58);
   function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);}
   function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
-  function drawPerson(px,py,color,hair){
-    fill(px-7,py-2,14,5,'#26352b');fill(px-5,py-13,10,13,color);fill(px-5,py-20,10,8,'#e5b98a');fill(px-6,py-22,12,4,hair);fill(px-6,py-16,3,2,'#28303a');fill(px+3,py-16,3,2,'#28303a');fill(px-5,py-1,4,5,'#46312a');fill(px+1,py-1,4,5,'#46312a');
+  function drawPerson(px,py,color,hair,kind='hero'){
+    const sprite=spriteImages[kind]||spriteImages.hero;
+    if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(sprite,px-16,py-43,32,43);}
+    else{fill(px-7,py-2,14,5,'#26352b');fill(px-5,py-13,10,13,color);fill(px-5,py-20,10,8,'#e5b98a');fill(px-6,py-22,12,4,hair);}
   }
   function draw(){
     const w=canvas.clientWidth,h=canvas.clientHeight,vw=w/tile,vh=h/tile;
@@ -49,8 +53,8 @@ function startWorld(){
     ctx.clearRect(0,0,w,h);
     if(mapImage.complete&&mapImage.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(mapImage,-camX*tile,-camY*tile,mapW*tile,mapH*tile);}
     else{fill(0,0,w,h,'#477b48');ctx.fillStyle='#f4e2a0';ctx.font='14px monospace';ctx.fillText('Cargando Sendero del Primer Metal…',16,28);}
-    for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair);fill(nx-22,ny-37,44,12,'rgba(12,22,27,.8)');ctx.fillStyle='#fff4cf';ctx.font='8px PixelOperator,monospace';ctx.textAlign='center';ctx.fillText(n.name.split(' ')[0],nx,ny-28);ctx.textAlign='left';}
-    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425');
+    for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair,n.sprite);fill(nx-22,ny-37,44,12,'rgba(12,22,27,.8)');ctx.fillStyle='#fff4cf';ctx.font='8px PixelOperator,monospace';ctx.textAlign='center';ctx.fillText(n.name.split(' ')[0],nx,ny-28);ctx.textAlign='left';}
+    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425','hero');
     fill(8,8,Math.min(236,w-16),25,'rgba(10,23,29,.84)');ctx.fillStyle='#fff0bd';ctx.font='13px PixelOperator,monospace';ctx.fillText('SENDERO DEL PRIMER METAL',15,25);
   }
   function nearestNpc(){return npcs.map(n=>({...n,d:Math.hypot(n.x-state.x,n.y-state.y)})).sort((a,b)=>a.d-b.d)[0];}
@@ -132,10 +136,29 @@ function loadSave(){
   }catch(error){console.warn('No se pudo leer la partida:',error);}
   return null;
 }
+function showOpeningScene(){
+  stopWorld();screen.hidden=true;nav.hidden=true;content.hidden=false;
+  let stage=0;
+  const render=()=>{
+    if(stage===0){
+      content.innerHTML='<div class="opening-scene"><div class="opening-title">UNA NUEVA AVENTURA</div><div class="opening-home"><div class="opening-family"><img src="guardian/mother.png" alt="Mamá de Tom"><img src="guardian/father.png" alt="Papá de Tom"></div><div class="opening-copy"><b>MAMÁ Y PAPÁ</b><p>Tom, hoy cumples la edad para comenzar tu propio viaje. Desde que cayó aquel meteorito, los Crats viven junto a nosotros. No son simples criaturas: pueden convertirse en nuestros compañeros.</p><button id="opening-next">CONTINUAR</button></div></div></div>';
+    }else if(stage===1){
+      content.innerHTML='<div class="opening-scene"><div class="opening-title">EL REGALO DE TUS PADRES</div><div class="opening-home"><div class="opening-family"><img src="guardian/father.png" alt="Papá de Tom"><img src="guardian/mother.png" alt="Mamá de Tom"></div><div class="opening-copy"><b>PAPÁ</b><p>Tu madre y yo hemos preparado tres Chips. Dentro están Brasal, Burbu y Voltín. No elijas por su fuerza: elige al Crat con el que quieras compartir este camino.</p><button id="opening-next">ELEGIR MI PRIMER CRAT</button></div></div></div>';
+    }else{
+      content.innerHTML='<div class="opening-scene"><div class="opening-title">ESCOGE A TU COMPAÑERO</div><p class="opening-subtitle">Tu primer Crat viajará contigo desde el comienzo.</p><div class="starter-grid">'+catalog.slice(0,3).map(c=>'<button class="starter-choice" data-starter="'+c.id+'">'+cratSprite(c.sprite)+'<b>'+c.name+'</b><small>'+c.element+' · NIVEL '+c.level+'</small><span>ESCOGER</span></button>').join('')+'</div></div>';
+      content.querySelectorAll('[data-starter]').forEach(button=>button.addEventListener('click',()=>{
+        const picked=catalog.find(c=>c.id===button.dataset.starter)||catalog[0];
+        save.crats=[{...picked,captured:true}];save.seen=[picked.id];save.story=1;persist();showPage('world');
+        toast('¡'+picked.name+' será tu primer compañero!');
+      }));
+    }
+    const next=$('#opening-next');if(next)next.onclick=()=>{stage++;render();};
+  };
+  render();
+}
 function startNewGame(){
-  save={schemaVersion:SAVE_SCHEMA,tom:'Tom',metals:0,chips:5,story:0,crats:[{...starter}],seen:['brasal'],createdAt:Date.now()};
-  persist();
-  showPage('world');
+  save={schemaVersion:SAVE_SCHEMA,tom:'Tom',metals:0,chips:5,story:0,crats:[],seen:[],createdAt:Date.now()};
+  persist();showOpeningScene();
 }
 function toast(message){
   const element=document.createElement('div');
@@ -148,7 +171,7 @@ function panel(title,body){
   return '<section class="pixel-panel"><h2>'+title+'</h2>'+body+'</section>';
 }
 function heroSprite(){
-  return '<div class="character-frame"><div class="hero-sprite" role="img" aria-label="Entrenador de Cartel Mon"></div></div>';
+  return '<div class="character-frame"><img class="hero-sprite" src="guardian/hero.png" alt="Tom"></div>';
 }
 function cratSprite(index=0){
   return '<div class="crat-frame"><div class="crat-sprite crat-'+(index%5)+'" role="img" aria-label="Crat"></div></div>';
@@ -178,7 +201,7 @@ function renderWorld(){
   stopWorld();
   content.innerHTML='<div class="world-heading"><b>PUEBLO COMETA · RUTA 29</b><small>Cruza el Bosque Antiguo, conoce a sus habitantes y busca la primera Metal</small></div>'+
     '<div class="world-viewport"><canvas id="world-canvas" aria-label="Mapa explorable de Cartel Mon"></canvas></div>'+
-    '<div class="world-controls"><div class="dpad"><button data-move="ArrowUp" aria-label="Arriba">▲</button><div><button data-move="ArrowLeft" aria-label="Izquierda">◀</button><button data-move="ArrowDown" aria-label="Abajo">▼</button><button data-move="ArrowRight" aria-label="Derecha">▶</button></div></div>'+
+    '<div class="world-controls"><div class="dpad" aria-label="Control direccional"><button data-move="ArrowUp" aria-label="Arriba"></button><div><button data-move="ArrowLeft" aria-label="Izquierda"></button><button data-move="ArrowDown" aria-label="Abajo"></button><button data-move="ArrowRight" aria-label="Derecha"></button></div></div>'+
     '<button id="world-action" class="world-action" type="button">HABLAR / ACCIÓN</button><div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
   startWorld();
 }
