@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.1",
-  "message": "CubaLife 1.2.1: pantalla de presentación Sergio Dev en SVG, navegación móvil sin pantalla duplicada y botón para descargar actualizaciones.",
+  "versionCode": 5,
+  "versionName": "2.0.1",
+  "message": "CubaLife 2.0.1: infancia protegida, trabajos y carreras mediante acontecimientos, decisiones con consecuencias y progresión adaptada a Cuba.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
 }
