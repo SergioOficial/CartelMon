@@ -185,23 +185,36 @@ function renderWorld(){
 function startBattle(type='wild'){
   stopWorld();
   const isMetal=type==='metal1';
-  const foe={name:isMetal?'Vigía de la Piedra':'Rocoso salvaje',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
+  const foe={name:isMetal?'Crat de Lía':'Rocoso',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
   let ended=false;
-  content.innerHTML='<div class="battle-scene"><div class="battle-sky"></div><div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>'+foe.name.toUpperCase()+'</b><span>Nv. '+(isMetal?6:3)+'</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small></div></div><div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div></div><div class="battle-message" id="battle-message">'+(isMetal?'¡Lía invoca al Vigía de la Piedra para probar vuestro vínculo!':'¡Un Rocoso salvaje apareció!')+'</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button><button id="escape-button" class="button-blue">'+(isMetal?'RENDIRSE':'HUIR')+'</button></div>';
+  content.innerHTML='<div class="battle-scene"><div class="battle-sky"></div><div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>'+foe.name.toUpperCase()+'</b><span>Nv. '+(isMetal?6:3)+'</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small></div></div><div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div></div><div class="battle-message" id="battle-message">'+(isMetal?'¡La Guardiana Lía inicia la prueba del primer Metal!':'¡Un Rocoso salvaje apareció!')+'</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button>'+(isMetal?'':'<button id="chip-button" class="button-blue">LANZAR CHIP</button>')+'<button id="escape-button" class="button-blue">'+(isMetal?'RETIRARSE':'HUIR')+'</button></div>';
   const player=save.crats[0];
   const refresh=()=>{$('#enemy-hp').style.width=Math.max(0,foe.hp/foe.maxHp*100)+'%';$('#player-hp').style.width=Math.max(0,player.hp/player.maxHp*100)+'%';$('#enemy-hp-text').textContent=Math.max(0,foe.hp)+' / '+foe.maxHp+' HP';$('#player-hp-text').textContent=player.hp+' / '+player.maxHp+' HP';};
   refresh();
   $('#attack-button').onclick=()=>{
     if(ended)return;
-    foe.hp=Math.max(0,foe.hp+0-player.atk);
+    foe.hp=Math.max(0,foe.hp-player.atk);
     if(foe.hp===0){
       ended=true;player.level=Math.min(99,player.level+1);player.hp=player.maxHp;save.chips=Math.min(999,save.chips+1);
-      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);toast('¡Has conseguido la Metal 1 del Santuario de la Piedra!');}
+      if(isMetal){save.metals=Math.max(save.metals,1);save.story=Math.max(save.story,2);toast('¡Has conseguido la Metal 1!');}
       if(!save.seen.includes('rocoso'))save.seen.push('rocoso');
-      persist();refresh();$('#battle-message').textContent=isMetal?'¡Victoria! Lía reconoce el vínculo entre tú y tu Crat y te entrega la primera Metal.':'¡Victoria! Tu Crat ganó experiencia y un Chip.';
-      $('#attack-button').disabled=true;$('#attack-button').textContent='VICTORIA';$('#escape-button').textContent='CONTINUAR';updateHud();return;
+      persist();refresh();$('#battle-message').textContent=isMetal?'¡Victoria! Lía te entrega la primera Metal. ¡Un paso más cerca de reunir las ocho!':'¡Victoria! Tu Crat ganó experiencia y recibiste un Chip.';
+      $('#attack-button').disabled=true;if($('#chip-button'))$('#chip-button').disabled=true;$('#attack-button').textContent='VICTORIA';$('#escape-button').textContent='CONTINUAR';updateHud();return;
     }
     player.hp=Math.max(1,player.hp-foe.atk);$('#battle-message').textContent=player.name+' ataca. '+foe.name+' contraataca.';refresh();persist();
+  };
+  if($('#chip-button'))$('#chip-button').onclick=()=>{
+    if(ended)return;
+    if(save.crats.length>=6){$('#battle-message').textContent='Tu equipo ya tiene seis Crats.';return;}
+    if(save.chips<1){$('#battle-message').textContent='No te quedan Chips.';return;}
+    save.chips--;
+    const chance=foe.hp<=foe.maxHp*.5?.8:.45;
+    if(Math.random()<chance){
+      const base=catalog.find(c=>c.id==='rocoso')||catalog[4];
+      const captured={...base,captured:true,hp:base.maxHp};
+      save.crats.push(captured);if(!save.seen.includes(captured.id))save.seen.push(captured.id);
+      ended=true;persist();$('#battle-message').textContent='¡Rocoso quedó vinculado a tu Chip y se unió al equipo!';$('#attack-button').disabled=true;$('#chip-button').disabled=true;$('#escape-button').textContent='CONTINUAR';updateHud();
+    }else{$('#battle-message').textContent='¡Rocoso rompió el vínculo y escapó del Chip! Inténtalo de nuevo.';persist();updateHud();}
   };
   $('#escape-button').onclick=()=>{if(isMetal&&!ended){toast('Puedes volver cuando estés preparado.');}showPage('world');};
 }
