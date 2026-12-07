@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "0.1.0",
-  "message": "Hay una nueva actualización de Cartel Mon.",
-  "downloadUrl": "https://github.com/SergioOficial/CartelMon/releases/download/android-latest/cartel-mon.apk"
+  "versionCode": 3,
+  "versionName": "0.3.0",
+  "message": "¡Cartel Mon ya tiene exploración libre con Tom y controles en cuatro direcciones!",
+  "downloadUrl": "https://github.com/SergioOficial/CartelMon/releases/latest/download/cartel-mon.apk"
 }
