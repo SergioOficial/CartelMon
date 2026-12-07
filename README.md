@@ -1,5 +1,13 @@
 # Cartel Mon
 
+<p align="center">
+  <a href="https://github.com/SergioOficial/CartelMon/releases/download/android-latest/cartel-mon.apk">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR-APK%20ANDROID-7C4DFF?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Cartel Mon para Android">
+  </a>
+  <br>
+  <a href="https://github.com/SergioOficial/CartelMon/releases/tag/android-latest">Ver versión y cambios</a>
+</p>
+
 **Cartel Mon** es una aventura RPG instalable para Android sobre Tom y los Crats: criaturas llegadas a la Tierra dentro de un meteorito hace millones de años.
 
 ## Características en desarrollo
