@@ -24,6 +24,19 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Prepare permanent Android signing key
+        shell: bash
+        env:
+          CUBALIFE_KEYSTORE_BASE64: ${{ secrets.CUBALIFE_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          test -n "$CUBALIFE_KEYSTORE_BASE64" || { echo "::error::Falta el secreto CUBALIFE_KEYSTORE_BASE64. Configura los cuatro secretos indicados en README.md."; exit 1; }
+          test -n "${{ secrets.CUBALIFE_KEYSTORE_PASSWORD }}" || { echo "::error::Falta CUBALIFE_KEYSTORE_PASSWORD."; exit 1; }
+          test -n "${{ secrets.CUBALIFE_KEY_ALIAS }}" || { echo "::error::Falta CUBALIFE_KEY_ALIAS."; exit 1; }
+          test -n "${{ secrets.CUBALIFE_KEY_PASSWORD }}" || { echo "::error::Falta CUBALIFE_KEY_PASSWORD."; exit 1; }
+          mkdir -p "$RUNNER_TEMP/cubalife-signing"
+          printf '%s' "$CUBALIFE_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/cubalife-signing/cubalife-release.jks"
+          test -s "$RUNNER_TEMP/cubalife-signing/cubalife-release.jks"
       - name: Download pixel art resources and app icon
         shell: bash
         run: |
@@ -62,28 +75,34 @@ jobs:
           grep -q 'CubaLife' app/src/main/AndroidManifest.xml
           grep -q 'screenOrientation="portrait"' app/src/main/AndroidManifest.xml
           node --check app/src/main/assets/game.js
-      - name: Build debug APK
+      - name: Build signed release APK
         shell: bash
+        env:
+          CUBALIFE_SIGNING_STORE_FILE: ${{ runner.temp }}/cubalife-signing/cubalife-release.jks
+          CUBALIFE_KEYSTORE_PASSWORD: ${{ secrets.CUBALIFE_KEYSTORE_PASSWORD }}
+          CUBALIFE_KEY_ALIAS: ${{ secrets.CUBALIFE_KEY_ALIAS }}
+          CUBALIFE_KEY_PASSWORD: ${{ secrets.CUBALIFE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          gradle --no-daemon --stacktrace :app:assembleDebug
+          gradle --no-daemon --stacktrace :app:assembleRelease
           mkdir -p release
-          cp app/build/outputs/apk/debug/app-debug.apk release/cubalife.apk
+          cp app/build/outputs/apk/release/app-release.apk release/cubalife.apk
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/apksigner" verify --verbose release/cubalife.apk
           test -s release/cubalife.apk
           ls -lh release/cubalife.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cubalife-android
+          name: cubalife-android-signed
           path: release/cubalife.apk
           if-no-files-found: error
       - name: Publish official version
-        if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Prepare CubaLife 1.2.2 release')
+        if: startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Prepare CubaLife 1.2.3 signed release')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.2.2' }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.2.3' }}
           target_commitish: ${{ github.sha }}
-          name: CubaLife ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.2.2' }}
+          name: CubaLife ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.2.3' }}
           files: release/cubalife.apk
           make_latest: true
         env:
