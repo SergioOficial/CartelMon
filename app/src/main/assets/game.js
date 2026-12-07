@@ -21,6 +21,108 @@ let save = null;
 let currentPage = 'world';
 let musicEnabled = true;
 
+let worldEngine=null;
+function stopWorld(){if(worldEngine){worldEngine.running=false;worldEngine=null;}}
+function startWorld(){
+  stopWorld();
+  const canvas=$('#world-canvas'),ctx=canvas.getContext('2d');
+  const state={running:true,x:7.5,y:8.5,dir:'down',frame:0,moving:false,last:0,keys:{},touch:null,encounter:0};
+  worldEngine=state;
+  const mapW=64,mapH=44,tile=24;
+  const tiles=Array.from({length:mapH},(_,y)=>Array.from({length:mapW},(_,x)=>{
+    if(x===0||y===0||x===mapW-1||y===mapH-1)return 3;
+    if((x===18&&y>3&&y<39)||(y===16&&x>25&&x<61))return 2;
+    if((x>2&&x<16&&y>3&&y<13)||(x>32&&x<59&&y>20&&y<40))return ((x*7+y*11)%13===0)?4:1;
+    if((x>20&&x<29&&y>5&&y<12)||(x>39&&x<47&&y>5&&y<12))return 5;
+    if((x*13+y*17)%37===0)return 3;
+    if((x*3+y*5)%29===0)return 4;
+    return 0;
+  }));
+  for(let x=4;x<17;x++)tiles[10][x]=0;
+  for(let y=7;y<20;y++)tiles[y][9]=0;
+  for(let x=8;x<14;x++)tiles[6][x]=0;
+  const blocked=(x,y)=>{const tx=Math.floor(x),ty=Math.floor(y);return tx<0||ty<0||tx>=mapW||ty>=mapH||[2,3,5].includes(tiles[ty][tx]);};
+  function resize(){const rect=canvas.getBoundingClientRect();const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(rect.width*dpr));canvas.height=Math.max(1,Math.floor(rect.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function roundedRect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
+  function drawHero(px,py){
+    const bob=state.moving&&Math.floor(state.frame/6)%2?2:0;
+    ctx.save();ctx.translate(px,py+bob);
+    roundedRect(-7,-2,14,5,'#17251d');
+    roundedRect(-5,-13,10,13,'#315d9a');
+    roundedRect(-5,-20,10,8,'#e9b47c');
+    roundedRect(-6,-22,12,4,'#5b3425');
+    roundedRect(-7,-17,3,3,'#222b36');roundedRect(4,-17,3,3,'#222b36');
+    roundedRect(-5,-1,4,5,'#47302b');roundedRect(1,-1,4,5,'#47302b');
+    if(state.dir==='left')roundedRect(-7,-12,3,8,'#e9b47c');
+    if(state.dir==='right')roundedRect(4,-12,3,8,'#e9b47c');
+    ctx.restore();
+  }
+  function draw(){
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const viewW=w/tile,viewH=h/tile;
+    const camX=Math.max(0,Math.min(mapW-viewW,state.x-viewW/2));
+    const camY=Math.max(0,Math.min(mapH-viewH,state.y-viewH/2));
+    ctx.clearRect(0,0,w,h);
+    const colors=['#6f9b55','#6a9650','#3c83a0','#344d36','#4c7441','#9b7650'];
+    const sx=Math.floor(camX),sy=Math.floor(camY);
+    for(let y=sy;y<Math.min(mapH,sy+viewH+2);y++)for(let x=sx;x<Math.min(mapW,sx+viewW+2);x++){
+      const px=Math.floor((x-camX)*tile),py=Math.floor((y-camY)*tile),t=tiles[y][x];
+      roundedRect(px,py,tile+1,tile+1,colors[t]);
+      if(t===0||t===1){
+        if((x*7+y*3)%5===0){roundedRect(px+5,py+7,2,3,'#91b76a');roundedRect(px+16,py+17,2,3,'#4d7d46');}
+      }
+      if(t===2){roundedRect(px,py+4,tile,2,'#65b3bd');roundedRect(px+7,py+14,7,2,'#77bdc2');}
+      if(t===3){roundedRect(px+3,py+8,18,15,'#60452f');roundedRect(px+1,py+1,22,13,'#28563b');roundedRect(px+5,py+3,14,8,'#397449');}
+      if(t===5){roundedRect(px+2,py+5,20,18,'#b77c50');roundedRect(px,py+2,24,7,'#7b4637');roundedRect(px+9,py+14,6,9,'#4b302b');}
+      if(t===4){roundedRect(px+3,py+10,5,8,'#32633d');roundedRect(px+1,py+4,10,8,'#3f7c46');roundedRect(px+14,py+11,5,7,'#32633d');roundedRect(px+12,py+5,10,8,'#477f4b');}
+    }
+    const npcX=11.5,npcY=8.5,nx=(npcX-camX)*tile,ny=(npcY-camY)*tile;
+    roundedRect(nx-5,ny-12,10,12,'#d8bd65');roundedRect(nx-5,ny-19,10,8,'#d78d63');roundedRect(nx-6,ny-21,12,4,'#60462e');
+    drawHero((state.x-camX)*tile,(state.y-camY)*tile);
+    ctx.fillStyle='rgba(10,23,29,.78)';ctx.fillRect(8,8,Math.min(210,w-16),25);
+    ctx.fillStyle='#fff0bd';ctx.font='14px PixelOperator,monospace';ctx.fillText('PRADERA DEL METEORITO',16,25);
+  }
+  function step(now){
+    if(!state.running)return;
+    const dt=Math.min(.05,(now-state.last)/1000||0);state.last=now;
+    let dx=0,dy=0;
+    if(state.keys.ArrowLeft||state.keys.a)dx=-1;
+    if(state.keys.ArrowRight||state.keys.d)dx=1;
+    if(state.keys.ArrowUp||state.keys.w)dy=-1;
+    if(state.keys.ArrowDown||state.keys.s)dy=1;
+    if(dx&&dy){dx*=.707;dy*=.707;}
+    state.moving=!!(dx||dy);
+    if(state.moving){
+      if(Math.abs(dx)>Math.abs(dy))state.dir=dx<0?'left':'right';else state.dir=dy<0?'up':'down';
+      const speed=3.25*dt,nx=state.x+dx*speed,ny=state.y+dy*speed;
+      if(!blocked(nx, state.y))state.x=nx;
+      if(!blocked(state.x,ny))state.y=ny;
+      state.frame+=dt*18;
+      if(state.encounter>0)state.encounter-=dt;
+      const tx=Math.floor(state.x),ty=Math.floor(state.y);
+      if(tiles[ty]?.[tx]===1&&Math.random()<dt*.12&&state.encounter<=0){
+        state.encounter=5;
+        toast('¡Algo se mueve entre la hierba alta!');
+      }
+    }
+    draw();requestAnimationFrame(step);
+  }
+  function keyDown(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();state.keys[e.key]=true;}
+  function keyUp(e){state.keys[e.key]=false;}
+  window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
+  const cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);};
+  const buttons=document.querySelectorAll('[data-move]');
+  buttons.forEach(b=>{
+    const dir=b.dataset.move;
+    const down=e=>{e.preventDefault();state.keys[dir]=true;};
+    const up=e=>{e.preventDefault();state.keys[dir]=false;};
+    b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);
+  });
+  state.cleanup=cleanup;
+  window.addEventListener('resize',resize);resize();requestAnimationFrame(step);
+}
+
+
 function playMusic(){
   if(!music || !musicEnabled) return;
   music.volume = 0.28;
@@ -101,6 +203,7 @@ function updateHud(){
 }
 function showPage(page){
   if(!save) return;
+  stopWorld();
   currentPage=page;
   screen.hidden=true;
   nav.hidden=false;
@@ -116,20 +219,15 @@ function showPage(page){
   else if(page==='metals') renderMetals();
 }
 function renderWorld(){
-  const intro=save.story===0
-    ? 'Una luz cayó del cielo cerca del pueblo. Tom encuentra una criatura junto al cráter.'
-    : 'El camino continúa. Hay nuevos lugares por explorar y Crats por descubrir.';
-  content.innerHTML=
-    '<div class="scene-banner"><span>RUTA DEL METEORITO</span><small>REGIÓN INICIAL</small></div>'+
-    panel('LA AVENTURA DE TOM','<div class="story-row">'+heroSprite()+'<div><strong>Tom</strong><p>'+intro+'</p><small>Chips disponibles: <b>'+save.chips+'</b></small></div></div>')+
-    panel(save.story===0?'¡UN CRAT SALVAJE!':'SIGUE EXPLORANDO',
-      '<div class="story-row">'+cratSprite(4)+'<div><strong>Rocoso</strong><p>Elemento Tierra · Nivel 3</p><small>Una criatura pequeña emerge de las piedras.</small></div></div>'+
-      '<div class="button-row"><button id="battle-button">COMBATIR</button><button id="capture-button" class="button-blue">LANZAR CHIP</button></div>')+
-    '<div class="bottom-hint">EXPLORA · ENTRENA · CAPTURA · CONSIGUE LAS 8 METALS</div>';
-  $('#battle-button').onclick=()=>startBattle();
-  $('#capture-button').onclick=()=>captureWild();
+  stopWorld();
+  content.innerHTML='<div class="world-heading"><b>PRADERA DEL METEORITO</b><small>Explora con las flechas o el pad táctil</small></div>'+
+    '<div class="world-viewport"><canvas id="world-canvas" aria-label="Mapa explorable de Cartel Mon"></canvas></div>'+
+    '<div class="world-controls"><div class="dpad"><button data-move="ArrowUp" aria-label="Arriba">▲</button><div><button data-move="ArrowLeft" aria-label="Izquierda">◀</button><button data-move="ArrowDown" aria-label="Abajo">▼</button><button data-move="ArrowRight" aria-label="Derecha">▶</button></div></div>'+
+    '<div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
+  startWorld();
 }
 function startBattle(){
+  stopWorld();
   const foe={name:'Rocoso',hp:24,maxHp:24,atk:5,sprite:4};
   let ended=false;
   content.innerHTML=
@@ -175,12 +273,14 @@ function captureWild(){
   persist();renderWorld();toast('¡Rocoso se unió a tu equipo!');
 }
 function renderTeam(){
+  stopWorld();
   const cards=save.crats.map(crat=>
     '<article class="pixel-panel team-card">'+cratSprite(crat.sprite||0)+'<div><b>'+crat.name+'</b><p>'+crat.element+' · NIVEL '+crat.level+'</p><small>'+crat.hp+'/'+crat.maxHp+' HP · ATAQUE '+crat.atk+'</small></div></article>'
   ).join('');
   content.innerHTML='<div class="scene-banner"><span>MI EQUIPO</span><small>'+save.crats.length+'/6 CRATS</small></div>'+cards;
 }
 function renderDex(){
+  stopWorld();
   content.innerHTML='<div class="scene-banner"><span>CRATOPEDIA</span><small>'+save.seen.length+' DESCUBIERTOS</small></div>'+
     catalog.map(crat=>{
       const known=save.seen.includes(crat.id);
@@ -188,6 +288,7 @@ function renderDex(){
     }).join('');
 }
 function renderMetals(){
+  stopWorld();
   content.innerHTML='<div class="scene-banner"><span>LAS OCHO METALS</span><small>'+save.metals+'/8 CONSEGUIDAS</small></div>'+
     '<p class="page-intro">Cada Metal representa una prueba importante en el viaje de Tom.</p>'+
     Array.from({length:8},(_,index)=>{
