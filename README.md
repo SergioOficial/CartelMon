@@ -7,12 +7,30 @@
 - Captura de Crats mediante Chips.
 - Combates por turnos y entrenamiento.
 - Colección / Cratopedia y guardado local.
-- Progreso mediante Metals (medallas).
+- Progreso mediante ocho Metals.
 - Estructura preparada para incorporar Crats legendarios en futuras actualizaciones.
-- APK Android independiente; el juego se ejecutará sin conexión una vez instalado.
+- APK Android independiente; el juego se ejecuta sin conexión después de instalarse.
+
+## Plan de ocho actualizaciones
+El desarrollo se organizará en **ocho actualizaciones de contenido**. Cada versión ampliará el mundo, la historia, los Crats, las regiones y los desafíos hasta completar la aventura.
+
+### Guardado compatible entre versiones
+- La partida se guarda localmente en el almacenamiento de la aplicación.
+- Las actualizaciones conservan el mismo identificador Android (com.sergio.cartelmon) para que Android mantenga los datos al instalar una versión nueva sobre la anterior.
+- El guardado utiliza un número de esquema y una rutina de migración. Al añadir campos en futuras versiones, se migrarán los datos existentes en lugar de comenzar una partida nueva.
+- No desinstales la aplicación ni borres sus datos si quieres conservar tu partida. Como precaución, conserva una copia de seguridad cuando se habilite la exportación de partidas.
+
+## Aviso de nuevas versiones
+Al iniciar, la aplicación consulta version.json en este repositorio. Si encuentra un versionCode superior al de la aplicación instalada, muestra un aviso con el botón para abrir la descarga oficial. Si no hay internet o falla la consulta, el juego continúa funcionando sin conexión.
+
+Para publicar una actualización:
+1. Aumentar versionCode y versionName en app/build.gradle.kts.
+2. Actualizar versionCode, versionName y el mensaje en version.json.
+3. Compilar y publicar el APK en la release android-latest.
+4. Mantener el mismo applicationId y la misma firma de publicación para permitir la actualización conservando los datos.
 
 ## Construcción Android
-El workflow **Android APK** compila el proyecto y publica el APK como artefacto de GitHub Actions y en la release `android-latest`.
+El workflow **Android APK** compila el proyecto y publica el APK como artefacto de GitHub Actions y en la release android-latest.
 
 ## Universo
 Los Crats son criaturas originales de Cartel Mon. Los Crats legendarios se incorporarán como contenido especial futuro; el sistema de datos reserva rarezas y categorías para ellos.
@@ -20,6 +38,5 @@ Los Crats son criaturas originales de Cartel Mon. Los Crats legendarios se incor
 ## Créditos
 Cartel Mon reutilizará recursos compatibles de Monstruos Guardianes, respetando las licencias y créditos originales. Los recursos originales de Crats, personajes y mundo se irán incorporando al proyecto.
 
-
 ## Recursos visuales y música
-La pantalla principal incorpora una ilustración del menú y el emblema de **Monstruos Guardianes**, además de música local incluida en el APK. Se conservan los avisos y atribuciones del proyecto de origen en `app/src/main/assets/guardian/`. La ilustración se distribuye bajo CC-BY-3.0; la música de Matthew Pablo requiere atribución y se conserva su información de licencia. Créditos musicales visibles en el menú: **Featuring Music by Matthew Pablo — http://www.matthewpablo.com**.
+La pantalla principal incorpora una ilustración del menú y el emblema de **Monstruos Guardianes**, además de música local incluida en el APK. Se conservan los avisos y atribuciones del proyecto de origen en app/src/main/assets/guardian/. La ilustración se distribuye bajo CC-BY-3.0; la música de Matthew Pablo requiere atribución y se conserva su información de licencia. Créditos musicales visibles en el menú: **Featuring Music by Matthew Pablo — http://www.matthewpablo.com**.
