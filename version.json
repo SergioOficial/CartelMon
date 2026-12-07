@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "message": "CubaLife 1.0.1: mejoras en los acontecimientos para reducir repeticiones y actualización del icono de la aplicación.",
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "message": "CubaLife 1.2.0: interfaz vertical para móviles, varias vidas guardadas, creación de personajes, ajustes y un catálogo de más de 1.000 profesiones.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
 }
