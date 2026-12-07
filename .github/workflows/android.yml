@@ -61,6 +61,8 @@ jobs:
           test -s app/src/main/assets/index.html
           test -s app/src/main/assets/style.css
           test -s app/src/main/assets/game.js
+          test -s app/src/main/assets/maps/route-29.png
+          test -s app/src/main/assets/MAP-CREDITS.md
           test -s app/src/main/assets/guardian/menu-bg.png
           test -s app/src/main/assets/guardian/emblem.png
           test -s app/src/main/assets/guardian/menu-music.ogg
@@ -70,6 +72,7 @@ jobs:
           test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
           grep -q 'id="music-toggle"' app/src/main/assets/index.html
           grep -q 'cartelMonUpdateResult' app/src/main/assets/game.js
+          grep -q 'Vigía de Piedra' app/src/main/assets/game.js
       - name: Build debug APK
         shell: bash
         run: |

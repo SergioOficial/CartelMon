@@ -23,13 +23,13 @@
 - Comprobación online opcional de nuevas versiones; el juego sigue funcionando sin conexión.
 
 ## Exploración
-La aventura comienza en el Sendero del Primer Metal. El mapa base procede de Route 29, un recurso de Project Palladium publicado en Team Aqua's Asset Repo para uso y edición gratuitos. Se adaptaron los nombres, personajes, diálogos y acontecimientos a la historia de Tom, los Crats, los Chips y la Orden del Eclipse. La Guardiana Lía protege la primera Metal y entrega la medalla cuando Tom supera su prueba. Tom puede caminar en cuatro direcciones y la cámara acompaña su movimiento. En Android se incluye un pad táctil y en ordenador se puede usar las flechas o WASD. Los encuentros aparecen al caminar por la hierba alta.
+La aventura comienza en el Sendero del Primer Metal. El escenario utiliza el mapa gráfico Route 29, compartido por el equipo de Project Palladium en Team Aqua's Asset Repo para uso gratuito con atribución. Sobre esa base se incorporan los personajes, diálogos, encuentros y acontecimientos originales de Tom, los Crats, los Chips y la Orden del Eclipse. La Guardiana Lía protege la primera Metal y entrega la medalla cuando Tom supera su prueba. Tom puede caminar en cuatro direcciones y la cámara acompaña su movimiento. En Android se incluye un pad táctil y en ordenador se puede usar las flechas o WASD. Los encuentros aparecen al caminar por la hierba alta.
 
 ## Dirección artística
 Cartel Mon utiliza una presentación RPG de **pixel art**, con ventanas de diálogo, marcos clásicos, fondos y spritesheets de Monstruos Guardianes. El emblema original de Guardianes aparece acompañado por el título CARTEL MON. Los Crats de la historia seguirán desarrollándose como criaturas propias.
 
 ## Créditos de recursos
-Consulta [ASSETS_CREDITS.md](ASSETS_CREDITS.md) para la atribución del mapa base de Project Palladium y el repositorio de Team Aqua's Asset Repo.
+Consulta [ASSETS_CREDITS.md](ASSETS_CREDITS.md) y `app/src/main/assets/MAP-CREDITS.md` para la atribución del mapa de Project Palladium y los demás recursos.
 
 ## Música
 La banda sonora de Guardianes se integra como música de fondo y continúa durante la aventura. El reproductor comienza tras la primera interacción del jugador y dispone de un control visible para silenciar o activar la música. Se conserva la atribución: **Featuring Music by Matthew Pablo — http://www.matthewpablo.com**.
@@ -42,14 +42,14 @@ La banda sonora de Guardianes se integra como música de fondo y continúa duran
 - El aviso de actualización consulta `cartelmon-version.json` en el repositorio Monstruos Guardianes.
 
 ## Progreso de la aventura
-- **Mapa 1 — Pueblo Cometa y Ruta del Bosque Antiguo:** explora la laguna, cruza el puente, conoce a Naira, Nilo y Darek, y llega al Santuario de la Piedra. Habla con Lía y vence al Vigía de la Piedra junto a tu Crat para conseguir la **Metal 1**.
+- **Mapa 1 — Pueblo Cometa y Ruta 29:** explora el Bosque Antiguo, habla con la doctora Naira, el explorador Yeyo y Darek. Encuentra a la Guardiana Lía y vence al **Vigía de Piedra** junto a tu Crat para conseguir la **Metal 1**.
 - Las siguientes actualizaciones añadirán una región nueva y una Metal nueva cada vez, conservando las zonas y el progreso anteriores.
 
 ## Referencia de diseño y créditos
-La composición de la primera ruta toma como referencia visual **Route 29**, del paquete de mapas de *Project Palladium* conservado en [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/Maps/Project%20Palladium). El README de ese paquete indica que el equipo liberó sus recursos para uso público y solicita acreditar al equipo completo. Para mantener la identidad de Cartel Mon, el escenario jugable se ha redibujado con código y elementos propios: no se ha copiado la imagen del mapa ni se han reutilizado personajes, nombres o historia de Pokémon. Créditos al equipo completo de Project Palladium y a los mantenedores de Team Aqua's Asset Repo.
+El mapa gráfico Route 29 procede de la colección de *Project Palladium* conservada en [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/Maps/Project%20Palladium). El README de esa colección indica que el equipo liberó sus recursos para uso gratuito y solicita acreditar al equipo completo. Cartel Mon adapta el escenario con los NPC, diálogos, encuentros y progresión propios de su historia; no reutiliza personajes ni argumentos de Pokémon. Créditos al equipo completo de Project Palladium y a los mantenedores de Team Aqua's Asset Repo.
 
 ## Compilar
-El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. El APK se publica como artefacto de Actions y en un lanzamiento nuevo e inmutable por cada compilación; el botón del README siempre apunta al lanzamiento más reciente..
+El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. El APK se publica como artefacto de Actions y en un lanzamiento nuevo e inmutable por cada compilación; el botón del README siempre apunta al lanzamiento más reciente.
 
 ## Créditos y licencias
 Los recursos reutilizados mantienen sus licencias y atribuciones originales. Las notas y archivos de licencia se incluyen dentro de `app/src/main/assets/guardian/`.

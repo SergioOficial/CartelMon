@@ -1,11 +1,8 @@
-# Créditos de mapas y recursos
+# Créditos de recursos — Cartel Mon
 
-## Primer mapa: Sendero del Primer Metal
+## Mapa de la primera zona
+El archivo `app/src/main/assets/maps/route-29.png` utiliza el mapa **Route 29** de la colección **Project Palladium**, conservada en [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo/tree/main/Maps/Project%20Palladium).
 
-- Archivo: `app/src/main/assets/maps/route-29.png`
-- Recurso base: **Route 29**, del paquete de mapas **Project Palladium**.
-- Repositorio fuente: [Team Aqua's Asset Repo](https://github.com/TeamAquasHideout/Team-Aquas-Asset-Repo).
-- Créditos: el equipo completo de **Project Palladium**. El README del paquete indica que el equipo liberó sus recursos para uso gratuito y solicita acreditar al equipo completo.
-- Adaptación de Cartel Mon: el mapa se usa como base visual del primer recorrido; los personajes, diálogos, nombres, historia, Crats, Chips y desafío de la primera Metal pertenecen a Cartel Mon.
+El README de la colección declara que el equipo de Project Palladium liberó sus recursos para uso público y pide acreditar al equipo completo. Se mantiene esa atribución. Cartel Mon adapta el escenario con sus propios NPC, diálogos, Crats, Chips, historia y desafío de la Metal 1.
 
-El repositorio fuente organiza los recursos por proyecto/creador y solicita conservar los créditos de los autores originales. Se mantiene esta atribución junto al recurso adaptado.
+Consulta también `app/src/main/assets/MAP-CREDITS.md` para los detalles de la adaptación.

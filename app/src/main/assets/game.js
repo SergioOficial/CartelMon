@@ -176,7 +176,7 @@ function showPage(page){
 }
 function renderWorld(){
   stopWorld();
-  content.innerHTML='<div class="world-heading"><b>PUEBLO COMETA · LAGUNA ESMERALDA</b><small>Explora la ruta, cruza el puente y habla con sus habitantes</small></div>'+
+  content.innerHTML='<div class="world-heading"><b>PUEBLO COMETA · RUTA 29</b><small>Cruza el Bosque Antiguo, conoce a sus habitantes y busca la primera Metal</small></div>'+
     '<div class="world-viewport"><canvas id="world-canvas" aria-label="Mapa explorable de Cartel Mon"></canvas></div>'+
     '<div class="world-controls"><div class="dpad"><button data-move="ArrowUp" aria-label="Arriba">▲</button><div><button data-move="ArrowLeft" aria-label="Izquierda">◀</button><button data-move="ArrowDown" aria-label="Abajo">▼</button><button data-move="ArrowRight" aria-label="Derecha">▶</button></div></div>'+
     '<button id="world-action" class="world-action" type="button">HABLAR / ACCIÓN</button><div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
@@ -185,7 +185,7 @@ function renderWorld(){
 function startBattle(type='wild'){
   stopWorld();
   const isMetal=type==='metal1';
-  const foe={name:isMetal?'Crat de Lía':'Rocoso',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
+  const foe={name:isMetal?'Vigía de Piedra':'Rocoso',hp:isMetal?42:24,maxHp:isMetal?42:24,atk:isMetal?7:5,sprite:4};
   let ended=false;
   content.innerHTML='<div class="battle-scene"><div class="battle-sky"></div><div class="enemy-side">'+cratSprite(foe.sprite)+'<div class="status-box"><b>'+foe.name.toUpperCase()+'</b><span>Nv. '+(isMetal?6:3)+'</span><div class="hp-track"><i id="enemy-hp"></i></div><small id="enemy-hp-text"></small></div></div><div class="player-side">'+cratSprite(save.crats[0].sprite||0)+'<div class="status-box"><b>'+save.crats[0].name+'</b><span>Nv. '+save.crats[0].level+'</span><div class="hp-track"><i id="player-hp"></i></div><small id="player-hp-text"></small></div></div></div><div class="battle-message" id="battle-message">'+(isMetal?'¡La Guardiana Lía inicia la prueba del primer Metal!':'¡Un Rocoso salvaje apareció!')+'</div><div class="button-row battle-actions"><button id="attack-button">GOLPEAR</button>'+(isMetal?'':'<button id="chip-button" class="button-blue">LANZAR CHIP</button>')+'<button id="escape-button" class="button-blue">'+(isMetal?'RETIRARSE':'HUIR')+'</button></div>';
   const player=save.crats[0];
