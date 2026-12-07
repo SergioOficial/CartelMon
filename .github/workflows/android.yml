@@ -30,9 +30,10 @@ jobs:
           curl -fL --retry 3 "$BASE/android/assets/music/guardosphere.ogg" -o app/src/main/assets/guardian/menu-music.ogg
           curl -fL --retry 3 "$BASE/android/assets/spritesheets/hero.png" -o app/src/main/assets/guardian/hero.png
           curl -fL --retry 3 "$BASE/android/assets/spritesheets/monsters.png" -o app/src/main/assets/guardian/monsters.png
-          curl -fL --retry 3 "$BASE/Assets/Fonts/pixel_operator/PixelOperator.ttf" -o app/src/main/assets/guardian/PixelOperator.ttf
-          curl -fL --retry 3 "$BASE/Assets/Fonts/pixel_operator/PixelOperator-Bold.ttf" -o app/src/main/assets/guardian/PixelOperator-Bold.ttf
-          curl -fL --retry 3 "$BASE/Assets/Fonts/pixel_operator/License.txt" -o app/src/main/assets/guardian/PIXEL-FONT-LICENSE.txt
+          curl -fL --retry 3 "$BASE/android/assets/fonts/PixelOperator.ttf" -o app/src/main/assets/guardian/PixelOperator.ttf
+          curl -fL --retry 3 "$BASE/android/assets/fonts/PixelOperator-Bold.ttf" -o app/src/main/assets/guardian/PixelOperator-Bold.ttf
+          curl -fL --retry 3 "$BASE/third-party-notes/PixelOperator_LICENSE.txt" -o app/src/main/assets/guardian/PIXEL-FONT-LICENSE.txt
+          curl -fL --retry 3 "$BASE/Assets/Images/Logos/gm_logo_1024x1024.png" -o app/src/main/assets/guardian/emblem.png
           curl -fL --retry 3 "$BASE/Assets/Images/LICENSE.txt" -o app/src/main/assets/guardian/IMAGES-LICENSE.txt
           curl -fL --retry 3 "$BASE/third-party-notes/THIRD-PARTY-NOTES.md" -o app/src/main/assets/guardian/THIRD-PARTY-NOTES.md
           curl -fL --retry 3 "$BASE/Assets/Music/Matthew%20Pablo/LICENSE" -o app/src/main/assets/guardian/MUSIC-CREDITS.txt
