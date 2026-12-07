@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "0.5.0",
-  "message": "Primer mapa real adaptado: Sendero del Primer Metal. NPC e historia originales de Cartel Mon; supera la prueba de Lía para conseguir la Metal 1.",
+  "versionCode": 6,
+  "versionName": "0.6.0",
+  "message": "Nueva introducción en casa de Tom, elección de Crat inicial y sprites direccionales y controles táctiles de Monstruos Guardianes.",
   "downloadUrl": "https://github.com/SergioOficial/CartelMon/releases/latest/download/cartel-mon.apk"
 }
