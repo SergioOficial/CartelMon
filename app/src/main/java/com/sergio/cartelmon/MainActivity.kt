@@ -48,7 +48,7 @@ class MainActivity : Activity() {
             thread(name = "cartelmon-update-check") {
                 val response = try {
                     val connection = (URL(
-                        "https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main/cartelmon-version.json"
+                        "https://raw.githubusercontent.com/SergioOficial/CartelMon/main/version.json"
                     ).openConnection() as HttpURLConnection).apply {
                         requestMethod = "GET"
                         connectTimeout = 6000
