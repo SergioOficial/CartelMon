@@ -26,102 +26,54 @@ function stopWorld(){if(worldEngine){worldEngine.running=false;if(worldEngine.cl
 function startWorld(){
   stopWorld();
   const canvas=$('#world-canvas'),ctx=canvas.getContext('2d');
-  const state={running:true,x:7.5,y:18.5,dir:'down',frame:0,moving:false,last:0,keys:{},encounter:0};
+  const tile=16,mapW=64,mapH=27;
+  const state={running:true,x:32,y:22,dir:'down',frame:0,moving:false,last:0,keys:{},encounter:0};
   worldEngine=state;
-  const mapW=48,mapH=36,tile=24;
-  // Mapa 1: trazado de aventura inspirado en Route 29 de Project Palladium,
-  // redibujado para Cartel Mon con geografía, colores y elementos propios.
-  const tiles=Array.from({length:mapH},(_,y)=>Array.from({length:mapW},(_,x)=>{
-    if(x===0||y===0||x===mapW-1||y===mapH-1)return 3;
-    if(x<5||x>42||y<3)return 3;
-    return 0;
-  }));
-  const rect=(x1,y1,x2,y2,t)=>{for(let y=y1;y<=y2;y++)for(let x=x1;x<=x2;x++)if(tiles[y]&&tiles[y][x]!==undefined)tiles[y][x]=t;};
-  // Bosque exterior y laguna.
-  rect(1,1,46,34,3);
-  rect(5,5,42,31,0);
-  rect(2,2,45,4,3);rect(2,5,4,30,3);rect(43,5,45,30,3);rect(2,31,45,34,3);
-  // Laguna al noreste y riachuelo que atraviesa el bosque; el puente de piedra
-  // permite cruzar hacia el claro donde se celebra la prueba de la primera Metal.
-  rect(27,5,39,10,2);rect(29,10,31,17,2);rect(28,13,32,14,1);rect(33,7,37,9,0);
-  rect(6,7,12,12,4);rect(17,5,23,9,4);rect(6,23,12,29,4);
-  rect(19,24,26,29,4);rect(37,21,41,28,4);
-  // Senderos que conectan Villa Meteoro, la laguna y el claro de la primera Metal.
-  rect(20,10,23,30,1);rect(13,17,32,20,1);rect(32,17,35,20,1);
-  rect(30,13,31,16,1);rect(33,12,35,24,1);rect(36,17,41,20,1);
-  rect(16,28,24,32,1);rect(8,17,15,20,1);
-  // Casas y centro de investigación.
-  rect(8,14,12,16,5);rect(14,14,18,16,5);rect(20,13,24,16,5);
-  // Plaza de desafío, cercada con piedras.
-  rect(36,13,41,15,4);rect(36,22,41,24,4);rect(36,15,37,22,4);rect(40,15,41,22,4);rect(36,18,37,19,1);
-  rect(38,17,39,20,1);
-  // Hierba alta en zonas concretas.
-  rect(6,8,10,10,6);rect(16,6,21,7,6);rect(7,25,10,27,6);rect(25,25,27,28,6);rect(38,26,40,27,6);
-  // Bordes de camino limpios y entrada desde el sur.
-  rect(20,29,23,35,1);rect(19,32,24,34,1);
+  const mapImage=new Image();mapImage.src='maps/route-29.png';
   const npcs=[
-    {id:'naira',name:'Naira · investigadora',x:10.5,y:17.5,color:'#e5d5a3',hair:'#69452e',text:'Tom, escucha bien. Hace millones de años un meteorito cayó en esta región y de sus fragmentos surgieron los primeros Crats. No son herramientas ni trofeos: cada uno tiene voluntad propia. Los Chips ayudan a crear un vínculo cuando un Crat decide acompañarte. Cuídalo y creceréis juntos.'},
-    {id:'nilo',name:'Nilo · rastreador',x:17.5,y:18.5,color:'#6fa9bd',hair:'#47372b',text:'Esta es la Ruta del Bosque Antiguo. La laguna se formó alrededor de un fragmento del meteorito. Los Crats salvajes se esconden entre la hierba alta. Si encuentras uno, mantén la calma y usa un Chip cuando esté listo para confiar en ti.'},
-    {id:'darek',name:'Darek · rival',x:22.5,y:12.5,color:'#bd775d',hair:'#332d3a',text:'¡Tom! Ya sé lo de los ocho Metals. No pienso dejar que llegues primero. La primera prueba está al otro lado del puente, en el Claro de la Piedra Antigua. Entrena a tu Crat; la guardiana no acepta atajos.'},
-    {id:'lia',name:'Lía · guardiana',x:38.5,y:18.5,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, protectora del primer santuario. La primera Metal no se entrega por ganar una pelea sin más. Quiero comprobar que sabes confiar en tu Crat y luchar a su lado. Si estás preparado, acepta la prueba.'}
+    {id:'naira',name:'Doctora Naira',x:29,y:15,color:'#e5d5a3',hair:'#69452e',text:'Tom, el meteorito cayó hace millones de años y sus fragmentos despertaron a los Crats. Los Chips no los dominan: crean un vínculo entre ambos. La Orden del Eclipse está buscando el núcleo del meteorito. No podemos dejar que lo encuentre.'},
+    {id:'yeyo',name:'Yeyo, explorador',x:37,y:18,color:'#6fa9bd',hair:'#47372b',text:'Este sendero conecta el pueblo con el bosque. La hierba alta esconde Crats salvajes. Si uno aparece, puedes combatirlo o usar un Chip para intentar que se una a tu equipo.'},
+    {id:'darek',name:'Darek',x:46,y:12,color:'#bd775d',hair:'#332d3a',text:'Yo también quiero reunir los ocho Metals, pero no por fama. Cada Metal protege un fragmento de energía del meteorito. Si la Orden los reúne primero, los Crats podrían perder el control.'},
+    {id:'lia',name:'Guardiana Lía',x:53,y:17,color:'#d4b45e',hair:'#553b28',text:'Soy Lía, guardiana del primer Metal. Antes de entregártelo debo comprobar que tú y tu Crat podéis luchar en equipo. Cuando estés preparado, acepta mi prueba.'}
   ];
   state.npcs=npcs;
-  const blocked=(x,y)=>{
-    const tx=Math.floor(x),ty=Math.floor(y),t=tiles[ty]?.[tx];
-    if(t===undefined||[2,3,4,5].includes(t))return true;
-    return npcs.some(n=>Math.floor(n.x)===tx&&Math.floor(n.y)===ty);
-  };
+  const blocked=(x,y)=>x<1||y<1||x>mapW-2||y>mapH-2||npcs.some(n=>Math.hypot(n.x-x,n.y-y)<.58);
   function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);}
   function fill(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
-  function drawPerson(px,py,color,hair,frame=0){
-    fill(px-7,py-2,14,5,'#26352b');fill(px-5,py-13,10,13,color);fill(px-5,py-20,10,8,'#e5b98a');
-    fill(px-6,py-22,12,4,hair);fill(px-6,py-16,3,2,'#28303a');fill(px+3,py-16,3,2,'#28303a');
-    fill(px-5,py-1,4,5,'#46312a');fill(px+1,py-1,4,5,'#46312a');
+  function drawPerson(px,py,color,hair){
+    fill(px-7,py-2,14,5,'#26352b');fill(px-5,py-13,10,13,color);fill(px-5,py-20,10,8,'#e5b98a');fill(px-6,py-22,12,4,hair);fill(px-6,py-16,3,2,'#28303a');fill(px+3,py-16,3,2,'#28303a');fill(px-5,py-1,4,5,'#46312a');fill(px+1,py-1,4,5,'#46312a');
   }
   function draw(){
     const w=canvas.clientWidth,h=canvas.clientHeight,vw=w/tile,vh=h/tile;
     const camX=Math.max(0,Math.min(mapW-vw,state.x-vw/2)),camY=Math.max(0,Math.min(mapH-vh,state.y-vh/2));
     ctx.clearRect(0,0,w,h);
-    const colors=['#79a95d','#b79a60','#397e9b','#294d36','#477747','#9c704d','#4c8746'];
-    for(let y=Math.floor(camY);y<Math.min(mapH,camY+vh+2);y++)for(let x=Math.floor(camX);x<Math.min(mapW,camX+vw+2);x++){
-      const px=Math.floor((x-camX)*tile),py=Math.floor((y-camY)*tile),t=tiles[y][x];
-      fill(px,py,tile+1,tile+1,colors[t]);
-      if(t===0&&(x*7+y*11)%4===0){fill(px+5,py+8,2,3,'#8fba6d');fill(px+17,py+17,2,2,'#5c914d');}
-      if(t===1){fill(px,py+3,tile,2,'#c7ae7c');fill(px+4,py+17,4,2,'#9c8053');}
-      if(t===2){fill(px,py+5,tile,2,'#6eb9c2');fill(px+7,py+14,8,2,'#79c6c9');}
-      if(t===3){fill(px+3,py+10,18,14,'#5a422e');fill(px+1,py+2,22,14,'#28563a');fill(px+5,py+4,14,8,'#39774a');fill(px+8,py+1,8,5,'#477f4a');}
-      if(t===4){fill(px+3,py+7,18,15,'#625b4d');fill(px+5,py+5,14,13,'#8b8672');}
-      if(t===5){fill(px+2,py+6,20,17,'#b77d51');fill(px,py+2,24,7,'#744338');fill(px+9,py+14,6,9,'#48332b');}
-      if(t===6){fill(px+4,py+6,4,15,'#2d6738');fill(px+1,py+2,10,11,'#4b9148');fill(px+13,py+7,5,14,'#2d6738');fill(px+11,py+3,11,11,'#559b4e');}
-    }
-    for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair);}
-    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425',state.frame);
-    fill(8,8,Math.min(250,w-16),26,'rgba(10,23,29,.82)');
-    ctx.fillStyle='#fff0bd';ctx.font='14px PixelOperator,monospace';ctx.fillText('PUEBLO COMETA · RUTA DEL BOSQUE',16,26);
+    if(mapImage.complete&&mapImage.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(mapImage,-camX*tile,-camY*tile,mapW*tile,mapH*tile);}
+    else{fill(0,0,w,h,'#477b48');ctx.fillStyle='#f4e2a0';ctx.font='14px monospace';ctx.fillText('Cargando Sendero del Primer Metal…',16,28);}
+    for(const n of npcs){const nx=(n.x-camX)*tile,ny=(n.y-camY)*tile;drawPerson(nx,ny,n.color,n.hair);fill(nx-22,ny-37,44,12,'rgba(12,22,27,.8)');ctx.fillStyle='#fff4cf';ctx.font='8px PixelOperator,monospace';ctx.textAlign='center';ctx.fillText(n.name.split(' ')[0],nx,ny-28);ctx.textAlign='left';}
+    drawPerson((state.x-camX)*tile,(state.y-camY)*tile,'#315d9a','#5b3425');
+    fill(8,8,Math.min(236,w-16),25,'rgba(10,23,29,.84)');ctx.fillStyle='#fff0bd';ctx.font='13px PixelOperator,monospace';ctx.fillText('SENDERO DEL PRIMER METAL',15,25);
   }
   function nearestNpc(){return npcs.map(n=>({...n,d:Math.hypot(n.x-state.x,n.y-state.y)})).sort((a,b)=>a.d-b.d)[0];}
   function talk(){
-    const n=nearestNpc();if(!n||n.d>1.5){toast('No hay nadie cerca.');return;}
-    const isGuardian=n.id==='lia';
-    content.insertAdjacentHTML('beforeend','<div class="dialog-shade" id="npc-dialog"><div class="dialog-box"><b>'+n.name.toUpperCase()+'</b><p>'+n.text+'</p><div class="button-row"><button id="dialog-close">SEGUIR</button>'+(isGuardian&&save.metals<1?'<button id="metal-challenge" class="button-blue">ACEPTAR DESAFÍO</button>':'')+'</div></div></div>');
+    const n=nearestNpc();if(!n||n.d>1.55){toast('Acércate a un personaje para hablar.');return;}
+    const guardian=n.id==='lia';
+    content.insertAdjacentHTML('beforeend','<div class="dialog-shade" id="npc-dialog"><div class="dialog-box"><b>'+n.name.toUpperCase()+'</b><p>'+n.text+'</p><div class="button-row"><button id="dialog-close">SEGUIR</button>'+(guardian&&save.metals<1?'<button id="metal-challenge" class="button-blue">ACEPTAR PRUEBA</button>':'')+'</div></div></div>');
     $('#dialog-close').onclick=()=>$('#npc-dialog')?.remove();
-    if($('#metal-challenge'))$('#metal-challenge').onclick=()=>{save.story=Math.max(save.story,1);persist();startBattle('metal1');};
+    if($('#metal-challenge'))$('#metal-challenge').onclick=()=>{$('#npc-dialog')?.remove();save.story=Math.max(save.story,1);persist();startBattle('metal1');};
   }
   function step(now){
     if(!state.running)return;const dt=Math.min(.05,(now-state.last)/1000||0);state.last=now;
     let dx=0,dy=0;if(state.keys.ArrowLeft||state.keys.a)dx=-1;if(state.keys.ArrowRight||state.keys.d)dx=1;if(state.keys.ArrowUp||state.keys.w)dy=-1;if(state.keys.ArrowDown||state.keys.s)dy=1;
     if(dx&&dy){dx*=.707;dy*=.707;}state.moving=!!(dx||dy);
-    if(state.moving){state.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const speed=3.1*dt,nx=state.x+dx*speed,ny=state.y+dy*speed;if(!blocked(nx,state.y))state.x=nx;if(!blocked(state.x,ny))state.y=ny;state.frame+=dt*18;
-      const t=tiles[Math.floor(state.y)]?.[Math.floor(state.x)];
-      if(t===6&&state.encounter<=0&&Math.random()<dt*.18){state.encounter=6;toast('¡Un Crat salvaje salió de la hierba!');window.setTimeout(()=>{if(worldEngine===state&&state.running)startBattle('wild');},700);}
+    if(state.moving){state.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');const speed=3.1*dt,nx=state.x+dx*speed,ny=state.y+dy*speed;if(!blocked(nx,state.y))state.x=nx;if(!blocked(state.x,ny))state.y=ny;
+      if(state.x>8&&state.x<57&&state.y>4&&state.y<23&&state.encounter<=0&&Math.random()<dt*.035){state.encounter=5;toast('¡Un Crat salvaje apareció!');window.setTimeout(()=>{if(worldEngine===state&&state.running)startBattle('wild');},650);}
     }
     draw();requestAnimationFrame(step);
   }
-  function keyDown(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if((e.key==='Enter'||e.key===' ')&&!state.keys[e.key]){talk();}state.keys[e.key]=true;}
+  function keyDown(e){if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if((e.key==='Enter'||e.key===' ')&&!state.keys[e.key])talk();state.keys[e.key]=true;}
   function keyUp(e){state.keys[e.key]=false;}
   window.addEventListener('keydown',keyDown);window.addEventListener('keyup',keyUp);
-  const buttons=document.querySelectorAll('[data-move]');
-  buttons.forEach(b=>{const dir=b.dataset.move,down=e=>{e.preventDefault();state.keys[dir]=true;},up=e=>{e.preventDefault();state.keys[dir]=false;};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);});
+  document.querySelectorAll('[data-move]').forEach(button=>{const dir=button.dataset.move,down=e=>{e.preventDefault();state.keys[dir]=true;},up=e=>{e.preventDefault();state.keys[dir]=false;};button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointerleave',up);button.addEventListener('pointercancel',up);});
   state.cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('resize',resize);};
   const action=$('#world-action');if(action)action.addEventListener('click',talk);
   window.addEventListener('resize',resize);resize();requestAnimationFrame(step);
