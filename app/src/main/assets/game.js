@@ -7,7 +7,7 @@ const nav = $('#nav');
 const music = $('#menu-music');
 const SAVE_KEY = 'cartelmon-save';
 const SAVE_SCHEMA = 3;
-const APP_VERSION_CODE = 1;
+const APP_VERSION_CODE = 2;
 
 const catalog = [
   {id:'brasal',name:'Brasal',element:'Fuego',rarity:'Común',hp:32,maxHp:32,atk:9,level:5,sprite:0},
