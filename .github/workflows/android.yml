@@ -18,6 +18,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Import Guardian Monsters artwork and music
+        run: |
+          mkdir -p app/src/main/assets/guardian app/src/main/res/drawable-nodpi
+          BASE="https://raw.githubusercontent.com/SergioOficial/Monstruos_Guardianes/main"
+          curl -fL --retry 3 "$BASE/Assets/Images/Animations/Big/mainMenuAnimation_0.png" -o app/src/main/assets/guardian/menu-bg.png
+          curl -fL --retry 3 "$BASE/Assets/Images/Logos/gm_logo_1024x1024.png" -o app/src/main/res/drawable-nodpi/cartelmon_icon.png
+          curl -fL --retry 3 "$BASE/android/assets/music/guardosphere.ogg" -o app/src/main/assets/guardian/menu-music.ogg
+          curl -fL --retry 3 "$BASE/Assets/Images/LICENSE.txt" -o app/src/main/assets/guardian/IMAGES-LICENSE.txt
+          curl -fL --retry 3 "$BASE/third-party-notes/THIRD-PARTY-NOTES.md" -o app/src/main/assets/guardian/THIRD-PARTY-NOTES.md
+          curl -fL --retry 3 "$BASE/Assets/Music/Matthew%20Pablo/LICENSE" -o app/src/main/assets/guardian/MUSIC-CREDITS.txt
+          test -s app/src/main/assets/guardian/menu-bg.png
+          test -s app/src/main/res/drawable-nodpi/cartelmon_icon.png
+          test -s app/src/main/assets/guardian/menu-music.ogg
       - name: Build installable APK
         run: |
           gradle --no-daemon --stacktrace :app:assembleDebug
