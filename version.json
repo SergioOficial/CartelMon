@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "0.6.0",
-  "message": "Nueva introducción en casa de Tom, elección de Crat inicial y sprites direccionales y controles táctiles de Monstruos Guardianes.",
-  "downloadUrl": "https://github.com/SergioOficial/CartelMon/releases/latest/download/cartel-mon.apk"
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "message": "Primera versión de CubaLife: simulador de vida con etapas, decisiones, estadísticas, escuela, trabajo y acontecimientos.",
+  "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
 }
