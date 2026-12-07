@@ -1,5 +1,6 @@
 (()=>{'use strict';
-const $=s=>document.querySelector(s), screen=$('#screen'), content=$('#content'), nav=$('#nav');
+const $=s=>document.querySelector(s), screen=$('#screen'), content=$('#content'), nav=$('#nav'), music=$('#menu-music');
+function playMusic(){if(music){music.volume=.32;music.play().catch(()=>{});}}
 const starter={id:'brasal',name:'Brasal',emoji:'🦎',element:'Fuego',rarity:'Común',hp:32,maxHp:32,atk:9,level:5,known:true};
 let save=null;
 const catalog=[starter,{id:'burbu',name:'Burbu',emoji:'🐢',element:'Agua',rarity:'Común',hp:30,maxHp:30,atk:8,level:4,known:false},{id:'voltín',name:'Voltín',emoji:'🐾',element:'Rayo',rarity:'Poco común',hp:27,maxHp:27,atk:11,level:4,known:false},{id:'musgón',name:'Musgón',emoji:'🌱',element:'Naturaleza',rarity:'Común',hp:35,maxHp:35,atk:7,level:3,known:false}];
@@ -17,7 +18,7 @@ function capture(){if(save.chips<=0){worldToast('No tienes Chips.');return}save.
 function team(){content.innerHTML='<h2>Mis Crats</h2>'+save.crats.map(c=>'<div class="panel row"><div class="sprite">'+c.emoji+'</div><div><b>'+c.name+'</b><div class="muted">'+c.element+' · Nivel '+c.level+'</div><div class="muted">'+c.hp+'/'+c.maxHp+' HP</div></div></div>').join('')}
 function dex(){content.innerHTML='<h2>Cratopedia</h2><p class="muted">Las criaturas que Tom ha descubierto.</p>'+catalog.map(c=>'<div class="panel row"><div class="sprite">'+(save.seen.includes(c.id)?c.emoji:'❔')+'</div><div><b>'+(save.seen.includes(c.id)?c.name:'Cr at desconocido')+'</b><div class="muted">'+(save.seen.includes(c.id)?c.element+' · '+c.rarity:'Aún no descubierto')+'</div></div></div>').join('')}
 function metals(){content.innerHTML='<h2>Metals</h2><p>Tom debe superar ocho grandes desafíos para convertirse en maestro de Crats.</p>'+Array.from({length:8},(_,i)=>'<div class="panel row"><div class="sprite">'+(i<save.metals?'🏅':'🔒')+'</div><div><b>Metal '+(i+1)+'</b><div class="muted">'+(i<save.metals?'Conseguida':'Desafío pendiente')+'</div></div></div>').join('')}
-$('#new').onclick=start;$('#continue').onclick=()=>{try{save=JSON.parse(localStorage.getItem('cartelmon-save'));if(save)show('world');else start()}catch(e){start()}};
+$('#new').onclick=()=>{playMusic();start()};$('#continue').onclick=()=>{playMusic();try{save=JSON.parse(localStorage.getItem('cartelmon-save'));if(save)show('world');else start()}catch(e){start()}};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));
 $('#continue').style.display=localStorage.getItem('cartelmon-save')?'block':'none';
 })();
