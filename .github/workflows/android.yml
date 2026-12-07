@@ -44,7 +44,17 @@ jobs:
           download "Assets/Images/Logos/gm_logo_1024x1024.png" "$ASSETS/emblem.png"
           download "Assets/Images/Logos/gm_logo_1024x1024.png" "app/src/main/res/drawable-nodpi/cartelmon_icon.png"
           download "android/assets/music/guardosphere.ogg" "$ASSETS/menu-music.ogg"
-          download "android/assets/spritesheets/hero.png" "$ASSETS/hero.png"
+          download "Assets/Images/Sprites/hero/s_1.png" "$ASSETS/hero.png"
+          download "Assets/Images/Sprites/hero/n_1.png" "$ASSETS/hero-up.png"
+          download "Assets/Images/Sprites/hero/e_1.png" "$ASSETS/hero-right.png"
+          download "Assets/Images/Sprites/hero/w_1.png" "$ASSETS/hero-left.png"
+          download "Assets/Images/Sprites/person1m/s_1.png" "$ASSETS/father.png"
+          download "Assets/Images/Sprites/person1f/s_1.png" "$ASSETS/mother.png"
+          download "Assets/Images/UI/General/dpad_idle.png" "$ASSETS/dpad.png"
+          download "Assets/Images/UI/General/dpad_up.png" "$ASSETS/dpad-up.png"
+          download "Assets/Images/UI/General/dpad_down.png" "$ASSETS/dpad-down.png"
+          download "Assets/Images/UI/General/dpad_left.png" "$ASSETS/dpad-left.png"
+          download "Assets/Images/UI/General/dpad_right.png" "$ASSETS/dpad-right.png"
           download "android/assets/spritesheets/monsters.png" "$ASSETS/monsters.png"
           download "android/assets/fonts/PixelOperator.ttf" "$ASSETS/PixelOperator.ttf"
           download "android/assets/fonts/PixelOperator-Bold.ttf" "$ASSETS/PixelOperator-Bold.ttf"
@@ -67,6 +77,16 @@ jobs:
           test -s app/src/main/assets/guardian/emblem.png
           test -s app/src/main/assets/guardian/menu-music.ogg
           test -s app/src/main/assets/guardian/hero.png
+          test -s app/src/main/assets/guardian/hero-up.png
+          test -s app/src/main/assets/guardian/hero-left.png
+          test -s app/src/main/assets/guardian/hero-right.png
+          test -s app/src/main/assets/guardian/father.png
+          test -s app/src/main/assets/guardian/mother.png
+          test -s app/src/main/assets/guardian/dpad.png
+          test -s app/src/main/assets/guardian/dpad-up.png
+          test -s app/src/main/assets/guardian/dpad-down.png
+          test -s app/src/main/assets/guardian/dpad-left.png
+          test -s app/src/main/assets/guardian/dpad-right.png
           test -s app/src/main/assets/guardian/monsters.png
           test -s app/src/main/assets/guardian/PixelOperator.ttf
           test -s app/src/main/assets/guardian/PixelOperator-Bold.ttf
