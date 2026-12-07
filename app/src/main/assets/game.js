@@ -51,7 +51,7 @@ function startWorld(){
   // Casas y centro de investigación.
   rect(8,14,12,16,5);rect(14,14,18,16,5);rect(20,13,24,16,5);
   // Plaza de desafío, cercada con piedras.
-  rect(36,13,41,15,4);rect(36,22,41,24,4);rect(36,15,37,22,4);rect(40,15,41,22,4);
+  rect(36,13,41,15,4);rect(36,22,41,24,4);rect(36,15,37,22,4);rect(40,15,41,22,4);rect(36,18,37,19,1);
   rect(38,17,39,20,1);
   // Hierba alta en zonas concretas.
   rect(6,8,10,10,6);rect(16,6,21,7,6);rect(7,25,10,27,6);rect(25,25,27,28,6);rect(38,26,40,27,6);
@@ -121,6 +121,7 @@ function startWorld(){
   const buttons=document.querySelectorAll('[data-move]');
   buttons.forEach(b=>{const dir=b.dataset.move,down=e=>{e.preventDefault();state.keys[dir]=true;},up=e=>{e.preventDefault();state.keys[dir]=false;};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up);});
   state.cleanup=()=>{window.removeEventListener('keydown',keyDown);window.removeEventListener('keyup',keyUp);window.removeEventListener('resize',resize);};
+  const action=$('#world-action');if(action)action.addEventListener('click',talk);
   window.addEventListener('resize',resize);resize();requestAnimationFrame(step);
 }
 
@@ -224,7 +225,7 @@ function renderWorld(){
   content.innerHTML='<div class="world-heading"><b>VILLA METEORO · LAGUNA ESMERALDA</b><small>Habla con los personajes usando ENTER o el botón de acción</small></div>'+
     '<div class="world-viewport"><canvas id="world-canvas" aria-label="Mapa explorable de Cartel Mon"></canvas></div>'+
     '<div class="world-controls"><div class="dpad"><button data-move="ArrowUp" aria-label="Arriba">▲</button><div><button data-move="ArrowLeft" aria-label="Izquierda">◀</button><button data-move="ArrowDown" aria-label="Abajo">▼</button><button data-move="ArrowRight" aria-label="Derecha">▶</button></div></div>'+
-    '<div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
+    '<button id="world-action" class="world-action" type="button">HABLAR / ACCIÓN</button><div class="world-tip"><b>TOM</b><p>Muévete libremente, recorre los caminos y descubre lugares nuevos.</p><small>CHIPS: '+save.chips+' · METALS: '+save.metals+'/8</small></div></div>';
   startWorld();
 }
 function startBattle(type='wild'){
