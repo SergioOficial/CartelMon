@@ -12,12 +12,18 @@
 
 ## Características
 - Aventura individual en orientación horizontal.
+- Exploración libre de la Pradera del Meteorito con cámara que sigue a Tom.
+- Movimiento en cuatro direcciones con teclado o controles táctiles.
+- Caminos, agua, árboles, casas, NPC y encuentros salvajes en la hierba.
 - Captura de Crats mediante Chips.
 - Combates por turnos.
 - Equipo de hasta seis Crats.
 - Cratopedia y ocho Metals.
 - Guardado local con migración de datos entre versiones.
 - Comprobación online opcional de nuevas versiones; el juego sigue funcionando sin conexión.
+
+## Exploración
+La aventura comienza en un mapa pixel art explorable. Tom puede caminar en cuatro direcciones, recorrer senderos y acercarse a diferentes zonas; el escenario se desplaza con la cámara. En Android se incluye un pad táctil y en ordenador se puede usar las flechas o WASD. Los encuentros aparecen al caminar por la hierba alta.
 
 ## Dirección artística
 Cartel Mon utiliza una presentación RPG de **pixel art**, con ventanas de diálogo, marcos clásicos, fondos y spritesheets de Monstruos Guardianes. El emblema original de Guardianes aparece acompañado por el título CARTEL MON. Los Crats de la historia seguirán desarrollándose como criaturas propias.
@@ -33,7 +39,7 @@ La banda sonora de Guardianes se integra como música de fondo y continúa duran
 - El aviso de actualización consulta `cartelmon-version.json` en el repositorio Monstruos Guardianes.
 
 ## Plan de ocho actualizaciones
-El contenido se ampliará en ocho actualizaciones: nuevas zonas, Crats, personajes, historia, desafíos y Metals.
+La primera zona explorable es la Pradera del Meteorito. El contenido se ampliará con nuevas regiones, Crats, personajes, historia, desafíos y Metals.
 
 ## Compilar
 El workflow **Android APK** descarga los recursos, valida los archivos y compila `app:assembleDebug`. El APK se publica como artefacto de Actions y en un lanzamiento nuevo e inmutable por cada compilación; el botón del README siempre apunta al lanzamiento más reciente..
