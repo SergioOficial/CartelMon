@@ -1,0 +1,75 @@
+{
+  "events": [
+    {
+      "title": "Una actividad en tu comunidad",
+      "description": "En tu barrio organizan una jornada para mejorar un espacio que todos utilizan. Puedes aportar tu tiempo y conocer a otras personas.",
+      "choices": [
+        {
+          "label": "Participar",
+          "result": "Ayudaste en la actividad y compartiste un buen rato con los vecinos.",
+          "happy": 4,
+          "family": 3,
+          "energy": -3
+        },
+        {
+          "label": "No participar esta vez",
+          "result": "Decidiste descansar y dejar la actividad para otra ocasión.",
+          "energy": 2
+        }
+      ]
+    },
+    {
+      "title": "Una recomendación en la escuela",
+      "description": "Un profesor nota tu esfuerzo y te recomienda practicar una materia que se te da bien.",
+      "choices": [
+        {
+          "label": "Seguir el consejo",
+          "result": "Practicaste y ganaste confianza en tus capacidades.",
+          "smarts": 5,
+          "energy": -2
+        },
+        {
+          "label": "Tomarlo con calma",
+          "result": "Agradeciste el consejo y decidiste organizarte primero.",
+          "happy": 1
+        }
+      ]
+    },
+    {
+      "title": "Un familiar necesita compañía",
+      "description": "Una persona de tu familia está pasando por días difíciles y agradece que alguien le dedique un poco de tiempo.",
+      "choices": [
+        {
+          "label": "Acompañarle",
+          "result": "Tu compañía fortaleció el vínculo familiar.",
+          "family": 5,
+          "happy": 3,
+          "energy": -2
+        },
+        {
+          "label": "Llamarle más tarde",
+          "result": "Le hiciste saber que cuenta contigo y quedaste en hablar después.",
+          "family": 2
+        }
+      ]
+    },
+    {
+      "title": "Una pequeña oportunidad",
+      "description": "Alguien de tu entorno te propone aprender una tarea nueva que podría servirte en el futuro.",
+      "choices": [
+        {
+          "label": "Intentarlo",
+          "result": "Aprendiste algo útil y descubriste una nueva habilidad.",
+          "smarts": 4,
+          "happy": 2,
+          "energy": -3
+        },
+        {
+          "label": "Esperar otra ocasión",
+          "result": "Preferiste no asumir más compromisos por ahora.",
+          "energy": 2
+        }
+      ]
+    }
+  ]
+}
