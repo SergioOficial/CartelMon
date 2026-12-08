@@ -25,18 +25,18 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 - Estadísticas de salud, felicidad, inteligencia, apariencia y energía.
 - Escuela, trabajo, dinero en CUP, amistades y relaciones.
 - Registro cronológico de acontecimientos.
-- Guardado local automático.
+- Guardado automático doble: almacenamiento Android permanente y copia local del navegador.
 - Personajes pixel art en pantallas y acontecimientos.
 - Interfaz en español con identidad cubana.
 
 ## Descargar
 
-<badge color="success">Versión estable publicada: 2.2.0</badge>
+<badge color="success">Versión 2.3.0 · en publicación automática</badge>
 
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.1.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Descargar CubaLife APK v2.2.0">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.3.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.3.0">
   </a>
 </p>
 
@@ -61,6 +61,14 @@ El workflow Android APK compila la variante release con la clave permanente conf
 
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
+
+## Novedades de CubaLife 2.3.0
+
+- Identificador Android: `com.sergiodev.cubalife`.
+- Decisiones de acontecimientos con controles táctiles reforzados.
+- Guardado de todas las vidas en almacenamiento privado Android, además de la copia local.
+- Música ambiental en bucle con botón para activarla o silenciarla desde Ajustes.
+- Conserva el centro de parches y los paquetes de historias, anuncio de Duelistas de Cuba y música.
 
 ## Novedades de CubaLife 2.2.0
 
