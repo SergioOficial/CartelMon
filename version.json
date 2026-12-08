@@ -1,7 +1,7 @@
 {
-  "versionCode": 9,
-  "versionName": "2.2.0",
-  "message": "Centro de parches dentro del juego: descarga automática y aplicación de contenido sin reinstalar la APK.",
+  "versionCode": 10,
+  "versionName": "2.3.0",
+  "message": "Guardado nativo Android, decisiones de acontecimientos reparadas, música ambiental y parches 1–4.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
   "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
