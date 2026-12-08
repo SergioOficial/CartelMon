@@ -1,6 +1,7 @@
 {
-  "versionCode": 8,
-  "versionName": "2.1.0",
-  "message": "CubaLife 2.1.0: simulación más realista, economía anual, sucesos únicos y tiempo automático por vida activa.",
-  "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
+  "versionCode": 9,
+  "versionName": "2.2.0",
+  "message": "Centro de parches dentro del juego: descarga automática y aplicación de contenido sin reinstalar la APK.",
+  "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
+  "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
