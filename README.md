@@ -62,6 +62,8 @@ El workflow Android APK compila la variante release con la clave permanente conf
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
 
+La música ambiental se activa desde Ajustes después de tocar el botón; puedes silenciarla desde el mismo lugar.
+
 ## Novedades de CubaLife 2.3.0
 
 - Identificador Android: `com.sergiodev.cubalife`.
