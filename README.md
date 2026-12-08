@@ -30,9 +30,12 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Descargar
 
+<badge color="success">Versión estable publicada: 2.1.0</badge>
+
+
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v1.2.3-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v1.2.3">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.1.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Descargar CubaLife APK v2.1.0">
   </a>
 </p>
 
@@ -58,7 +61,7 @@ El workflow Android APK compila la variante release con la clave permanente conf
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
 
-## CubaLife 2.1.0
+## Novedades de CubaLife 2.1.0
 
 - Tiempo automático: un año cada 3 minutos únicamente mientras la vida seleccionada está abierta y la aplicación permanece visible.
 - Economía anual con gastos de necesidades, transporte, vivienda y familia.
