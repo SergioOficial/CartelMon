@@ -1,0 +1,54 @@
+{
+  "events": [
+    {
+      "title": "Un vecino necesita ayuda",
+      "description": "Un vecino te cuenta que está pasando por un momento complicado y necesita una mano con unas gestiones. No tienes mucho tiempo libre.",
+      "choices": [
+        {
+          "label": "Ayudarle",
+          "result": "Le dedicaste parte de tu tiempo y la relación con el vecindario mejoró.",
+          "happy": 3,
+          "family": 2,
+          "energy": -3
+        },
+        {
+          "label": "Explicarle que no puedes",
+          "result": "Le explicaste tu situación con respeto y seguiste con tus obligaciones."
+        }
+      ]
+    },
+    {
+      "title": "Una oportunidad de aprender",
+      "description": "En tu comunidad anuncian un pequeño taller gratuito para aprender una habilidad práctica. Puede servirte más adelante.",
+      "choices": [
+        {
+          "label": "Apuntarme",
+          "result": "Asististe al taller y aprendiste algo que podría abrirte puertas.",
+          "smarts": 4,
+          "energy": -2
+        },
+        {
+          "label": "Dejarlo para otra ocasión",
+          "result": "Decidiste dedicar ese tiempo a otros asuntos."
+        }
+      ]
+    },
+    {
+      "title": "Un gasto que no esperabas",
+      "description": "Algo de uso diario dejó de funcionar y necesitas resolverlo pronto. Repararlo ahora puede evitar un problema mayor.",
+      "choices": [
+        {
+          "label": "Resolverlo cuanto antes",
+          "result": "Pagaste una reparación y evitaste que el problema creciera.",
+          "money": -450,
+          "happy": 2
+        },
+        {
+          "label": "Aplazar la reparación",
+          "result": "Aplazaste el gasto, aunque tendrás que estar pendiente del problema.",
+          "happy": -2
+        }
+      ]
+    }
+  ]
+}
