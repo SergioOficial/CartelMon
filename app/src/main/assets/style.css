@@ -11,3 +11,5 @@
 .install-update{width:100%;margin-top:10px;background:#79d88a;color:#102016;font-weight:900}
 
 .patch-button{width:100%;margin-top:10px;background:#69c9a0;color:#10251c;font-weight:900}.patch-list{display:grid;gap:6px;margin-top:8px}.patch-item{padding:9px;background:#14281e;border:1px solid #5a795b;border-radius:8px;font-size:12px;color:#dcebd8}.patch-item b{color:#f1ce7d}.patch-item small{display:block;color:#a9c5a8;margin-top:3px}
+
+.patch-announcement{margin:8px 0 10px!important;color:#f4e7c7!important}.patch-download,.patch-repo{width:100%;margin-top:7px;background:#6bd49d;color:#10251c;font-weight:900}.patch-repo{background:#344f3b;color:#f1e5c8;border:1px solid #789477}
