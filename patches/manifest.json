@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "patches": [
     {
       "version": 1,
@@ -26,6 +26,12 @@
       "musicUrl": "https://opengameart.org/sites/default/files/overworld.mp3",
       "musicCredit": "IntelligentGene · Another Page Studio · Licencia CC0",
       "musicSource": "https://opengameart.org/content/overworld-bgm"
+    },
+    {
+      "version": 4,
+      "name": "Historias nuevas · Vida cotidiana",
+      "description": "Nuevos acontecimientos comunitarios, escolares y familiares para personajes desde los 6 años.",
+      "file": "patch-004.json"
     }
   ]
 }
