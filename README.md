@@ -57,3 +57,10 @@ El workflow Android APK compila la variante release con la clave permanente conf
 
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
+
+## CubaLife 2.1.0
+
+- Tiempo automático: un año cada 3 minutos únicamente mientras la vida seleccionada está abierta y la aplicación permanece visible.
+- Economía anual con gastos de necesidades, transporte, vivienda y familia.
+- Personalidades y condiciones familiares iniciales variables.
+- Acontecimientos positivos, adversos y situaciones sospechosas con consecuencias distintas.
