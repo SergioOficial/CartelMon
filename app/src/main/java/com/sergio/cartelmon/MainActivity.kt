@@ -28,6 +28,8 @@ class MainActivity : Activity() {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = true
+            // Permite consultar manifiestos JSON HTTPS desde los assets locales del WebView.
+            settings.allowUniversalAccessFromFileURLs = true
             settings.allowContentAccess = false
             addJavascriptInterface(AppBridge(), "Android")
             webViewClient = WebViewClient()
