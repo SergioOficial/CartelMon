@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "patches": [
     {
       "version": 1,
@@ -16,6 +16,16 @@
       "buttonLabel": "⬇ DESCARGAR DUELISTAS DE CUBA",
       "downloadUrl": "https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.1/Duelistas-de-Cuba.apk",
       "repoUrl": "https://github.com/SergioOficial/Duelistas-Cuba"
+    },
+    {
+      "version": 3,
+      "name": "Música ambiental · Overworld",
+      "description": "Añade música de fondo en bucle con control para silenciarla desde Ajustes. Pista CC0 de IntelligentGene / Another Page Studio.",
+      "file": "patch-003.json",
+      "musicTitle": "Overworld (BGM)",
+      "musicUrl": "https://opengameart.org/sites/default/files/overworld.mp3",
+      "musicCredit": "IntelligentGene · Another Page Studio · Licencia CC0",
+      "musicSource": "https://opengameart.org/content/overworld-bgm"
     }
   ]
 }
