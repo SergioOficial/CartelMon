@@ -31,7 +31,7 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Descargar
 
-<badge color="success">Versión en compilación: 2.2.0</badge>
+<badge color="success">Versión estable publicada: 2.2.0</badge>
 
 
 <p align="center">
