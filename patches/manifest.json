@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "patches": [
+    {
+      "version": 1,
+      "name": "Primer paquete de historias",
+      "description": "Acontecimientos cotidianos y oportunidades nuevas.",
+      "file": "patch-001.json"
+    }
+  ]
+}
