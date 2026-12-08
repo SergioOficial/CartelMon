@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "2.3.0",
-  "message": "Guardado nativo Android, decisiones de acontecimientos reparadas, música ambiental y parches 1–4.",
+  "versionCode": 11,
+  "versionName": "2.3.1",
+  "message": "Arreglo al crear vidas y música ambiental sin repetición automática.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
   "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
