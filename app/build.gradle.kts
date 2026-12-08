@@ -30,7 +30,7 @@ android {
     defaultConfig {
         applicationId = "com.sergio.cubalife"
         minSdk = 23
-        targetSdk = 28
+        targetSdk = 34
         versionCode = 7
         versionName = "1.2.3"
     }
