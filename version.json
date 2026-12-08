@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.2.3",
-  "message": "CubaLife 1.2.3: firma Android permanente para futuras actualizaciones.",
+  "versionCode": 8,
+  "versionName": "2.1.0",
+  "message": "CubaLife 2.1.0: simulación más realista, economía anual, sucesos únicos y tiempo automático por vida activa.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk"
 }
