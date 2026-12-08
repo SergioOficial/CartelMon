@@ -1,11 +1,21 @@
 {
-  "version": 1,
+  "version": 2,
   "patches": [
     {
       "version": 1,
       "name": "Primer paquete de historias",
       "description": "Acontecimientos cotidianos y oportunidades nuevas.",
       "file": "patch-001.json"
+    },
+    {
+      "version": 2,
+      "name": "Duelistas de Cuba · Anuncio y descarga",
+      "description": "Conoce el juego de cartas y descarga su APK directamente desde GitHub.",
+      "file": "patch-002.json",
+      "announcement": "¡Duelistas de Cuba ya tiene una beta para Android! Entra al repositorio, revisa sus novedades y descarga la APK desde GitHub.",
+      "buttonLabel": "⬇ DESCARGAR DUELISTAS DE CUBA",
+      "downloadUrl": "https://github.com/SergioOficial/Duelistas-Cuba/releases/download/v0.1.0-beta.1/Duelistas-de-Cuba.apk",
+      "repoUrl": "https://github.com/SergioOficial/Duelistas-Cuba"
     }
   ]
 }
