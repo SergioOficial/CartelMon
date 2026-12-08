@@ -15,7 +15,8 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 - Varias vidas guardadas por separado y selección de la historia que quieres continuar.
 - Creación de personaje con nombre, sexo, ciudad de nacimiento y dificultad.
 - Catálogo de más de 1.000 trabajos y especialidades, mostrado por páginas.
-- Ajustes del jugador, créditos y botón de descarga de actualizaciones desde la aplicación.
+- Centro de parches dentro del juego: busca y descarga automáticamente paquetes de contenido, y los aplica sin reinstalar la APK.
+- Actualización de la aplicación separada para cambios que requieren una nueva APK.
 - Pantalla de presentación «SERGIO DEV» en SVG con efecto neón.
 
 ## Características de simulación
@@ -30,12 +31,12 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Descargar
 
-<badge color="success">Versión estable publicada: 2.1.0</badge>
+<badge color="success">Versión en compilación: 2.2.0</badge>
 
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.1.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Descargar CubaLife APK v2.1.0">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.1.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar Descargar CubaLife APK v2.2.0">
   </a>
 </p>
 
@@ -61,7 +62,14 @@ El workflow Android APK compila la variante release con la clave permanente conf
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
 
-## Novedades de CubaLife 2.1.0
+## Novedades de CubaLife 2.2.0
+
+- Nuevo centro de parches descargables dentro del juego.
+- Descarga automática al abrir CubaLife y botón manual en Ajustes.
+- Los parches de contenido se guardan en el teléfono y se aplican sin instalar otra APK.
+- Las actualizaciones del código nativo siguen requiriendo descargar e instalar una APK mediante Android.
+
+## Novedades anteriores de CubaLife 2.1.0
 
 - Tiempo automático: un año cada 3 minutos únicamente mientras la vida seleccionada está abierta y la aplicación permanece visible.
 - Economía anual con gastos de necesidades, transporte, vivienda y familia.
