@@ -9,7 +9,7 @@ val signingKeyAlias = System.getenv("CUBALIFE_KEY_ALIAS") ?: ""
 val signingKeyPassword = System.getenv("CUBALIFE_KEY_PASSWORD") ?: ""
 
 android {
-    namespace = "com.sergio.cartelmon"
+    namespace = "com.sergiodev.cubalife"
     compileSdk = 35
 
     compileOptions {
@@ -28,11 +28,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.sergio.cubalife"
+        applicationId = "com.sergiodev.cubalife"
         minSdk = 23
         targetSdk = 34
-        versionCode = 7
-        versionName = "1.2.3"
+        versionCode = 10
+        versionName = "2.3.0"
     }
 
     buildTypes {
