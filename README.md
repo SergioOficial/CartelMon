@@ -37,12 +37,12 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Descargar
 
-<badge color="success">Versión 2.5.0 · nueva actualización</badge>
+<badge color="success">Versión 2.6.0 · nueva actualización</badge>
 
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.5.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.4.0">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.6.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.4.0">
   </a>
 </p>
 
@@ -68,9 +68,13 @@ El workflow Android APK compila la variante release con la clave permanente conf
 ## Créditos
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
 
-La música ambiental se activa desde Ajustes después de tocar el botón; puedes silenciarla desde el mismo lugar.
+La música ambiental original comienza al primer toque del jugador (por las restricciones de audio de Android) y puede silenciarse desde Ajustes.
 
-## Novedades de CubaLife 2.5.0
+## Novedades de CubaLife 2.6.0
+
+- Música original de jazz caribeño iniciada automáticamente al primer toque, con volumen ambiental ligeramente aumentado.
+- Eliminado el botón de música de los paquetes de parches; la banda sonora pertenece al juego.
+- Nuevo paquete descargable con 40 acontecimientos cubanos y selección sin repetición hasta recorrer todo el conjunto.
 
 - Ritmo de vida más pausado: cinco minutos por año en automático y límite global para no saltar años de varias vidas en segundos.
 - Acontecimientos espontáneos durante la partida, sin depender únicamente del botón de pasar año.
