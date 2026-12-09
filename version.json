@@ -1,7 +1,7 @@
 {
-  "versionCode": 14,
-  "versionName": "2.5.0",
-  "message": "CubaLife 2.5.0: ritmo de vida realista, amistades, relaciones, acontecimientos espontáneos, logros exigentes y música ambiental sin conexión.",
+  "versionCode": 15,
+  "versionName": "2.6.0",
+  "message": "CubaLife 2.6.0: más historias cubanas sin repetir hasta agotar el conjunto, música automática con volumen mejorado y música de parche eliminada.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
   "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
