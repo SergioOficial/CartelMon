@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "patches": [
     {
       "version": 1,
@@ -32,6 +32,12 @@
       "name": "Historias nuevas · Vida cotidiana",
       "description": "Nuevos acontecimientos comunitarios, escolares y familiares para personajes desde los 6 años.",
       "file": "patch-004.json"
+    },
+    {
+      "version": 5,
+      "name": "Historias nuevas · Decisiones y consecuencias",
+      "description": "20 acontecimientos inéditos de escuela, trabajo, familia, economía y comunidad.",
+      "file": "patch-005.json"
     }
   ]
 }
