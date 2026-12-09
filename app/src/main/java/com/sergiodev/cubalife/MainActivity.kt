@@ -39,6 +39,29 @@ class MainActivity : Activity() {
         gameView.loadUrl("file:///android_asset/index.html")
     }
 
+    override fun onPause() {
+        if (::gameView.isInitialized) {
+            gameView.evaluateJavascript("window.cubaLifePauseAudio && window.cubaLifePauseAudio()", null)
+            gameView.onPause()
+        }
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::gameView.isInitialized) gameView.onResume()
+    }
+
+    override fun onDestroy() {
+        if (::gameView.isInitialized) {
+            gameView.evaluateJavascript("window.cubaLifePauseAudio && window.cubaLifePauseAudio()", null)
+            gameView.stopLoading()
+            gameView.loadUrl("about:blank")
+            gameView.destroy()
+        }
+        super.onDestroy()
+    }
+
     inner class AppBridge {
         @JavascriptInterface
         fun loadGameData(): String = gamePrefs.getString("lives_json", "") ?: ""
