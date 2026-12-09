@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "patches": [
     {
       "version": 1,
@@ -19,13 +19,9 @@
     },
     {
       "version": 3,
-      "name": "Música ambiental · Overworld",
-      "description": "Añade música de fondo en bucle con control para silenciarla desde Ajustes. Pista CC0 de IntelligentGene / Another Page Studio.",
-      "file": "patch-003.json",
-      "musicTitle": "Overworld (BGM)",
-      "musicUrl": "https://opengameart.org/sites/default/files/overworld.mp3",
-      "musicCredit": "IntelligentGene · Another Page Studio · Licencia CC0",
-      "musicSource": "https://opengameart.org/content/overworld-bgm"
+      "name": "Música ambiental integrada",
+      "description": "La música original de CubaLife ahora se reproduce automáticamente; ya no se muestra un botón musical de parche.",
+      "file": "patch-003.json"
     },
     {
       "version": 4,
@@ -38,6 +34,12 @@
       "name": "Historias nuevas · Decisiones y consecuencias",
       "description": "20 acontecimientos inéditos de escuela, trabajo, familia, economía y comunidad.",
       "file": "patch-005.json"
+    },
+    {
+      "version": 6,
+      "name": "Historias cubanas · Mundo vivo",
+      "description": "40 acontecimientos nuevos de barrio, familia, escuela, trabajo, transporte, amistades y vida cotidiana. No se repiten hasta recorrer el conjunto.",
+      "file": "patch-006.json"
     }
   ]
 }
