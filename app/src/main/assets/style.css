@@ -25,3 +25,5 @@
 @media(max-width:370px){.bottom-nav{gap:2px;padding-left:4px;padding-right:4px}.nav-item{font-size:9px}.nav-item span{font-size:15px}.nav-add{width:43px;height:43px;min-height:43px;font-size:27px}}
 
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.friends-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.friend-chip{display:inline-flex;align-items:center;padding:7px 10px;border-radius:20px;background:#355844;border:1px solid #789477;color:#f4e8cb;font-size:12px}.music-note{display:block;margin-top:8px;color:#b8c9b8;font-size:11px;line-height:1.4}
