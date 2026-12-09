@@ -1,4 +1,4 @@
-name: CubaLife Android APK
+name: CubaLife Android APK · 2.6.1
 on:
   push:
     branches: [main]
