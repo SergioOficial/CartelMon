@@ -1,7 +1,7 @@
 {
-  "versionCode": 12,
-  "versionName": "2.4.0",
-  "message": "CubaLife 2.4.0: logros, preguntas únicas, juicios, prisión y legado.",
+  "versionCode": 13,
+  "versionName": "2.4.1",
+  "message": "CubaLife 2.4.1: corrección de respuesta de botones en Android.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
   "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
