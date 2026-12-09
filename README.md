@@ -21,7 +21,11 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Características de simulación
 - Simulación de vida por edades y etapas.
-- Acontecimientos aleatorios y decisiones.
+- Acontecimientos y preguntas con registro persistente para evitar repetir situaciones ya vistas.
+- Sistema de 12 000 logros progresivos con medallas en la parte superior de la historia.
+- Delitos, investigaciones, juicios, testimonios, abogados y condenas de hasta 20 años.
+- Vida en prisión con actividades y posibilidad de fuga del 24 %.
+- Esperanza de vida variable, accidentes por decisiones peligrosas y continuación del legado con un hijo.
 - Estadísticas de salud, felicidad, inteligencia, apariencia y energía.
 - Escuela, trabajo, dinero en CUP, amistades y relaciones.
 - Registro cronológico de acontecimientos.
@@ -31,12 +35,12 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Descargar
 
-<badge color="success">Versión 2.3.1 · en publicación automática</badge>
+<badge color="success">Versión 2.4.0 · nueva actualización</badge>
 
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.3.1-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.3.1">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.4.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.4.0">
   </a>
 </p>
 
@@ -63,6 +67,16 @@ El workflow Android APK compila la variante release con la clave permanente conf
 Se conservan las atribuciones y licencias de los recursos pixel art y tipografías reutilizados de Guardianes. CubaLife es un proyecto independiente y no está afiliado a BitLife.
 
 La música ambiental se activa desde Ajustes después de tocar el botón; puedes silenciarla desde el mismo lugar.
+
+## Novedades de CubaLife 2.4.0
+
+- Sistema de 12 000 logros progresivos y circuito visual de medallas.
+- Preguntas y situaciones registradas para que no se repitan entre vidas en el mismo dispositivo.
+- Eventos escolares, laborales, familiares y comunitarios ampliados con 20 acontecimientos nuevos descargables.
+- Sistema judicial con investigaciones, testimonios, abogados, absoluciones y condenas de 1 a 20 años.
+- Prisión con actividades, reducción de condena y una probabilidad de fuga del 24 %.
+- Esperanza de vida variable entre 70 y 92 años como referencia, con posibilidad de superar esa edad y riesgos de muerte por decisiones peligrosas.
+- Continuación de la historia familiar mediante uno de los hijos.
 
 ## Novedades de CubaLife 2.3.1
 
