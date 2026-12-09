@@ -1,0 +1,355 @@
+{
+  "events": [
+    {
+      "title": "Una beca que exige esfuerzo",
+      "description": "Una institución anuncia una beca para jóvenes con buen rendimiento. Debes decidir si reorganizas tu tiempo para prepararte.",
+      "choices": [
+        {
+          "label": "Prepararme para la convocatoria",
+          "result": "Aumentaste tus conocimientos y tu disciplina.",
+          "smarts": 5,
+          "energy": -4
+        },
+        {
+          "label": "No presentarme",
+          "result": "Decidiste concentrarte en tus obligaciones actuales.",
+          "happy": 1
+        }
+      ]
+    },
+    {
+      "title": "Un compañero recibe una acusación",
+      "description": "Un compañero de estudios es acusado de algo que asegura no haber hecho. Te pide que cuentes lo que viste.",
+      "choices": [
+        {
+          "label": "Contar lo que sé",
+          "result": "Tu testimonio ayudó a aclarar la situación.",
+          "smarts": 2,
+          "family": 1
+        },
+        {
+          "label": "No involucrarme",
+          "result": "Preferiste no participar en el conflicto.",
+          "happy": -1
+        }
+      ]
+    },
+    {
+      "title": "Una oportunidad de prácticas",
+      "description": "Un centro de trabajo ofrece prácticas para personas que desean aprender un oficio.",
+      "choices": [
+        {
+          "label": "Aceptar las prácticas",
+          "result": "Aprendiste tareas útiles y ganaste experiencia.",
+          "smarts": 4,
+          "energy": -3
+        },
+        {
+          "label": "Rechazar la oferta",
+          "result": "Decidiste esperar una oportunidad más conveniente.",
+          "happy": 1
+        }
+      ]
+    },
+    {
+      "title": "Un gasto médico inesperado",
+      "description": "Un familiar necesita una consulta y algunos medicamentos que no estaban previstos en el presupuesto.",
+      "choices": [
+        {
+          "label": "Ayudar con los gastos",
+          "result": "Aportaste dinero y acompañaste a tu familiar.",
+          "money": -900,
+          "family": 5,
+          "happy": 2
+        },
+        {
+          "label": "Buscar otra solución",
+          "result": "Organizaste una alternativa para ayudar sin gastar tanto.",
+          "smarts": 2,
+          "family": 2
+        }
+      ]
+    },
+    {
+      "title": "Una discusión en el trabajo",
+      "description": "Un compañero interpreta mal una decisión tuya y la tensión aumenta delante del resto del equipo.",
+      "choices": [
+        {
+          "label": "Hablar con calma",
+          "result": "Aclaraste el malentendido sin empeorar el ambiente.",
+          "happy": 2,
+          "smarts": 2
+        },
+        {
+          "label": "Responder con enfado",
+          "result": "La discusión afectó la convivencia laboral.",
+          "happy": -5,
+          "energy": -3
+        }
+      ]
+    },
+    {
+      "title": "Una actividad cultural",
+      "description": "En tu municipio organizan una actividad cultural abierta a la comunidad.",
+      "choices": [
+        {
+          "label": "Participar",
+          "result": "Conociste personas y disfrutaste la actividad.",
+          "happy": 5,
+          "family": 2,
+          "energy": -2
+        },
+        {
+          "label": "Quedarme en casa",
+          "result": "Aprovechaste el tiempo para descansar.",
+          "energy": 4
+        }
+      ]
+    },
+    {
+      "title": "Un examen decisivo",
+      "description": "Una evaluación importante puede influir en tus opciones de continuar estudiando.",
+      "choices": [
+        {
+          "label": "Estudiar con anticipación",
+          "result": "Llegaste mejor preparado y aprendiste más.",
+          "smarts": 5,
+          "energy": -4
+        },
+        {
+          "label": "Improvisar",
+          "result": "No te sentiste preparado durante la evaluación.",
+          "smarts": -2,
+          "happy": -3
+        }
+      ]
+    },
+    {
+      "title": "Una oferta de empleo lejos de casa",
+      "description": "Te ofrecen un empleo con mejor salario, pero el traslado diario sería largo y costoso.",
+      "choices": [
+        {
+          "label": "Aceptar el empleo",
+          "result": "Conseguiste mejores ingresos, aunque aumentó el cansancio.",
+          "money": 1200,
+          "energy": -5
+        },
+        {
+          "label": "Rechazarlo",
+          "result": "Preferiste conservar tu rutina actual.",
+          "happy": 1
+        }
+      ]
+    },
+    {
+      "title": "Un vecino pierde sus documentos",
+      "description": "Un vecino necesita ayuda para localizar documentos importantes antes de realizar un trámite.",
+      "choices": [
+        {
+          "label": "Ayudarle a resolverlo",
+          "result": "La gestión salió bien y fortaleciste la relación vecinal.",
+          "family": 3,
+          "smarts": 1
+        },
+        {
+          "label": "No puedo ayudar ahora",
+          "result": "Explicaste que no tenías tiempo disponible.",
+          "energy": 1
+        }
+      ]
+    },
+    {
+      "title": "Una reparación urgente en casa",
+      "description": "Una avería amenaza con empeorar si no se repara pronto.",
+      "choices": [
+        {
+          "label": "Pagar la reparación",
+          "result": "Solucionaste el problema antes de que creciera.",
+          "money": -1300,
+          "happy": 2
+        },
+        {
+          "label": "Intentar repararlo sin ayuda",
+          "result": "Ahorraste dinero, aunque perdiste tiempo y energía.",
+          "energy": -5,
+          "smarts": 2
+        }
+      ]
+    },
+    {
+      "title": "Una invitación a viajar",
+      "description": "Una persona cercana te invita a visitar otra provincia durante unos días.",
+      "choices": [
+        {
+          "label": "Organizar el viaje",
+          "result": "El viaje te permitió conocer nuevos lugares.",
+          "money": -800,
+          "happy": 6
+        },
+        {
+          "label": "Aplazarlo",
+          "result": "Decidiste ahorrar para otra ocasión.",
+          "money": 250
+        }
+      ]
+    },
+    {
+      "title": "Un proyecto escolar en equipo",
+      "description": "Tu grupo debe presentar un proyecto y no todos están cumpliendo con su parte.",
+      "choices": [
+        {
+          "label": "Organizar el trabajo",
+          "result": "El grupo logró completar el proyecto a tiempo.",
+          "smarts": 4,
+          "family": 2,
+          "energy": -3
+        },
+        {
+          "label": "Hacer solo mi parte",
+          "result": "Cumpliste tu responsabilidad, pero el resultado fue irregular.",
+          "smarts": 1,
+          "happy": -2
+        }
+      ]
+    },
+    {
+      "title": "Una oportunidad de ascenso",
+      "description": "Tu responsable reconoce tu constancia y te propone asumir nuevas tareas.",
+      "choices": [
+        {
+          "label": "Aceptar más responsabilidad",
+          "result": "Ganaste experiencia y aumentaron tus obligaciones.",
+          "money": 900,
+          "smarts": 3,
+          "energy": -4
+        },
+        {
+          "label": "Pedir tiempo para pensarlo",
+          "result": "Solicitaste conocer mejor las condiciones.",
+          "smarts": 2
+        }
+      ]
+    },
+    {
+      "title": "Un amigo te pide dinero",
+      "description": "Un amigo atraviesa dificultades y te pide un préstamo. No sabes cuándo podrá devolvértelo.",
+      "choices": [
+        {
+          "label": "Prestar una cantidad pequeña",
+          "result": "Le ayudaste sin comprometer todos tus ahorros.",
+          "money": -500,
+          "family": 2
+        },
+        {
+          "label": "Explicar que no puedes",
+          "result": "Fuiste sincero sobre tu situación económica.",
+          "happy": -1
+        }
+      ]
+    },
+    {
+      "title": "Una actividad deportiva local",
+      "description": "Un equipo de tu comunidad busca participantes para una competición.",
+      "choices": [
+        {
+          "label": "Entrenar y participar",
+          "result": "Mejoraste tu condición física y disfrutaste el reto.",
+          "health": 5,
+          "energy": -4
+        },
+        {
+          "label": "Animar desde fuera",
+          "result": "Acompañaste al equipo y compartiste el momento.",
+          "happy": 3,
+          "family": 1
+        }
+      ]
+    },
+    {
+      "title": "Una propuesta de negocio confusa",
+      "description": "Una persona ofrece invertir tus ahorros en un negocio, pero evita mostrar cuentas claras.",
+      "choices": [
+        {
+          "label": "Pedir documentos y asesorarme",
+          "result": "Detectaste riesgos y evitaste comprometer tu dinero.",
+          "smarts": 4
+        },
+        {
+          "label": "Entregar parte de mis ahorros",
+          "result": "La inversión salió mal y perdiste una parte del dinero.",
+          "money": -1800,
+          "happy": -5
+        }
+      ]
+    },
+    {
+      "title": "Un familiar quiere reconciliarse",
+      "description": "Después de un desacuerdo largo, un familiar te propone hablar y resolver las diferencias.",
+      "choices": [
+        {
+          "label": "Escuchar y conversar",
+          "result": "La relación comenzó a mejorar.",
+          "family": 7,
+          "happy": 3
+        },
+        {
+          "label": "Mantener distancia",
+          "result": "Aún no te sentías preparado para reconciliarte.",
+          "family": -1
+        }
+      ]
+    },
+    {
+      "title": "Una oportunidad de voluntariado",
+      "description": "Una organización comunitaria necesita ayuda para una actividad de apoyo a personas mayores.",
+      "choices": [
+        {
+          "label": "Colaborar",
+          "result": "Tu participación fue útil y conociste nuevas personas.",
+          "family": 4,
+          "happy": 4,
+          "energy": -3
+        },
+        {
+          "label": "No participar",
+          "result": "Decidiste dedicar ese tiempo a tus propios asuntos.",
+          "energy": 2
+        }
+      ]
+    },
+    {
+      "title": "Un error en un trámite",
+      "description": "Descubres que un dato incorrecto puede retrasar un trámite importante.",
+      "choices": [
+        {
+          "label": "Corregirlo cuanto antes",
+          "result": "Solucionaste el error y evitaste más demoras.",
+          "smarts": 2,
+          "energy": -2
+        },
+        {
+          "label": "Dejarlo para después",
+          "result": "El trámite quedó pendiente y tendrás que retomarlo.",
+          "happy": -2
+        }
+      ]
+    },
+    {
+      "title": "Una entrevista importante",
+      "description": "Te llaman para una entrevista que puede abrirte una nueva etapa profesional.",
+      "choices": [
+        {
+          "label": "Prepararme bien",
+          "result": "Llegaste con confianza y respondiste con claridad.",
+          "smarts": 3,
+          "happy": 3
+        },
+        {
+          "label": "Ir sin prepararme",
+          "result": "La entrevista no salió como esperabas.",
+          "happy": -3
+        }
+      ]
+    }
+  ]
+}
