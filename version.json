@@ -1,7 +1,7 @@
 {
-  "versionCode": 13,
-  "versionName": "2.4.1",
-  "message": "CubaLife 2.4.1: corrección de respuesta de botones en Android.",
+  "versionCode": 14,
+  "versionName": "2.5.0",
+  "message": "CubaLife 2.5.0: ritmo de vida realista, amistades, relaciones, acontecimientos espontáneos, logros exigentes y música ambiental sin conexión.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
   "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
