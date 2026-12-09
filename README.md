@@ -22,12 +22,14 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 ## Características de simulación
 - Simulación de vida por edades y etapas.
 - Acontecimientos y preguntas con registro persistente para evitar repetir situaciones ya vistas.
-- Sistema de 12 000 logros progresivos con medallas en la parte superior de la historia.
+- 60 logros exigentes con metas por etapas: años vividos, estudios, ahorros, amistades, relaciones y trayectoria.
 - Delitos, investigaciones, juicios, testimonios, abogados y condenas de hasta 20 años.
 - Vida en prisión con actividades y posibilidad de fuga del 24 %.
 - Esperanza de vida variable, accidentes por decisiones peligrosas y continuación del legado con un hijo.
 - Estadísticas de salud, felicidad, inteligencia, apariencia y energía.
-- Escuela, trabajo, dinero en CUP, amistades y relaciones.
+- Escuela, trabajo, dinero en CUP, amistades con nombres variados y relaciones que evolucionan con el tiempo.
+- Acontecimientos espontáneos durante la partida, sin depender únicamente del botón de pasar año.
+- Música ambiental original de jazz caribeño suave, generada dentro del juego y sin conexión.
 - Registro cronológico de acontecimientos.
 - Guardado automático doble: almacenamiento Android permanente y copia local del navegador.
 - Personajes pixel art en pantallas y acontecimientos.
@@ -35,12 +37,12 @@ CubaLife es un simulador de vida para Android. Comienzas desde el nacimiento y c
 
 ## Descargar
 
-<badge color="success">Versión 2.4.0 · nueva actualización</badge>
+<badge color="success">Versión 2.5.0 · nueva actualización</badge>
 
 
 <p align="center">
   <a href="https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk">
-    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.4.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.4.0">
+    <img src="https://img.shields.io/badge/⬇%20DESCARGAR%20CUBALIFE-APK%20v2.5.0-238636?style=for-the-badge&logo=android&logoColor=white" alt="Descargar CubaLife APK v2.4.0">
   </a>
 </p>
 
@@ -68,9 +70,13 @@ Se conservan las atribuciones y licencias de los recursos pixel art y tipografí
 
 La música ambiental se activa desde Ajustes después de tocar el botón; puedes silenciarla desde el mismo lugar.
 
-## Novedades de CubaLife 2.4.0
+## Novedades de CubaLife 2.5.0
 
-- Sistema de 12 000 logros progresivos y circuito visual de medallas.
+- Ritmo de vida más pausado: cinco minutos por año en automático y límite global para no saltar años de varias vidas en segundos.
+- Acontecimientos espontáneos durante la partida, sin depender únicamente del botón de pasar año.
+- Amistades con nombres variados, confianza progresiva y relaciones/noviazgos que se desarrollan con el tiempo.
+- 60 logros progresivos que requieren constancia: años vividos, formación, ahorros, amistades, relaciones y trabajo.
+- Música ambiental original de jazz caribeño suave, generada dentro del juego y sin conexión.
 - Preguntas y situaciones registradas para que no se repitan entre vidas en el mismo dispositivo.
 - Eventos escolares, laborales, familiares y comunitarios ampliados con 20 acontecimientos nuevos descargables.
 - Sistema judicial con investigaciones, testimonios, abogados, absoluciones y condenas de 1 a 20 años.
@@ -95,7 +101,7 @@ La música ambiental se activa desde Ajustes después de tocar el botón; puedes
 
 ## Novedades anteriores de CubaLife 2.1.0
 
-- Tiempo automático: un año cada 3 minutos únicamente mientras la vida seleccionada está abierta y la aplicación permanece visible.
+- Ritmo de vida más pausado: cinco minutos por año en automático y límite global para no saltar años de varias vidas en segundos.
 - Economía anual con gastos de necesidades, transporte, vivienda y familia.
 - Personalidades y condiciones familiares iniciales variables.
 - Acontecimientos positivos, adversos y situaciones sospechosas con consecuencias distintas.
