@@ -1,0 +1,767 @@
+{
+  "events": [
+    {
+      "id": "cu-01",
+      "title": "La cola de la bodega",
+      "description": "En la bodega del barrio anuncian que llegó un producto que hacía falta. Hay bastante gente esperando.",
+      "choices": [
+        {
+          "label": "Ponerte en la cola y esperar",
+          "result": "Organizaste la compra y resolviste una necesidad de casa.",
+          "money": -120,
+          "family": 2
+        },
+        {
+          "label": "Comprar solo si queda tiempo",
+          "result": "Preferiste no perder toda la mañana esperando.",
+          "energy": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-02",
+      "title": "Un vecino necesita ayuda",
+      "description": "Un vecino mayor tiene dificultades para cargar unas bolsas hasta su casa.",
+      "choices": [
+        {
+          "label": "Ayudarlo",
+          "result": "Le echaste una mano y conversaste un rato.",
+          "family": 4,
+          "happy": 2,
+          "energy": -2
+        },
+        {
+          "label": "Saludar y continuar",
+          "result": "No podías detenerte y seguiste con tus asuntos.",
+          "energy": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-03",
+      "title": "Se fue la corriente",
+      "description": "Un apagón interrumpe tus planes justo cuando ibas a terminar algo importante.",
+      "choices": [
+        {
+          "label": "Adaptar los planes y seguir",
+          "result": "Buscaste otra manera de resolver lo pendiente.",
+          "smarts": 2,
+          "energy": -2
+        },
+        {
+          "label": "Descansar hasta que regrese",
+          "result": "Aprovechaste el tiempo para descansar.",
+          "energy": 4
+        }
+      ]
+    },
+    {
+      "id": "cu-04",
+      "title": "Una guagua llena",
+      "description": "La parada está abarrotada y la guagua llega con poco espacio.",
+      "choices": [
+        {
+          "label": "Esperar la siguiente",
+          "result": "Esperaste otra opción y llegaste más tarde.",
+          "energy": 1,
+          "happy": -1
+        },
+        {
+          "label": "Intentar subir con cuidado",
+          "result": "Lograste subir, aunque el viaje fue incómodo.",
+          "energy": -3,
+          "happy": -1
+        }
+      ]
+    },
+    {
+      "id": "cu-05",
+      "title": "Invitación a una fiesta de barrio",
+      "description": "Un amigo te invita a una fiesta donde estarán varias personas conocidas.",
+      "choices": [
+        {
+          "label": "Ir un rato",
+          "result": "Compartiste música y conversación con el grupo.",
+          "happy": 5,
+          "family": 2,
+          "energy": -2
+        },
+        {
+          "label": "Quedarme en casa",
+          "result": "Preferiste una noche tranquila.",
+          "energy": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-06",
+      "title": "Un malentendido entre amigos",
+      "description": "Dos amistades tuyas discuten y cada una te cuenta una versión diferente.",
+      "choices": [
+        {
+          "label": "Escuchar a ambos",
+          "result": "Ayudaste a aclarar parte del malentendido.",
+          "smarts": 2,
+          "family": 3
+        },
+        {
+          "label": "No tomar partido",
+          "result": "Dejaste que resolvieran el problema entre ellos.",
+          "happy": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-07",
+      "title": "Una llamada de la familia",
+      "description": "Un familiar que vive en otra provincia te llama para saber cómo estás.",
+      "choices": [
+        {
+          "label": "Hablar con calma",
+          "result": "La conversación les hizo bien a los dos.",
+          "family": 4,
+          "happy": 2
+        },
+        {
+          "label": "Decir que llamarás después",
+          "result": "Acordaste hablar cuando tuvieras más tiempo.",
+          "family": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-08",
+      "title": "Un cumpleaños inesperado",
+      "description": "Tus amistades organizan una pequeña celebración y te invitan a colaborar.",
+      "choices": [
+        {
+          "label": "Ayudar a organizar",
+          "result": "La preparación salió bien y todos disfrutaron.",
+          "money": -250,
+          "family": 4,
+          "happy": 3
+        },
+        {
+          "label": "Asistir solamente",
+          "result": "Fuiste a celebrar y compartir con el grupo.",
+          "happy": 4
+        }
+      ]
+    },
+    {
+      "id": "cu-09",
+      "title": "Una oportunidad de estudiar",
+      "description": "En tu municipio anuncian un curso gratuito para aprender una habilidad nueva.",
+      "choices": [
+        {
+          "label": "Inscribirme",
+          "result": "Comenzaste a aprender algo que puede ayudarte más adelante.",
+          "smarts": 5,
+          "energy": -2
+        },
+        {
+          "label": "Esperar a otra convocatoria",
+          "result": "Decidiste revisar primero tus horarios.",
+          "smarts": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-10",
+      "title": "Una nota que no esperabas",
+      "description": "Recibes una calificación más baja de lo que habías imaginado.",
+      "choices": [
+        {
+          "label": "Revisar los errores",
+          "result": "Descubriste qué debías mejorar para la próxima evaluación.",
+          "smarts": 3,
+          "energy": -1
+        },
+        {
+          "label": "Dejarlo pasar",
+          "result": "Intentaste no darle demasiadas vueltas.",
+          "happy": -2
+        }
+      ]
+    },
+    {
+      "id": "cu-11",
+      "title": "Un compañero nuevo",
+      "description": "Llega una persona nueva a tu aula o centro de trabajo y todavía no conoce a nadie.",
+      "choices": [
+        {
+          "label": "Presentarme",
+          "result": "Iniciaste una conversación y quizá nació una amistad.",
+          "family": 2,
+          "happy": 2
+        },
+        {
+          "label": "Esperar a que se acerque",
+          "result": "Seguiste con tu rutina sin conocerlo todavía.",
+          "energy": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-12",
+      "title": "Una reparación en casa",
+      "description": "Una llave de agua comienza a gotear y alguien de la casa propone arreglarla.",
+      "choices": [
+        {
+          "label": "Buscar cómo repararla",
+          "result": "Aprendiste algo práctico y resolviste la avería.",
+          "smarts": 3,
+          "energy": -2
+        },
+        {
+          "label": "Llamar a alguien con experiencia",
+          "result": "Pagaste por una reparación más segura.",
+          "money": -450,
+          "happy": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-13",
+      "title": "El techo necesita atención",
+      "description": "Después de varios días de lluvia aparece una filtración pequeña en la vivienda.",
+      "choices": [
+        {
+          "label": "Repararla cuanto antes",
+          "result": "Evitaste que el problema se hiciera mayor.",
+          "money": -700,
+          "smarts": 2
+        },
+        {
+          "label": "Proteger la zona y ahorrar",
+          "result": "Controlaste el daño mientras reunías recursos.",
+          "money": -120,
+          "happy": -1
+        }
+      ]
+    },
+    {
+      "id": "cu-14",
+      "title": "Una compra que salió mal",
+      "description": "Un producto que compraste dejó de funcionar poco después de llevarlo a casa.",
+      "choices": [
+        {
+          "label": "Reclamar con respeto",
+          "result": "Explicaste el problema y buscaste una solución justa.",
+          "happy": 1,
+          "smarts": 2
+        },
+        {
+          "label": "Intentar resolverlo por tu cuenta",
+          "result": "Encontraste una forma provisional de usarlo.",
+          "smarts": 2,
+          "energy": -2
+        }
+      ]
+    },
+    {
+      "id": "cu-15",
+      "title": "Un dinero que aparece",
+      "description": "Encuentras dinero en un lugar público y no ves a quién pertenece.",
+      "choices": [
+        {
+          "label": "Preguntar si alguien lo perdió",
+          "result": "Intentaste localizar a la persona propietaria.",
+          "family": 2,
+          "smarts": 2
+        },
+        {
+          "label": "Entregarlo en un lugar responsable",
+          "result": "Dejaste el dinero bajo custodia para que lo reclamen.",
+          "family": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-16",
+      "title": "Una oferta demasiado buena",
+      "description": "Una persona ofrece venderte algo muy barato, pero no puede explicar de dónde salió.",
+      "choices": [
+        {
+          "label": "No comprar sin comprobar",
+          "result": "Evitaste una compra de origen dudoso.",
+          "smarts": 3
+        },
+        {
+          "label": "Aceptar el trato",
+          "result": "La compra terminó siendo un problema y perdiste dinero.",
+          "money": -500,
+          "happy": -3
+        }
+      ]
+    },
+    {
+      "id": "cu-17",
+      "title": "Una amistad se muda",
+      "description": "Una amistad cercana te cuenta que pronto se mudará a otro barrio o provincia.",
+      "choices": [
+        {
+          "label": "Mantener el contacto",
+          "result": "Acordaron seguir hablando aunque estén lejos.",
+          "family": 3,
+          "happy": 1
+        },
+        {
+          "label": "Despedirnos con una salida",
+          "result": "Compartieron un buen momento antes de la mudanza.",
+          "money": -180,
+          "happy": 4
+        }
+      ]
+    },
+    {
+      "id": "cu-18",
+      "title": "Una discusión en casa",
+      "description": "Un desacuerdo por las tareas del hogar termina en una conversación tensa.",
+      "choices": [
+        {
+          "label": "Repartir mejor las tareas",
+          "result": "Llegaron a un acuerdo más equilibrado.",
+          "family": 4,
+          "smarts": 2
+        },
+        {
+          "label": "Tomarme un tiempo antes de hablar",
+          "result": "La tensión bajó cuando todos se tranquilizaron.",
+          "energy": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-19",
+      "title": "Una mascota aparece en el barrio",
+      "description": "Un perro o gato sin dueño conocido comienza a quedarse cerca de tu casa.",
+      "choices": [
+        {
+          "label": "Buscar a su familia",
+          "result": "Preguntaste por el vecindario para encontrar a su dueño.",
+          "family": 3,
+          "smarts": 2
+        },
+        {
+          "label": "Ayudarlo con comida y agua",
+          "result": "Le diste agua y comida mientras buscabas ayuda.",
+          "money": -100,
+          "happy": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-20",
+      "title": "Una jornada de limpieza",
+      "description": "Los vecinos organizan una limpieza de la cuadra y necesitan más manos.",
+      "choices": [
+        {
+          "label": "Participar",
+          "result": "La cuadra quedó mejor y conociste a otros vecinos.",
+          "energy": -3,
+          "family": 4
+        },
+        {
+          "label": "Colaborar con materiales",
+          "result": "Aportaste lo que podías para la actividad.",
+          "money": -150,
+          "family": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-21",
+      "title": "Una oportunidad de trabajo",
+      "description": "Un conocido te avisa de una plaza laboral que podría encajar contigo.",
+      "choices": [
+        {
+          "label": "Preguntar por los requisitos",
+          "result": "Conociste las condiciones antes de decidir.",
+          "smarts": 2
+        },
+        {
+          "label": "Enviar mis datos de inmediato",
+          "result": "Presentaste tu solicitud y esperas respuesta.",
+          "happy": 2,
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "id": "cu-22",
+      "title": "Un día de mucho trabajo",
+      "description": "La jornada se complica porque faltan compañeros y hay más tareas de lo habitual.",
+      "choices": [
+        {
+          "label": "Organizar prioridades",
+          "result": "Terminaste lo más importante sin agotarte tanto.",
+          "smarts": 3,
+          "energy": -2
+        },
+        {
+          "label": "Intentar hacerlo todo",
+          "result": "Acabaste cansado y algunas tareas quedaron pendientes.",
+          "energy": -6,
+          "happy": -2
+        }
+      ]
+    },
+    {
+      "id": "cu-23",
+      "title": "Un cliente agradecido",
+      "description": "Alguien reconoce el esfuerzo que hiciste para resolverle un problema.",
+      "choices": [
+        {
+          "label": "Agradecer y seguir mejorando",
+          "result": "Te sentiste valorado y mantuviste la motivación.",
+          "happy": 3,
+          "smarts": 1
+        },
+        {
+          "label": "Contárselo a mis compañeros",
+          "result": "El reconocimiento mejoró el ambiente del equipo.",
+          "family": 2,
+          "happy": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-24",
+      "title": "Un pequeño negocio familiar",
+      "description": "En casa consideran vender comida o hacer algún servicio para ganar un ingreso extra.",
+      "choices": [
+        {
+          "label": "Ayudar a organizarlo",
+          "result": "Prepararon un plan y repartieron responsabilidades.",
+          "smarts": 3,
+          "money": -250
+        },
+        {
+          "label": "Probar primero con poco",
+          "result": "Hicieron una prueba pequeña sin arriesgar demasiado.",
+          "smarts": 2,
+          "money": 150
+        }
+      ]
+    },
+    {
+      "id": "cu-25",
+      "title": "Un cliente no paga a tiempo",
+      "description": "Un trabajo que realizaste todavía no ha sido pagado y necesitas ese dinero.",
+      "choices": [
+        {
+          "label": "Hablar y acordar una fecha",
+          "result": "Acordaron cuándo se resolverá el pago.",
+          "smarts": 2,
+          "happy": -1
+        },
+        {
+          "label": "Buscar otra fuente de ingreso",
+          "result": "Te moviste para conseguir otro ingreso mientras esperas.",
+          "energy": -2,
+          "money": 250
+        }
+      ]
+    },
+    {
+      "id": "cu-26",
+      "title": "Un familiar quiere estudiar",
+      "description": "Alguien de tu familia quiere matricularse en un curso, pero no sabe cómo organizarse.",
+      "choices": [
+        {
+          "label": "Ayudarle a planificar",
+          "result": "Le ayudaste a ordenar horarios y objetivos.",
+          "family": 4,
+          "smarts": 2
+        },
+        {
+          "label": "Animarlo y dejar que decida",
+          "result": "Le diste apoyo para que tomara su propia decisión.",
+          "family": 2,
+          "happy": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-27",
+      "title": "Una visita de otra provincia",
+      "description": "Un familiar avisa que pasará unos días en tu casa durante un viaje.",
+      "choices": [
+        {
+          "label": "Preparar la visita",
+          "result": "Organizaste la casa para recibirlo.",
+          "money": -350,
+          "family": 4
+        },
+        {
+          "label": "Coordinar una estancia más corta",
+          "result": "Acordaron una visita cómoda para todos.",
+          "family": 2,
+          "energy": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-28",
+      "title": "Un paseo por el malecón",
+      "description": "Una amistad propone salir a caminar y conversar al final de la tarde.",
+      "choices": [
+        {
+          "label": "Aceptar el paseo",
+          "result": "Disfrutaste el aire libre y la conversación.",
+          "happy": 4,
+          "energy": 1
+        },
+        {
+          "label": "Proponer otro día",
+          "result": "Acordaron buscar un momento mejor.",
+          "family": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-29",
+      "title": "Una actividad deportiva",
+      "description": "En el barrio organizan un partido o una actividad física abierta.",
+      "choices": [
+        {
+          "label": "Participar",
+          "result": "Hiciste ejercicio y compartiste con otras personas.",
+          "health": 4,
+          "energy": -3
+        },
+        {
+          "label": "Ir a apoyar al equipo",
+          "result": "Disfrutaste el ambiente y animaste a tus conocidos.",
+          "happy": 3,
+          "family": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-30",
+      "title": "Un día de lluvia fuerte",
+      "description": "La lluvia complica el transporte y cambia los planes de varias personas.",
+      "choices": [
+        {
+          "label": "Salir con tiempo y precaución",
+          "result": "Llegaste con demora, pero sin mayores problemas.",
+          "energy": -2,
+          "smarts": 1
+        },
+        {
+          "label": "Aplazar la salida",
+          "result": "Evitaste desplazarte en condiciones incómodas.",
+          "energy": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-31",
+      "title": "Un trámite demorado",
+      "description": "Un trámite importante tarda más de lo previsto y tienes que volver otro día.",
+      "choices": [
+        {
+          "label": "Comprobar los documentos",
+          "result": "Descubriste qué faltaba para completar la gestión.",
+          "smarts": 2,
+          "energy": -1
+        },
+        {
+          "label": "Pedir orientación",
+          "result": "Recibiste indicaciones para no perder otro viaje.",
+          "smarts": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-32",
+      "title": "Una amistad está pasando un mal momento",
+      "description": "Una persona cercana te cuenta que lleva días preocupada por un problema personal.",
+      "choices": [
+        {
+          "label": "Escuchar sin juzgar",
+          "result": "Le ofreciste compañía y respeto.",
+          "family": 4,
+          "happy": 2
+        },
+        {
+          "label": "Ayudar a buscar una solución",
+          "result": "Pensaron juntos en pasos concretos para resolverlo.",
+          "family": 3,
+          "smarts": 2
+        }
+      ]
+    },
+    {
+      "id": "cu-33",
+      "title": "Una reconciliación posible",
+      "description": "Después de meses de distancia, alguien con quien discutiste te manda un mensaje.",
+      "choices": [
+        {
+          "label": "Responder y conversar",
+          "result": "Abrieron la puerta a resolver viejas diferencias.",
+          "family": 5,
+          "happy": 2
+        },
+        {
+          "label": "Esperar antes de contestar",
+          "result": "Preferiste pensar bien qué querías decir.",
+          "smarts": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-34",
+      "title": "Una invitación romántica",
+      "description": "Una persona que has conocido mejor te propone salir a solas.",
+      "choices": [
+        {
+          "label": "Aceptar la invitación",
+          "result": "Compartieron una salida y se conocieron más.",
+          "happy": 4,
+          "family": 2,
+          "money": -180
+        },
+        {
+          "label": "Decir que prefiero ir despacio",
+          "result": "Fuiste sincero y dejaste claras tus intenciones.",
+          "smarts": 2,
+          "family": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-35",
+      "title": "Celos en una relación",
+      "description": "Tu pareja se siente incómoda por una conversación que tuviste con otra persona.",
+      "choices": [
+        {
+          "label": "Hablar con sinceridad",
+          "result": "Aclararon lo ocurrido y hablaron de confianza.",
+          "family": 4,
+          "smarts": 2
+        },
+        {
+          "label": "Evitar la conversación",
+          "result": "El tema quedó pendiente y la distancia aumentó.",
+          "family": -2,
+          "happy": -2
+        }
+      ]
+    },
+    {
+      "id": "cu-36",
+      "title": "Un plan de vacaciones",
+      "description": "La familia conversa sobre hacer un viaje, pero el presupuesto es limitado.",
+      "choices": [
+        {
+          "label": "Ahorrar y organizarlo",
+          "result": "Comenzaron a preparar un viaje con tiempo.",
+          "money": -300,
+          "smarts": 2
+        },
+        {
+          "label": "Elegir una salida cercana",
+          "result": "Disfrutaron una actividad más económica cerca de casa.",
+          "money": -100,
+          "happy": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-37",
+      "title": "Una oportunidad artística",
+      "description": "Un centro cultural busca personas para participar en una presentación o taller.",
+      "choices": [
+        {
+          "label": "Presentarme",
+          "result": "Te atreviste a mostrar una habilidad y aprendiste algo.",
+          "happy": 4,
+          "smarts": 2,
+          "energy": -2
+        },
+        {
+          "label": "Ir como espectador",
+          "result": "Disfrutaste la actividad y conociste artistas locales.",
+          "happy": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-38",
+      "title": "Un apagón durante el estudio",
+      "description": "La electricidad se va mientras preparabas una prueba o una tarea.",
+      "choices": [
+        {
+          "label": "Continuar con luz disponible",
+          "result": "Te adaptaste y avanzaste un poco más.",
+          "smarts": 2,
+          "energy": -2
+        },
+        {
+          "label": "Descansar y retomar después",
+          "result": "Descansaste para estudiar con más concentración luego.",
+          "energy": 3
+        }
+      ]
+    },
+    {
+      "id": "cu-39",
+      "title": "Una oportunidad de ahorrar",
+      "description": "Te das cuenta de que varios gastos pequeños están afectando tu presupuesto.",
+      "choices": [
+        {
+          "label": "Anotar gastos y reducir algunos",
+          "result": "Organizaste mejor el dinero disponible.",
+          "smarts": 3,
+          "money": 180
+        },
+        {
+          "label": "No cambiar mi rutina todavía",
+          "result": "Decidiste revisar el presupuesto más adelante.",
+          "happy": 1
+        }
+      ]
+    },
+    {
+      "id": "cu-40",
+      "title": "Un favor que no puedes hacer",
+      "description": "Una persona te pide ayuda justo cuando tienes otras obligaciones pendientes.",
+      "choices": [
+        {
+          "label": "Explicar que no puedo ahora",
+          "result": "Fuiste honesto sobre tus límites.",
+          "smarts": 2
+        },
+        {
+          "label": "Buscar una alternativa",
+          "result": "Encontraste una forma pequeña de ayudar sin descuidarte.",
+          "family": 2,
+          "energy": -1
+        }
+      ]
+    },
+    {
+      "id": "cu-41",
+      "title": "Una buena noticia en la familia",
+      "description": "Un familiar recibe una noticia que llevaba tiempo esperando y quiere compartirla contigo.",
+      "choices": [
+        {
+          "label": "Celebrar juntos",
+          "result": "Compartieron la alegría en persona.",
+          "happy": 4,
+          "family": 4,
+          "money": -120
+        },
+        {
+          "label": "Llamar para felicitarlo",
+          "result": "Le hiciste saber que te alegrabas por su logro.",
+          "happy": 3,
+          "family": 2
+        }
+      ]
+    }
+  ]
+}
