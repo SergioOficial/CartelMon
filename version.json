@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "2.3.1",
-  "message": "Arreglo al crear vidas y música ambiental sin repetición automática.",
+  "versionCode": 12,
+  "versionName": "2.4.0",
+  "message": "Logros, eventos únicos, juicios, prisión y consecuencias de vida.",
   "downloadUrl": "https://github.com/SergioOficial/CubaLife-Simulator/releases/latest/download/cubalife.apk",
   "patchManifestUrl": "https://raw.githubusercontent.com/SergioOficial/CubaLife-Simulator/main/patches/manifest.json"
 }
